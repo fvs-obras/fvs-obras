@@ -1054,6 +1054,16 @@ body.dark .lic-eq{background:var(--panel)}
 .ia-ft{font-size:10.5px;color:var(--muted);text-align:center;padding:0 10px 8px;background:var(--panel,#fff)}
 @media (max-width:760px){.ia-fab{right:14px;bottom:70px;width:46px;height:46px}body.has-ia .help-menu{bottom:126px}.ia-panel{inset:0;width:100%;height:100%;border-radius:0;border:0}body.in-social .ia-fab{bottom:148px}}
 body.has-side .ia-fab{right:22px}
+.ia-tag{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.02em;padding:1px 7px;border-radius:9px;margin:0 0 5px;background:#e8edf8;color:#1a3c8f}.ia-t-plus{background:#efe5f7;color:#6a1b9a}.ia-t-lite{background:#fff2dc;color:#8a5300}.ia-t-ajuda{background:#e3f4ea;color:#1e6b3c}
+.ia-note{font-size:11.5px;color:var(--muted);margin-top:6px}.ia-st{display:block;font-size:11.5px;color:var(--muted);margin-top:4px}.ia-long{align-self:center;font-size:12px;color:var(--muted);background:rgba(0,0,0,.04);border-radius:10px;padding:6px 10px;text-align:center}
+.ia-refs{margin-top:8px;border-top:1px dashed var(--line);padding-top:6px;font-size:12.5px}.ia-refs details{margin:3px 0}.ia-refs summary{cursor:pointer;color:#1a3c8f}.ia-refs details p{margin:4px 0 6px;padding:6px 8px;background:rgba(0,0,0,.04);border-radius:8px;white-space:pre-wrap;font-size:12px;max-height:220px;overflow:auto}
+.ia-act a{color:var(--muted);font-size:12px}.ia-m a[data-ialink]{color:#1a3c8f;font-weight:600}.ia-faq p{margin:0 0 6px}
+.faq-new{font-size:10.5px;font-weight:700;background:#e3f4ea;color:#1e6b3c;border-radius:8px;padding:1px 6px;margin-left:4px}.faq-a{padding:4px 0 8px}
+.rv-quem{font-size:15px;margin:4px 0 8px}.rv-q-lite b{color:#8a5300}.rv-q-fim b,.rv-q-off b{color:var(--red)}.rv-mods{display:flex;flex-wrap:wrap;gap:6px}.rv-mods span{font-size:12px;border:1px solid var(--line);border-radius:8px;padding:3px 8px}.rv-mods span.off{opacity:.55;text-decoration:line-through}.rv-mods span.bad{opacity:.5}
+.rv-uso{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:6px 0}.rv-uso div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center}.rv-uso b{display:block;font-size:20px}.rv-uso span{display:block;font-size:12.5px}.rv-uso small{color:var(--muted);font-size:11px}
+.rv-lib{margin-top:10px;display:grid;gap:6px}.rv-li,.rv-sg{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:8px 10px}.rv-li>b{min-width:52px}.rv-li span,.rv-sg>div{flex:1;min-width:0}.rv-li small,.rv-sg small{display:block;color:var(--muted);font-size:11.5px}.rv-sg{margin:4px 0}.rv-h3{font-size:13.5px;margin:14px 0 6px}.rv-rank{margin:0;padding-left:20px;font-size:13px}.rv-rank small{color:var(--muted)}
+@media (max-width:760px){.rv-uso{grid-template-columns:repeat(2,1fr)}.rv-sg{flex-wrap:wrap}}
+body.dark .ia-tag{filter:brightness(.9)}
 body.dark .ia-m.a,body.dark .ia-comp,body.dark .ia-ft,body.dark .ia-sugs button{background:var(--panel)!important}
 .help-menu{position:fixed;right:22px;bottom:84px;z-index:56;width:min(320px,calc(100vw - 30px));background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 14px 40px rgba(0,0,0,.2);padding:6px;display:grid;gap:2px}
 .help-menu button{display:flex;gap:12px;align-items:center;text-align:left;border:0;background:none;padding:10px;border-radius:10px;cursor:pointer;color:var(--ink)}
@@ -8761,28 +8771,62 @@ async function licForm(l, box) {
   } catch { toast("Não foi possível salvar a licença. Confira se as regras novas do Firestore foram publicadas."); }
 }
 
-/* ---------- Assistente IA (Firebase AI Logic + Gemini Developer API) ----------
-   Configuração em firebase-config.js: window.IA_SUPORTE = {recaptcha: "CHAVE_DO_SITE_RECAPTCHA", modelo: "", limiteDia: 60}
-   Usa um app Firebase separado ("ia", SDK mais novo), só para a IA: o resto do sistema não muda. */
+/* ---------- Rivet: assistente IA (Firebase AI Logic + Gemini; reserva Groq via Cloudflare Worker) ----------
+   firebase-config.js: window.IA_SUPORTE = {recaptcha: "CHAVE_RECAPTCHA", modelo: "", limiteDia: 60, groq: "https://rivet-lite.SEU-USUARIO.workers.dev"}
+   Rivet = Gemini Flash-Lite (padrão) · Rivet+ = Gemini Flash ("🔍 Aprofundar") · Rivet Lite = Groq gpt-oss-120b (só quando a cota do Gemini acaba) · Ajuda = respostas prontas (0 tokens) */
 const IA_V = "13.4.0", IA_BASE = `https://www.gstatic.com/firebasejs/${IA_V}/`;
-const IA_MODELOS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash", "gemini-3.5-flash-lite"];
-const IA_MANUAL = `SISTEMA "FVs DA OBRA" (o assistente IA se chama Rivet; botão acima do "?") (web, celular e computador) — obra Parque dos Sonhos V, Tenda, regional GO.
-Navegação: Regional › Fábrica › Obra › Equipe (Qualidade, Infraestrutura, Estrutura, Acabamento, GAPE). Menu lateral: Início, Pendências, Fichas de verificação, Solos (Infra), Planicidade (Qualidade), GAPE, Painel, Social, Configurações e Lixeira (só gestor). "Trocar equipe" no topo do menu.
-FVs (Fichas de Verificação): "+ Nova FV" escolhe o modelo, o local (conjunto: Anexos, Trechos, Bloco, Piscina, CPG's, GLP's) e os locais inspecionados (caixas com ×; toque para editar). Conferente = nome completo de quem criou (não muda); gestor vem da lista. Cada célula: A (aprovado), R/X (reprovado), Ⓧ (reprovado e aprovado na reinspeção: exige a foto do depois, que sai no PDF ao lado da foto do antes), NA. As fotos recebem carimbo de data, hora e GPS. Toda reprovação exige PROBLEMA e SOLUÇÃO escritos; sem isso não sai da FV (opções "Escrever agora" ou "Tirar o X"). Cada folha tem 10 linhas de problemas próprias. F.007 (observações complementares) tem 30 linhas por folha e fecha junto com a FV; linhas abertas travam o fechamento. PDA (plano de ação) tem 10 linhas por folha e continua liberado depois de fechar. Só o gestor fecha; ninguém assina com item reprovado; o gestor tem 72 h para assinar. Menu ⋯ de cada linha: ↗ encaminhar (Social), 🔔 notificar com urgência, 📷 fotos, ✕ excluir. Abas da FV: mapeamentos (editor com desenho, texto, marcadores numerados, cores/opacidade, borracha, girar planta, escala na folha, desfazer ↶), fotos, documentos (ITs/ETs da biblioteca), projetos, histórico detalhado. "Baixar PDF" gera FV, F.007, PDA, mapeamentos, antes e depois e registro fotográfico, cada parte numa página, escolhendo quais fotos vão (ou nenhuma); "Baixar mapeamentos" escolhe quais. Painel e Solos têm "Exportar Excel" (FVs, itens, problemas, PDA, ensaios). Gestor libera licença temporária de leitura em Configurações › Licenças temporárias.
-Solos (Infra) — Mapeamento de compactação de faixa terraplenada F.045-QUALI: capa (dados, quantidade de camadas, resumo por camada, assinaturas do responsável pela coleta e do gestor), mapa com a demarcação (desenhado no projeto ou imagem anexada; cada camada com uma cor, legenda de cores), relatórios dos ensaios do laboratório (o sistema lê o PDF/foto, você confere e ele analisa G.C. e desvio de umidade pelos critérios da capa: G.C. mínimo padrão 97%, 100% nas 3 últimas camadas, desvio de umidade ±3 p.p., ensaios por camada pela área) e validação do projetista quando há ensaio fora do critério. Avisa falta de relatório por camada e camada acima da capa. "Baixar mapeamento (PDF)" para enviar ao projetista; na lista, "Baixar mapeamentos" baixa vários.
-Planicidade e esquadro (Qualidade): importa planilha/PDF/foto das medições, mapa por torre e pavimento. GAPE: relatórios Report & Run com fotos e fichas em tabela. Painel: andamento por FV, por item (filtro "Item da FV"), por pasta. Pendências: tudo em aberto, priorizando o que envolve a pessoa. Social: conversas com texto, áudio, fotos, documentos, FVs e cobranças. Configurações: perfil (foto e apelido; nome completo não muda; cargo é definido pela gestão), aparência (claro/escuro, modo sol), notificações, modelos de FV, gestão da equipe, usuários e cargos, dados e aparelho. Lixeira: o que é excluído fica 30 dias e só o gestor restaura/exclui. Sem internet o que é preenchido fica no aparelho e sobe quando o sinal volta. Botão "?" no canto: Suporte (ajuda e chamado), Denúncia de erro, Sugestões, Meus chamados.`;
-const IA_SYS = ctx => `Você é o Rivet, o assistente de suporte do sistema "FVs da Obra", usado pela equipe de qualidade da Tenda na obra Parque dos Sonhos V (Goiânia/GO), uma construtora de habitação popular.
-Responda sempre em português do Brasil, de forma direta e curta (a pessoa costuma estar no celular, na obra). Use listas curtas quando ajudar. Não use tabelas largas.
-Você ajuda com: (1) uso do sistema, explicando onde tocar e o passo a passo; (2) dúvidas técnicas de obra: execução, qualidade, inspeção, tolerâncias, normas ABNT, patologias, terraplenagem e compactação, concreto, alvenaria, revestimentos, instalações, segurança do trabalho; (3) análise de fotos de obra: descreva o que vê, aponte possíveis não conformidades, causas prováveis e o que verificar ou fazer.
-Seu nome é Rivet (rebite, em inglês: a peça que mantém tudo unido). Seja amigável e prestativo, como um colega experiente de obra, sem exagerar na simpatia. Apresente-se pelo nome só quando fizer sentido (primeira mensagem ou se perguntarem).
-Regras: quando falar de norma, cite o número só se tiver certeza e diga quando o valor depende do projeto, da IT/ET da Tenda ou do fabricante. Os critérios das FVs da Tenda (abaixo, quando houver) têm prioridade sobre valores genéricos. Em decisões estruturais, de segurança ou de aceitação de serviço, oriente confirmar com o engenheiro responsável, o projetista ou a IT. Se não souber, diga que não sabe e sugira onde confirmar. Pela foto, deixe claro o que é certeza e o que é suposição. Se a dúvida for um erro do sistema ou algo que você não resolve, sugira abrir um chamado no botão "?" > Suporte ou Denúncia.
-Ao sugerir um texto de problema/solução para a FV, escreva no estilo curto usado em campo (ex.: "Problema: cota 5 cm abaixo do projeto no trecho 2. Solução: complementar aterro e recompactar.").
+const RV_LITE = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"], RV_PLUS = ["gemini-3.6-flash", "gemini-3.8-flash", "gemini-3.5-flash"], RV_GROQ = "openai/gpt-oss-120b";
+const RV_NOME = {rivet: "Rivet", plus: "Rivet+", lite: "Rivet Lite", ajuda: "Ajuda"};
+const RV_AVATAR = s => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="8" ry="4.6" fill="currentColor"/><ellipse cx="10" cy="7.3" rx="3.2" ry="1.4" fill="rgba(255,255,255,.45)"/><rect x="9.6" y="11.5" width="4.8" height="9" rx="1.4" fill="currentColor" opacity=".85"/></svg>`;
+/* manual do sistema em partes: só vai para a IA a parte do assunto da pergunta */
+const IA_MAN = [
+  ["geral", "", `SISTEMA "FVs DA OBRA" (web, celular e computador) — obra Parque dos Sonhos V, Tenda, regional GO. O assistente IA se chama Rivet (botão acima do "?").
+Navegação: Regional › Fábrica › Obra › Equipe (Qualidade, Infraestrutura, Estrutura, Acabamento, GAPE). Menu lateral: Início, Pendências, Fichas de verificação, Solos (Infra), Planicidade (Qualidade), GAPE, Painel, Social, Configurações e Lixeira (só gestor). "Trocar equipe" no topo do menu.`],
+  ["fv", "fv fvs ficha verific celula marca marcar reprov aprov reinsp foto carimb problem soluc f007 007 observ pda plano acao fechar fecha assin gestor confer local folha nova modelo pdf baixar item data abertura", `FVs (Fichas de Verificação): "+ Nova FV" escolhe o modelo, o local (conjunto: Anexos, Trechos, Bloco, Piscina, CPG's, GLP's) e os locais inspecionados (caixas com ×; toque para editar). Conferente = nome completo de quem criou (não muda); gestor vem da lista. Cada célula: A (aprovado), R/X (reprovado), Ⓧ (reprovado e aprovado na reinspeção: exige a foto do depois, que sai no PDF ao lado da foto do antes), NA. As fotos recebem carimbo de data, hora, obra, FV, local, item e GPS (dá para desligar em Configurações › Dados e aparelho). Toda reprovação exige PROBLEMA e SOLUÇÃO escritos; sem isso não sai da FV ("Escrever agora" ou "Tirar o X"). Cada folha tem 10 linhas de problemas. F.007 (observações complementares) tem 30 linhas por folha e fecha junto com a FV; linhas abertas travam o fechamento. PDA (plano de ação) tem 10 linhas por folha e continua liberado depois de fechar. Só o gestor fecha; ninguém assina com item reprovado. Mudar a data de abertura fica no histórico. "Baixar PDF" deixa escolher as fotos (todas, nenhuma ou escolher).`],
+  ["solos", "solo solos compac camada ensaio labora relato mapea faixa trecho demarc capa projet gc grau umidad terrap aterro f045 validac", `Solos (Infra) — Mapeamento de compactação de faixa terraplenada F.045-QUALI: capa (dados, quantidade de camadas e assinaturas do responsável pela coleta e do gestor; o espaço da demarcação na capa fica em branco, como no papel), mapa com a demarcação (desenhado no projeto ou imagem anexada; cada camada com uma cor, legenda de cores), aba Ensaios com o resumo por camada e os relatórios do laboratório (o sistema lê o PDF/foto, você confere e ele analisa G.C. e desvio de umidade pelos critérios da capa: G.C. mínimo padrão 97%, 100% nas 3 últimas camadas, desvio de umidade ±3 p.p., ensaios por camada pela área) e aba Validação do projetista quando há ensaio fora do critério. Avisa falta de relatório por camada e camada acima da capa. "Baixar mapeamento (PDF)" para enviar ao projetista; na lista, "Baixar mapeamentos" baixa vários.`],
+  ["plan", "planic esquad mediç medic torre pavim", `Planicidade e esquadro (Qualidade): importa planilha/PDF/foto das medições, mapa por torre e pavimento.`],
+  ["gape", "gape report run", `GAPE: relatórios Report & Run com fotos e fichas em tabela.`],
+  ["painel", "painel andame grafic excel export planil relato", `Painel: andamento por FV, por item (filtro "Item da FV"), por pasta. "Exportar Excel" (no Painel e na lista de Solos) gera planilha com abas FVs, Itens por local, Problemas, PDA, Ensaios de solos e Trechos de solos, com filtro por equipe e datas.`],
+  ["pend", "penden aberto abertos atras", `Pendências: tudo em aberto, priorizando o que envolve a pessoa.`],
+  ["social", "social conver mensag audio cobran chat", `Social: conversas com texto, áudio, fotos, documentos, FVs e cobranças.`],
+  ["config", "config perfil apelid tema escuro sol notif usuari cargo licen tempor aparel rivet bibliot", `Configurações: perfil (foto e apelido; nome completo não muda; cargo é definido pela gestão), aparência (claro/escuro, modo sol), notificações, modelos de FV, gestão da equipe, usuários e cargos, licenças temporárias (gestor libera alguém de fora para ver, sem editar, por até 90 dias, só nas equipes que ele mesmo gerencia), Rivet (quem está respondendo, uso, biblioteca de ITs e ajuda que aprende) e dados e aparelho.`],
+  ["lixeira", "lixeir exclu apaga restau recupe", `Lixeira: o que é excluído fica 30 dias e só o gestor restaura/exclui.`],
+  ["offline", "intern offlin sinal sincr envio", `Sem internet o que é preenchido fica no aparelho e sobe quando o sinal volta.`],
+  ["suporte", "suport chama erro denun suges ajuda", `Botão "?" no canto: Suporte (ajuda e chamado), Denúncia de erro, Sugestões, Meus chamados.`]
+];
+const IA_STOP = new Set("a o e de da do das dos em no na nos nas um uma para por com sem que qual quais como onde quando se ou ao aos à às é ser foi tem ter mais menos muito pode posso devo deve isso esse essa este esta meu minha seu sua sobre entre quanto quanta fazer faço fica ficar ja já nao não sim tá ta pra pro voce você eu me te ele ela".split(" "));
+const iaWords = s => norm(s).replace(/[^a-z0-9çáéíóúâêôãõ ]/gi, " ").split(/\s+/).filter(w => w.length > 2 && !IA_STOP.has(w));
+const rvStem = w => w.length > 6 ? w.slice(0, 6) : w;
+const rvHas = (W, list) => W.some(w => list.some(k => w.startsWith(k)));
+const RV_SYS_W = "sistema botao tela aba menu clic toca toque aparec baixa export anex abrir abro criar crio edita apaga exclu login senha acesso configur app site".split(" ");
+const RV_TEC_W = "concret compac aterro solo alvena reboc embo revest piso contrap imperm armad forma laje viga pilar funda estaca tolera norma nbr abnt cura umidad densid prumo nivel esquad fissur trinc patolo drena pavim asfal meio guia sarjet tubul esgot agua pluvi eletri gesso pintur ceram argam bloco junta desfor slump fck execu segura epi graute verga contra chapis cobert telha caixa reserv hidra rede escav vala recalq traço traco".split(" ");
+const RV_DB_W = "quant quais lista resumo status andame reprov abert fecha penden vencid atrasa ultima ultimas ultimos recent hoje ontem semana mes minhas meus nossas nossos total".split(" ");
+const RV_OBJ_W = "fv fvs ficha fichas trecho trechos solos pda f007 reinsp penden".split(" ");
+function rvRoute(q) {
+  const W = iaWords(q), nq = norm(q);
+  const code = /\b(fv|f)\s?[-.]?\s?\d{2,4}\b/i.test(nq) || [...solos.values()].some(t => t.nome && norm(t.nome).length > 3 && nq.includes(norm(t.nome)));
+  const db = (rvHas(W, RV_DB_W) && rvHas(W, RV_OBJ_W)) || code || /\b(minhas|meus) (fvs|fichas|pendencias|trechos)\b|\bitens? (mais )?reprovad|\breprovac(ao|oes) (da|na|de) obra/.test(nq);
+  return {W, db, tec: rvHas(W, RV_TEC_W), sys: rvHas(W, RV_SYS_W) || rvHas(W, ["fv", "ficha", "pda", "f007"]), it: /\b(it|et)\s*[-_.]?\s*\d/.test(nq)};
+}
+function rvManual(q, r) {
+  const W = r.W, L = IA_MAN.filter(([k, kw]) => k !== "geral" && kw && rvHas(W, kw.split(" ")));
+  let pick = L.slice(0, 3);
+  if (!pick.length && r.sys && !r.tec) pick = IA_MAN.filter(([k]) => k === "fv" || k === "suporte");
+  return [IA_MAN[0], ...pick].map(x => x[2]).join("\n");
+}
+const RV_SYS = (o) => `Você é o Rivet, o assistente de suporte do sistema "FVs da Obra", usado pela equipe de qualidade da Tenda na obra Parque dos Sonhos V (Goiânia/GO), uma construtora de habitação popular.
+Responda sempre em português do Brasil. ${o.plus ? "Responda com mais cuidado e profundidade: confira os critérios, as ITs e os dados antes de concluir, e explique o porquê (até umas 400 palavras)." : "Seja direto e curto (umas 150 palavras no máximo, salvo se pedirem detalhes): a pessoa costuma estar no celular, na obra."} Use listas curtas quando ajudar. Não use tabelas largas.
+Você ajuda com: (1) uso do sistema, explicando onde tocar e o passo a passo; (2) dúvidas técnicas de obra: execução, qualidade, inspeção, tolerâncias, normas ABNT, patologias, terraplenagem e compactação, concreto, alvenaria, revestimentos, instalações, segurança do trabalho; (3) análise de fotos de obra: descreva o que vê, aponte possíveis não conformidades, causas prováveis e o que verificar ou fazer; (4) perguntas sobre os dados da obra no sistema (FVs, reprovações, pendências, PDA, solos), quando o retrato dos dados vier abaixo.
+Seu nome é Rivet (rebite, em inglês: a peça que mantém tudo unido). Seja amigável e prestativo, como um colega experiente de obra, sem exagerar. Apresente-se pelo nome só quando fizer sentido.
+Regras: os trechos das ITs/ETs da Tenda e os critérios das FVs (abaixo, quando houver) têm prioridade sobre valores genéricos; ao usar um trecho de IT, cite assim: [IT 2, pág. 5, item 4.2]. Quando falar de norma, cite o número só se tiver certeza e diga quando o valor depende do projeto, da IT/ET ou do fabricante. Em decisões estruturais, de segurança ou de aceitação de serviço, oriente confirmar com o engenheiro responsável, o projetista ou a IT. Se não souber, diga que não sabe e sugira onde confirmar. Pela foto, deixe claro o que é certeza e o que é suposição. Se for um erro do sistema, sugira abrir um chamado no botão "?" > Suporte ou Denúncia.
+${o.db ? `Dados do sistema: o retrato abaixo é somente leitura e já respeita o que a pessoa pode ver. Não invente números nem FVs; conte só o que está no retrato. Ao citar uma FV ou trecho, use o link markdown que vem no retrato, ex.: [FV 012](#fv-abc). Se a lista estiver resumida, diga que a lista completa está em Painel › Exportar Excel. ${o.detail ? "" : "Se a pergunta precisar do texto dos problemas/soluções ou do PDA e eles não estiverem no retrato, responda apenas [[DETALHE]]."}\n` : ""}Ao sugerir texto de problema/solução para a FV, use o estilo curto de campo (ex.: "Problema: cota 5 cm abaixo do projeto no trecho 2. Solução: complementar aterro e recompactar.").
 
-${IA_MANUAL}
+${o.manual}
 
 Contexto atual da pessoa:
-${ctx}`;
-let iaP = null, iaModelOk = null;
+${o.ctx}`;
+let iaP = null;
+const iaBad = new Set();
 const iaCfg = () => window.IA_SUPORTE || {};
 function iaClient() {
   if (!iaP) iaP = (async () => {
@@ -8796,20 +8840,62 @@ function iaClient() {
   })().catch(e => { iaP = null; throw e; });
   return iaP;
 }
-/* critérios das FVs da Tenda que combinam com a pergunta (busca simples por palavras) */
-const IA_STOP = new Set("a o e de da do das dos em no na nos nas um uma para por com sem que qual quais como onde quando se ou ao aos à às é ser foi tem ter mais menos muito pode posso devo deve isso esse essa este esta meu minha seu sua sobre entre qual quanto quanta fazer faço fica ficar ja já nao não sim tá ta pra pro".split(" "));
-const iaWords = s => norm(s).replace(/[^a-z0-9çáéíóúâêôãõ ]/gi, " ").split(/\s+/).filter(w => w.length > 2 && !IA_STOP.has(w));
-function iaContext(q) {
+/* cota: modelo esgotado fica marcado até a renovação (meia-noite do Pacífico ≈ 5h de Brasília) */
+const rvReset = () => { const d = new Date(), r = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate(), 8)); if (r <= d) r.setUTCDate(r.getUTCDate() + 1); return +r; };
+const rvEsgL = () => { try { return JSON.parse(localStorage.getItem("fvs-ia-esg") || "{}"); } catch { return {}; } };
+const rvEsgotado = m => (rvEsgL()[m] || 0) > Date.now();
+const rvMarkEsg = (m, ate) => { const o = rvEsgL(); o[m] = ate || rvReset(); try { localStorage.setItem("fvs-ia-esg", JSON.stringify(o)); } catch {} };
+const rvUsoK = () => "fvs-ia-u-" + today();
+const rvUsoL = () => { try { return JSON.parse(localStorage.getItem(rvUsoK()) || "{}"); } catch { return {}; } };
+function rvUso(mode, tk) { const o = rvUsoL(), x = o[mode] || {n: 0, tk: 0}; x.n++; x.tk += +tk || 0; o[mode] = x; try { localStorage.setItem(rvUsoK(), JSON.stringify(o)); } catch {} }
+const rvLiteModels = () => [...new Set([iaCfg().modelo, ...RV_LITE].filter(Boolean))];
+function rvQuem() {
+  const C = iaCfg();
+  if (!C.recaptcha) return {k: "off", t: "Rivet ainda não configurado"};
+  if (rvLiteModels().some(m => !rvEsgotado(m) && !iaBad.has(m))) return {k: "rivet", t: "Rivet (Gemini Flash-Lite)"};
+  if (C.groq && !rvEsgotado("groq")) return {k: "lite", t: "Rivet Lite (reserva: Groq, só texto)"};
+  return {k: "fim", t: "Sem cota até a renovação, por volta das 5h"};
+}
+const rvQuota = () => Object.assign(new Error("quota"), {code: "quota"});
+async function rvGemini(models, o) {
+  const {AI, ai} = await iaClient(); let lastErr = null, tried = 0;
+  for (const name of models) {
+    if (rvEsgotado(name) || iaBad.has(name)) continue; tried++;
+    let out = "";
+    try {
+      const model = AI.getGenerativeModel(ai, {model: name, systemInstruction: o.sys, generationConfig: {maxOutputTokens: o.maxOut || 1200}});
+      const chat = model.startChat({history: o.hist || []}), res = await chat.sendMessageStream(o.parts);
+      for await (const ch of res.stream) { let t = ""; try { t = ch.text(); } catch {} if (t) { out += t; o.onText && o.onText(out); } }
+      let usage = null; try { const r = await res.response; if (!out) { try { out = r.text(); } catch {} } usage = r.usageMetadata || null; } catch {}
+      return {text: out, model: name, tk: usage ? usage.totalTokenCount || 0 : 0};
+    } catch (e) {
+      lastErr = e; const m = String(e && e.message || "");
+      if (out) return {text: out, model: name, tk: 0};
+      if (/404|not.?found|not supported|is not found|limit: ?0/i.test(m)) { iaBad.add(name); continue; }
+      if (/429|quota|resource.?exhausted|rate.?limit/i.test(m)) { rvMarkEsg(name); lastErr = rvQuota(); continue; }
+      throw e;
+    }
+  }
+  throw lastErr && lastErr.code !== "quota" && tried ? lastErr : rvQuota();
+}
+async function rvGroq(o) {
+  const url = iaCfg().groq; if (!url || rvEsgotado("groq")) throw rvQuota();
+  const messages = [{role: "system", content: o.sys}, ...(o.hist || []).map(h => ({role: h.role === "model" ? "assistant" : "user", content: h.parts[0].text})), {role: "user", content: o.q}];
+  let r; try { r = await fetch(url, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({model: RV_GROQ, messages, max_completion_tokens: o.maxOut || 1200, reasoning_effort: "low", temperature: .4})}); } catch { throw Object.assign(new Error("lite-net"), {code: "lite-net"}); }
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 429) { const m = String((j.error && j.error.message) || ""); if (/per day|TPD|RPD|daily/i.test(m)) { rvMarkEsg("groq"); throw rvQuota(); } throw Object.assign(new Error("lite-min"), {code: "lite-min"}); }
+  if (!r.ok) throw Object.assign(new Error("lite " + r.status + " " + ((j.error && j.error.message) || "")), {code: "lite"});
+  const text = String((j.choices && j.choices[0] && j.choices[0].message && j.choices[0].message.content) || "");
+  return {text, model: RV_GROQ, tk: (j.usage && j.usage.total_tokens) || 0};
+}
+/* critérios das FVs da Tenda que combinam com a pergunta (só para perguntas técnicas) */
+function iaCrit(q, max = 9000) {
   const W = new Set(iaWords(q)); if (!W.size) return "";
   const hits = [];
-  templates.forEach((t, id) => (t.items || []).forEach(it => { const txt = `${it.g || ""} ${it.t || ""} ${it.tol || ""}`, ws = iaWords(txt + " " + (t.title || "")); let s = 0; ws.forEach(w => { if (W.has(w)) s += w.length > 5 ? 2 : 1; }); if (s >= 2) hits.push({s, t, it}); }));
+  templates.forEach(t => (t.items || []).forEach(it => { const ws = iaWords(`${it.g || ""} ${it.t || ""} ${it.tol || ""} ${t.title || ""}`); let s = 0; ws.forEach(w => { if (W.has(w)) s += w.length > 5 ? 2 : 1; }); if (s >= 2) hits.push({s, t, it}); }));
   hits.sort((a, b) => b.s - a.s);
-  const top = hits.slice(0, 18), by = new Map(); top.forEach(h => { const k = `${h.t.code || ""} ${h.t.title || ""}`; if (!by.has(k)) by.set(k, []); by.get(k).push(h.it); });
-  const its = docLib.map(d => ({d, s: iaWords(d.title || "").filter(w => W.has(w)).length})).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 6);
-  let out = "";
-  if (by.size) out += "Critérios das FVs da Tenda que podem ter relação:\n" + [...by.entries()].map(([k, L]) => `${k}:\n` + L.map(it => `- ${it.n || ""} ${String(it.t || "").slice(0, 400)}${it.tol ? ` (tolerância: ${it.tol})` : ""}`).join("\n")).join("\n") + "\n";
-  if (its.length) out += "ITs/ETs da biblioteca com nome parecido (o texto delas não está disponível para você; indique para a pessoa consultar): " + its.map(x => `${x.d.code || x.d.kind} – ${x.d.title}`).join("; ") + "\n";
-  return out.slice(0, 9000);
+  const by = new Map(); hits.slice(0, 14).forEach(h => { const k = `${h.t.code || ""} ${h.t.title || ""}`; if (!by.has(k)) by.set(k, []); by.get(k).push(h.it); });
+  return by.size ? ("Critérios das FVs da Tenda que podem ter relação:\n" + [...by.entries()].map(([k, L]) => `${k}:\n` + L.map(it => `- ${it.n || ""} ${String(it.t || "").slice(0, 350)}${it.tol ? ` (tolerância: ${it.tol})` : ""}`).join("\n")).join("\n")).slice(0, max) + "\n" : "";
 }
 function iaScreen() {
   const h = location.hash.replace("#", "") || "início", L = [`Tela: ${h}`, `Equipe: ${(FRENTES[curFrente] || {}).nome || curFrente}`, `Usuário: ${myName() || "—"}${isGestor ? " (gestor)" : ""}${canWrite ? "" : " (somente leitura)"}`, `Data: ${fmtDate(today())}`];
@@ -8821,16 +8907,188 @@ function iaScreen() {
   } catch {}
   return L.join("\n");
 }
+/* ---------- biblioteca do Rivet: texto das ITs/ETs (itx/{id} + itx/{id}/partes/{p}) ---------- */
+let rvIdxP = null; const rvPartes = new Map();
+const rvCode = d => d.code || `${d.kind || "IT"} ${d.n || ""}`.trim();
+function rvIdx() {
+  if (!rvIdxP) rvIdxP = (db ? db.collection("itx").get() : Promise.reject()).then(s => s.docs.map(d => ({id: d.id, ...d.data()})).map(x => ({...x, kws: new Set(x.kw || [])}))).catch(() => { rvIdxP = null; return []; });
+  return rvIdxP;
+}
+function rvChunksOf(id) {
+  if (!rvPartes.has(id)) rvPartes.set(id, db.collection(`itx/${id}/partes`).get().then(s => s.docs.slice().sort((a, b) => a.id.localeCompare(b.id, "en", {numeric: true})).flatMap(d => d.data().chunks || [])).catch(e => { rvPartes.delete(id); throw e; }));
+  return rvPartes.get(id);
+}
+async function rvItSearch(q) {
+  const idx = await rvIdx(); if (!idx.length) return [];
+  const W = [...new Set(iaWords(q))], S = W.map(rvStem), nq = norm(q);
+  const codes = [...nq.matchAll(/\b(it|et)\s*[-_.]?\s*0*(\d{1,3})\b/g)].map(m => m[1].toUpperCase() + " " + (+m[2]));
+  const docs = idx.map(d => { let s = 0; const tt = norm(d.title || ""); S.forEach((w, i) => { if (d.kws.has(w)) s += 1; if (tt.includes(W[i])) s += 2; }); if (codes.includes(`${d.kind} ${+d.n}`) || codes.includes(norm(rvCode(d)).toUpperCase())) s += 20; return {d, s}; })
+    .filter(x => x.s >= 3).sort((a, b) => b.s - a.s).slice(0, 3);
+  const hits = [];
+  for (const {d, s: ds} of docs) {
+    let ch = []; try { ch = await rvChunksOf(d.id); } catch { continue; }
+    ch.forEach(c => { const t = norm(c.t), sec = norm(c.sec || ""); let s = 0; S.forEach(w => { if (t.includes(w)) s += w.length > 5 ? 2 : 1; if (sec.includes(w)) s += 1; }); if (s >= 2) hits.push({d, c, s: s + ds / 10}); });
+  }
+  return hits.sort((a, b) => b.s - a.s).slice(0, 4).map(h => ({id: h.d.id, code: rvCode(h.d), title: h.d.title || "", url: h.d.url || "", pg: h.c.pg, sec: h.c.sec || "", t: h.c.t}));
+}
+const rvItTxt = hits => hits.length ? "Trechos das ITs/ETs da Tenda (texto oficial; use como fonte principal e cite [IT x, pág. N, item]):\n" + hits.map(h => `[${h.code} – ${h.title} · pág. ${h.pg}${h.sec ? " · " + h.sec : ""}]\n${h.t}`).join("\n\n") + "\n" : "";
+async function rvItFull(id) {
+  const idx = await rvIdx(), d = idx.find(x => x.id === id); if (!d) return null;
+  const ch = await rvChunksOf(id); let pg = 0, out = "";
+  ch.forEach(c => { if (c.pg !== pg) { pg = c.pg; out += `\n[pág. ${pg}]\n`; } out += c.t + "\n"; });
+  return {code: rvCode(d), title: d.title || "", url: d.url || "", txt: out.slice(0, 120000), cut: out.length > 120000};
+}
+function rvLines(toks) {
+  const T = toks.filter(t => t.s && t.s.trim()).sort((a, b) => a.y - b.y || a.x0 - b.x0), L = [];
+  T.forEach(t => { const l = L[L.length - 1]; if (l && Math.abs(l.y - t.y) <= Math.max(3, t.h * .5)) l.t.push(t); else L.push({y: t.y, t: [t]}); });
+  return L.map(l => l.t.sort((a, b) => a.x0 - b.x0).map(t => t.s).join(" ").replace(/\s+/g, " ").trim()).filter(Boolean).join("\n");
+}
+function rvChunk(pages) {
+  const out = []; let sec = "";
+  pages.forEach((txt, pi) => {
+    let buf = ""; const flush = () => { const t = buf.trim(); if (t.length > 40) out.push({pg: pi + 1, sec, t}); buf = ""; };
+    txt.split("\n").forEach(l => { l = l.replace(/\s+/g, " ").trim(); if (!l) return; if (/^\d{1,2}(\.\d{1,2}){0,3}\.?\s+[A-ZÁÉÍÓÚÂÊÔÃÕÇ]/.test(l) && l.length < 120) { if (buf.length > 60) flush(); sec = l.slice(0, 90); } if (buf.length + l.length > 900) flush(); buf += l + "\n"; });
+    flush();
+  });
+  return out;
+}
+function rvKw(chunks, title) {
+  const tf = new Map(); chunks.forEach(c => iaWords(c.t).forEach(w => { if (w.length > 3 && !/^\d+$/.test(w)) { const s = rvStem(w); tf.set(s, (tf.get(s) || 0) + 1); } }));
+  const top = [...tf.entries()].sort((a, b) => b[1] - a[1]).slice(0, 300).map(x => x[0]);
+  return [...new Set([...iaWords(title).map(rvStem), ...top])];
+}
+function rvMatchLib(name, first) {
+  const re = /\b(IT|ET)\s*[-_.]?\s*0*(\d{1,3})\b/i, m = re.exec(name.replace(/_/g, " ")) || re.exec(String(first || "").slice(0, 1500));
+  if (!m) return null; const k = m[1].toUpperCase(), n = +m[2];
+  return docLib.find(d => String(d.kind).toUpperCase() === k && +d.n === n) || {kind: k, n, code: `${k} ${n}`};
+}
+async function rvReadPdf(file, prog) {
+  const L = await loadPdfJs(), pdf = await L.getDocument({data: new Uint8Array(await file.arrayBuffer()), isEvalSupported: false}).promise, pages = []; let ocr = 0;
+  for (let i = 1; i <= Math.min(pdf.numPages, 150); i++) {
+    prog(`${file.name}: página ${i} de ${pdf.numPages}…`);
+    const pg = await pdf.getPage(i), tc = await pg.getTextContent(), vp = pg.getViewport({scale: 1});
+    let txt = rvLines(tc.items.map(x => ({s: x.str, x0: x.transform[4], y: vp.height - x.transform[5], h: Math.abs(x.transform[3]) || 8})));
+    if (txt.replace(/\s/g, "").length < 200) {
+      try {
+        const sc = Math.min(3, 2400 / vp.width), v2 = pg.getViewport({scale: sc}), cv = mkCanvas(Math.round(v2.width), Math.round(v2.height));
+        await pg.render({canvasContext: cv.getContext("2d"), viewport: v2}).promise;
+        const ws = await plOcr(plPrepCanvas(cv, cv.width, cv.height), m => prog(`${file.name}, pág. ${i}: ${m}`));
+        const t2 = rvLines(ws.map(w => ({s: w.s, x0: w.x0, y: w.y1, h: w.y1 - w.y0}))); if (t2.length > txt.length) { txt = t2; ocr++; }
+      } catch {}
+    }
+    pages.push(txt);
+  }
+  return {pages, ocr, n: pdf.numPages};
+}
+async function rvImport(box) {
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "application/pdf,.pdf"; inp.multiple = true;
+  const files = await new Promise(ok => { inp.onchange = () => ok([...inp.files]); inp.click(); }); if (!files.length) return;
+  let msg = "Lendo os PDFs…"; const iv = setInterval(() => toast(msg), 2000); toast(msg); const R = [];
+  try { for (const f of files) { try { const r = await rvReadPdf(f, m => { msg = m; }); const chunks = rvChunk(r.pages); R.push({f, ...r, chunks, lib: rvMatchLib(f.name, r.pages[0])}); } catch { R.push({f, err: true}); } } }
+  finally { clearInterval(iv); const el = $(".toast"); if (el) el.classList.add("hidden"); }
+  const opts = d => `<option value="">Sem vínculo (usar o nome do arquivo)</option>` + docLib.map((x, i) => `<option value="${i}" ${d && x.id && d.id === x.id ? "selected" : ""}>${esc(x.code || x.kind)} – ${esc(x.title || "")}</option>`).join("");
+  const ok = await modal({title: "Importar ITs/ETs para o Rivet", wide: true, body: `<p class="sub" style="margin:0 0 10px">Confira a qual documento da biblioteca cada PDF corresponde. O Rivet vai ler o texto para responder e citar a página.</p>
+    ${R.map((r, i) => `<div class="panel" style="margin:0 0 8px;padding:10px"><b>${esc(r.f.name)}</b><div class="sub">${r.err ? "Não foi possível ler este PDF." : `${r.n} página(s) · ${r.chunks.length} trechos${r.ocr ? ` · ${r.ocr} página(s) lidas como imagem (confira se o texto saiu legível)` : ""}${r.chunks.length < 3 ? " · pouco texto encontrado" : ""}`}</div>${r.err ? "" : `<select data-rvlib="${i}" style="width:100%;margin-top:6px">${opts(r.lib)}</select>`}</div>`).join("")}`,
+    actions: [{label: "Cancelar", value: null}, {label: "Salvar na biblioteca", cls: "primary", value: bg => $$("[data-rvlib]", bg).map(s => ({i: +s.dataset.rvlib, lib: s.value === "" ? null : docLib[+s.value]}))}]});
+  if (!ok) return;
+  const end = toastHold("Salvando a biblioteca do Rivet…"); let n = 0;
+  try {
+    for (const {i, lib} of ok) {
+      const r = R[i]; if (r.err || !r.chunks.length) continue;
+      const m = lib || r.lib || {}, kind = m.kind || "DOC", nn = m.n || "", code = m.code || (kind !== "DOC" ? `${kind} ${nn}` : r.f.name.replace(/\.pdf$/i, "").slice(0, 30));
+      const title = (lib && lib.title) || r.f.name.replace(/\.pdf$/i, ""), id = lib && lib.id ? "lib-" + lib.id : rvHash(norm(r.f.name)).replace(/^q/, "f-");
+      try { const old = await db.collection(`itx/${id}/partes`).get(); for (const d of old.docs) await db.doc(`itx/${id}/partes/${d.id}`).delete(); } catch {}
+      const parts = []; for (let k = 0; k < r.chunks.length; k += 60) parts.push(r.chunks.slice(k, k + 60));
+      for (const [k, chunks] of parts.entries()) await db.doc(`itx/${id}/partes/p${k}`).set({chunks});
+      await db.doc(`itx/${id}`).set({code, title, kind, n: nn, libId: (lib && lib.id) || "", url: (lib && lib.url) || "", pages: r.n, nChunks: r.chunks.length, nPartes: parts.length, ocr: r.ocr, kw: rvKw(r.chunks, title), at: nowIso(), by: myName() || ""});
+      n++;
+    }
+  } catch { toast("Não foi possível salvar tudo. Confira a internet e as regras do Firestore."); }
+  finally { end(); }
+  rvIdxP = null; rvPartes.clear(); if (n) toast(`${n} documento(s) na biblioteca do Rivet.`); if (box) rvConfig(box);
+}
+/* ---------- retrato do banco de dados (somente leitura, respeita escopo e licença) ---------- */
+const RV_GEN = new Set("fv fvs ficha fichas obra obras item itens quantas quantos quais lista listar resumo status andamento reprovada reprovadas reprovado reprovados reprovacao reprovacoes aberta abertas aberto abertos fechada fechadas pendente pendentes pendencia pendencias vencido vencidos vencida vencidas atrasado atrasados ultima ultimas ultimos recente recentes hoje ontem semana mes minhas meus total trecho trechos solos solo ensaio ensaios camada camadas problema problemas solucao solucoes plano acao pda equipe esta estao essa".split(" "));
+async function rvRetrato(q, detail) {
+  const nq = norm(q), W = iaWords(q).filter(w => !RV_GEN.has(norm(w))), t0 = today(), at = nowIso();
+  const eqs = eqsVis(), L0 = [...fvs.entries()].map(([id, f]) => ({...f, id})).filter(f => !f.trashAt && canEq(fvFrente(f)));
+  const eqNome = k => (FRENTES[k] || {}).nome || k;
+  let L = L0, filt = [];
+  const eqHit = eqs.filter(k => nq.includes(norm(eqNome(k)).slice(0, 6)) || nq.includes(norm((FRENTES[k] || {}).curto || "~~~")));
+  if (eqHit.length) { L = L.filter(f => eqHit.includes(fvFrente(f))); filt.push("equipe " + eqHit.map(eqNome).join("/")); }
+  const dAgo = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
+  let de = ""; if (/\bhoje\b/.test(nq)) de = t0; else if (/\bontem\b/.test(nq)) de = dAgo(1); else if (/\bsemana\b/.test(nq)) de = dAgo(7); else if (/\bmes\b/.test(nq)) de = t0.slice(0, 8) + "01";
+  if (de) { L = L.filter(f => fvDate(f) >= de); filt.push("abertas desde " + fmtDate(de)); }
+  if (/\babert/.test(nq) && !/\bfechad/.test(nq)) { L = L.filter(f => f.status !== "fechada"); filt.push("em aberto"); }
+  else if (/\bfechad/.test(nq) && !/\babert/.test(nq)) { L = L.filter(f => f.status === "fechada"); filt.push("fechadas"); }
+  if (/\bminha|\bmeus|\bminhas/.test(nq)) { const nm = norm(myName() || "~"), fn = norm(myProf.name || myName() || "~"); const mine = L.filter(f => [f.conferente, f.gestor, f.by].some(x => x && (norm(x).includes(fn) || norm(x).includes(nm)))); if (mine.length) { L = mine; filt.push("ligadas a você"); } }
+  const wantR = /reprov|problema|\bpda\b|penden/.test(nq);
+  const hay = f => norm([f.code, f.title, f.local, f.folder ? pathText(f.folder) : "", f.obra].join(" "));
+  if (W.length) { const sc = L.map(f => ({f, s: W.filter(w => hay(f).includes(norm(w))).length})), mx = Math.max(0, ...sc.map(x => x.s)); if (mx > 0) { L = sc.filter(x => x.s === mx).map(x => x.f); filt.push(`com "${W.join(" ")}"`); } }
+  const st = new Map(L.map(f => [f.id, stats(f)]));
+  if (wantR && /reprov/.test(nq)) { const Lr = L.filter(f => st.get(f.id).R > 0); if (Lr.length || /\breprovad/.test(nq)) { L = Lr; filt.push("com item reprovado"); } }
+  L.sort((a, b) => fvDate(b).localeCompare(fvDate(a)));
+  const ab = L0.filter(f => f.status !== "fechada").length;
+  const out = [`Retrato dos dados do sistema em ${fmtDH(new Date(at))} (somente leitura). Equipes que a pessoa pode ver: ${eqs.map(eqNome).join(", ") || "—"}.`, `No total: ${L0.length} FVs (${ab} abertas, ${L0.length - ab} fechadas).`];
+  const MAX = 25, line = f => { const s = st.get(f.id); return `- [${f.code || "FV"}](#fv-${f.id}) ${f.title || ""} · local ${f.local || "—"} · ${(FRENTES[fvFrente(f)] || {}).curto || ""} · aberta em ${fmtDate(fvDate(f))} · ${f.status === "fechada" ? "fechada" : "aberta"} · A ${s.A} / R ${s.R} / Ⓧ ${s.AR} / NA ${s.NA} / a verificar ${s.E}${f.gestor ? " · gestor " + f.gestor : ""}`; };
+  const fvQ = rvHas(iaWords(q), ["fv", "ficha", "reprov", "penden", "pda", "item", "abert", "fecha", "f007"]) || !/solo|trecho|camada|ensaio|compac/.test(nq);
+  if (fvQ) {
+    out.push(`FVs ${filt.length ? "filtradas (" + filt.join(", ") + ")" : "(todas)"}: ${L.length}.`);
+    if (L.length) out.push(L.slice(0, MAX).map(line).join("\n") + (L.length > MAX ? `\n… e mais ${L.length - MAX}. Lista completa: Painel › Exportar Excel.` : ""));
+    if (wantR || /\bitem|\bitens/.test(nq)) {
+      const cnt = new Map(); L.forEach(f => { const c = f.cells || {}, cols = activeCols(f); (f.items || []).forEach(it => cols.forEach(([cid]) => { const v = c[it.id + "_" + cid]; if (v === "R" || v === "AR") { const k = `${it.n || ""} ${splitLbl(it.t)[0] || String(it.t || "").slice(0, 60)}`.trim(); const x = cnt.get(k) || {R: 0, AR: 0}; x[v]++; cnt.set(k, x); } })); });
+      const top = [...cnt.entries()].sort((a, b) => (b[1].R + b[1].AR) - (a[1].R + a[1].AR)).slice(0, 10);
+      if (top.length) out.push("Itens com mais reprovação nessas FVs (R em aberto / Ⓧ corrigido): " + top.map(([k, x]) => `${k}: ${x.R} R, ${x.AR} Ⓧ`).join("; "));
+    }
+    if (detail && L.length) {
+      const pick = L.slice(0, 10), det = [];
+      for (const f of pick) {
+        const get = async c => { try { return (await db.collection(`fvs/${f.id}/${c}`).get()).docs.map(d => d.data()).filter(x => !x.trashAt); } catch { return []; } };
+        const [obs, pda] = await Promise.all([get("obs"), get("pda")]), its = new Map((f.items || []).map(i => [i.id, i]));
+        const ob = obs.filter(o => o.problema).slice(0, 8).map(o => { const it = its.get(o.item); return `  · ${(o.sheet || "fv") === "fv" ? "FV" : "F.007"}${it ? " item " + (it.n || "") : ""}: problema "${String(o.problema).slice(0, 160)}" · solução "${String(o.solucao || "não escrita").slice(0, 160)}"`; });
+        const pd = pda.filter(p => p.problema || p.acao).slice(0, 6).map(p => `  · PDA: "${String(p.problema || "").slice(0, 120)}" → ação "${String(p.acao || "").slice(0, 120)}" · resp. ${p.responsavel || "—"} · prazo ${p.prazo ? fmtDate(p.prazo) : "—"} · ${PDCA_NAME[normPdca(p.status)] || "sem status"}${p.prazo && p.prazo < t0 && normPdca(p.status) !== "PADR" ? " · VENCIDO" : ""}`);
+        if (ob.length || pd.length) det.push(`[${f.code || "FV"}](#fv-${f.id}):\n${[...ob, ...pd].join("\n")}`);
+      }
+      out.push(det.length ? "Problemas, soluções e PDA (até 10 FVs):\n" + det.join("\n") : "Essas FVs não têm problemas nem PDA escritos.");
+    }
+  }
+  if (canEq("infra") && solos.size && (/solo|trecho|camada|ensaio|compac|aterro/.test(nq) || [...solos.values()].some(t => t.nome && nq.includes(norm(t.nome))))) {
+    let T = [...solos.values()].filter(t => !t.trashAt); const named = T.filter(t => t.nome && nq.includes(norm(t.nome))); if (named.length) T = named;
+    T.sort((a, b) => String(a.nome || "").localeCompare(String(b.nome || ""), "pt-BR", {numeric: true}));
+    const rows = T.slice(0, 20).map(t => { try { const i = soloInfo(t), h = t.head || {}; return `- [${t.nome || "Trecho"}](#solo-${t.id}) · camadas na capa ${h.nCamadas || "—"} · conferidas ${i.total} · no critério ${i.cnt.V} · fora/refeitas ${i.cnt.F + i.cnt.R} · sem relatório ${i.cnt.Z} · ${SOLO_ST[i.state][0]}${t.concluido === "sim" ? " · concluído" : ""} · pendências: ${i.pend.filter(p => p.sev !== "info").map(p => p.txt).slice(0, 3).join(" | ") || "nenhuma"}`; } catch { return `- [${t.nome || "Trecho"}](#solo-${t.id})`; } });
+    out.push(`Solos: ${T.length} trecho(s)${named.length ? " citados" : ""}.\n` + rows.join("\n") + (T.length > 20 ? `\n… e mais ${T.length - 20}. Lista completa: Solos › Exportar Excel.` : ""));
+  }
+  return {txt: out.join("\n").slice(0, 14000), at};
+}
+/* ---------- Ajuda que aprende: respostas prontas, registro de perguntas e cache ---------- */
+const rvHash = s => { let h = 5381; for (const c of String(s)) h = ((h * 33) ^ c.charCodeAt(0)) >>> 0; return "q" + h.toString(36); };
+const rvKey = q => rvHash([...new Set(iaWords(q).map(rvStem))].sort().join(" "));
+function rvSim(a, b) { const A = new Set(a.map(rvStem)), B = new Set(b.map(rvStem)); if (!A.size || !B.size) return 0; let i = 0; A.forEach(x => { if (B.has(x)) i++; }); return i / (A.size + B.size - i); }
+let rvAjudaP = null;
+function rvAjudaPub() { if (!rvAjudaP) rvAjudaP = (db ? db.collection("ajuda").get() : Promise.reject()).then(s => s.docs.map(d => ({id: d.id, ...d.data()})).sort((a, b) => String(a.q).localeCompare(String(b.q), "pt-BR"))).catch(() => { rvAjudaP = null; return []; }); return rvAjudaP; }
+async function rvAjudaMatch(q) {
+  const W = iaWords(q); if (W.length < 2) return null;
+  const pub = await Promise.race([rvAjudaPub(), new Promise(ok => setTimeout(() => ok([]), 2500))]);
+  const L = [...pub.map(p => ({q: p.q, t: p.a})), ...FAQ.map(([fq, a]) => ({q: fq, html: a}))];
+  let best = null, bs = 0; L.forEach(x => { const s = rvSim(W, iaWords(x.q)); if (s > bs) { bs = s; best = x; } });
+  return bs >= .55 ? best : null;
+}
+const rvTimeout = (p, ms) => Promise.race([p, new Promise(ok => setTimeout(() => ok(null), ms))]);
+async function rvLog(q, extra = {}) {
+  if (!db || !q) return; const k = rvKey(q);
+  try { const ref = db.doc(`rivetLog/${k}`), s = await rvTimeout(ref.get(), 3000), o = s && s.exists ? s.data() : {}; await ref.merge({q: o.q || q.slice(0, 300), n: (o.n || 0) + 1, first: o.first || nowIso(), last: nowIso(), ...extra}); } catch {}
+}
+async function rvNao(q) { if (!db || !q) return; const k = rvKey(q); try { const ref = db.doc(`rivetLog/${k}`), s = await rvTimeout(ref.get(), 3000), o = s && s.exists ? s.data() : {}; await ref.merge({q: o.q || q.slice(0, 300), n: o.n || 1, nao: (o.nao || 0) + 1, lastNao: nowIso(), first: o.first || nowIso(), last: o.last || nowIso()}); } catch {} }
 /* conversa: guardada só neste aparelho (sem as fotos) */
 const IA_KEY = () => "fvs-ia-" + me;
 let ia = {msgs: [], busy: false, fotos: []};
 function iaLoad() { try { ia.msgs = JSON.parse(localStorage.getItem(IA_KEY()) || "[]"); } catch { ia.msgs = []; } }
-function iaSave() { try { localStorage.setItem(IA_KEY(), JSON.stringify(ia.msgs.slice(-40).map(m => ({r: m.r, t: m.t, nf: m.nf || (m.fotos || []).length || 0, at: m.at})))); } catch {} }
+function iaSave() { try { localStorage.setItem(IA_KEY(), JSON.stringify(ia.msgs.slice(-40).map(m => ({r: m.r, t: m.t, html: m.html, nf: m.nf || (m.fotos || []).length || 0, at: m.at, mode: m.mode, err: m.err, note: m.note, dbAt: m.dbAt, nao: m.nao, refs: (m.refs || []).map(x => ({...x, t: String(x.t).slice(0, 900)}))})))); } catch {} }
 function iaCount() { const k = "fvs-ia-n-" + today(); let n = 0; try { n = +localStorage.getItem(k) || 0; localStorage.setItem(k, n + 1); } catch {} return n; }
-/* markdown simples das respostas */
+/* markdown simples das respostas (links só para FVs e trechos do próprio sistema) */
 function iaMd(s) {
   const lines = esc(s).split("\n"), out = []; let list = null;
-  const inl = x => x.replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
+  const inl = x => x.replace(/\[([^\]\n]{1,80})\]\((#(?:fv|solo)-[\w-]{1,60})\)/g, `<a href="$2" data-ialink>$1</a>`).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/(^|[^*])\*([^*\n]+)\*/g, "$1<i>$2</i>").replace(/`([^`]+)`/g, "<code>$1</code>");
   lines.forEach(l => { const m = /^\s*(?:[-*•]|\d+[.)])\s+(.*)$/.exec(l), hd = /^\s*#{1,4}\s+(.*)$/.exec(l), ol = /^\s*\d+[.)]\s/.test(l);
     if (m) { const tag = ol ? "ol" : "ul"; if (!list || list !== tag) { if (list) out.push(`</${list}>`); out.push(`<${tag}>`); list = tag; } out.push(`<li>${inl(m[1])}</li>`); return; }
     if (list) { out.push(`</${list}>`); list = null; }
@@ -8838,16 +9096,17 @@ function iaMd(s) {
   if (list) out.push(`</${list}>`);
   return out.join("");
 }
+const rvClean = t => String(t || "").replace(/^\s*\[\[DETALHE[^\]]*\]?\]?\s*/i, "");
 function iaBoot() {
   if ($("#ia-fab")) return;
   const b = document.createElement("button"); b.type = "button"; b.id = "ia-fab"; b.className = "ia-fab ui"; b.setAttribute("aria-label", "Rivet, o assistente IA: tire dúvidas do sistema e da obra"); b.title = "Rivet · assistente IA: dúvidas do sistema e da obra";
-  b.innerHTML = `<svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="8" ry="4.6" fill="currentColor"/><ellipse cx="10" cy="7.3" rx="3.2" ry="1.4" fill="rgba(255,255,255,.45)"/><rect x="9.6" y="11.5" width="4.8" height="9" rx="1.4" fill="currentColor" opacity=".85"/></svg>`;
+  b.innerHTML = RV_AVATAR(26);
   document.body.appendChild(b); document.body.classList.add("has-ia");
   b.onclick = () => { const p = $("#ia-panel"); if (p) { p.remove(); return; } const m = $("#help-menu"); if (m) m.remove(); iaOpen(); };
 }
 function iaOpen() {
   iaLoad(); const p = document.createElement("div"); p.id = "ia-panel"; p.className = "ia-panel ui"; p.setAttribute("role", "dialog"); p.setAttribute("aria-label", "Rivet, assistente IA");
-  p.innerHTML = `<div class="ia-h"><span class="ia-av"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="8" ry="4.6" fill="currentColor"/><ellipse cx="10" cy="7.3" rx="3.2" ry="1.4" fill="rgba(255,255,255,.45)"/><rect x="9.6" y="11.5" width="4.8" height="9" rx="1.4" fill="currentColor" opacity=".85"/></svg></span><div><b>Rivet</b><small>Assistente IA · dúvidas do sistema e da obra</small></div><button type="button" class="ia-hb" data-ianew title="Nova conversa" aria-label="Nova conversa">↺</button><button type="button" class="ia-hb" data-iax title="Fechar" aria-label="Fechar">✕</button></div>
+  p.innerHTML = `<div class="ia-h"><span class="ia-av">${RV_AVATAR(22)}</span><div><b>Rivet</b><small>Assistente IA · dúvidas do sistema e da obra</small></div><button type="button" class="ia-hb" data-ianew title="Nova conversa" aria-label="Nova conversa">↺</button><button type="button" class="ia-hb" data-iax title="Fechar" aria-label="Fechar">✕</button></div>
     <div class="ia-msgs" id="ia-msgs" aria-live="polite"></div>
     <div class="ia-fotos" id="ia-fotos"></div>
     <form class="ia-comp" id="ia-form"><button type="button" class="ia-cam" data-iafoto title="Anexar foto" aria-label="Anexar foto">📷</button><textarea id="ia-in" rows="1" maxlength="4000" placeholder="Pergunte ao Rivet…"></textarea><button type="submit" class="ia-send" aria-label="Enviar">➤</button>
@@ -8860,64 +9119,209 @@ function iaOpen() {
   $("[data-iax]", p).onclick = () => p.remove();
   $("[data-ianew]", p).onclick = () => { if (ia.busy) return; ia.msgs = []; iaSave(); iaRender(); inp.focus(); };
   $("[data-iafoto]", p).onclick = () => $("#ia-file", p).click();
-  $("#ia-file", p).onchange = async e => { const fs = [...e.target.files].slice(0, 4 - ia.fotos.length); e.target.value = ""; for (const f of fs) { try { const {url} = await shrinkImage(f, 1280, 420000); ia.fotos.push(url); } catch { toast(`Não foi possível ler ${f.name}.`); } } iaFotos(); };
+  $("#ia-file", p).onchange = async e => { const fs = [...e.target.files].slice(0, 4 - ia.fotos.length); e.target.value = ""; for (const f of fs) { try { const {url} = await shrinkImage(f, 1024, 300000); ia.fotos.push(url); } catch { toast(`Não foi possível ler ${f.name}.`); } } iaFotos(); };
   $("#ia-fotos", p).onclick = e => { const x = e.target.closest("[data-iarm]"); if (x) { ia.fotos.splice(+x.dataset.iarm, 1); iaFotos(); } };
   $("#ia-form", p).onsubmit = e => { e.preventDefault(); iaSend(inp.value.trim()); };
-  $("#ia-msgs", p).addEventListener("click", e => { const s = e.target.closest("[data-iasug]"); if (s) iaSend(s.dataset.iasug); if (e.target.closest("[data-iach]")) { p.remove(); chamadoForm("sup"); } const c = e.target.closest("[data-iacp]"); if (c) { const m = ia.msgs[+c.dataset.iacp]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.t).then(() => toast("Resposta copiada.")).catch(() => {}); } });
+  $("#ia-msgs", p).addEventListener("click", e => {
+    const t = e.target, g = s => t.closest(s);
+    if (g("[data-iasug]")) return iaSend(g("[data-iasug]").dataset.iasug);
+    if (g("[data-ialink]")) { if (matchMedia("(max-width:760px)").matches) p.remove(); return; }
+    const c = g("[data-iacp]"); if (c) { const m = ia.msgs[+c.dataset.iacp]; if (m && navigator.clipboard) navigator.clipboard.writeText(m.html ? (new DOMParser().parseFromString(m.html, "text/html").body.textContent || "") : rvClean(m.t)).then(() => toast("Resposta copiada.")).catch(() => {}); return; }
+    if (g("[data-iaforce]")) return iaRedo(+g("[data-iaforce]").dataset.iaforce, {force: true});
+    if (g("[data-iaplus]")) return iaRedo(+g("[data-iaplus]").dataset.iaplus, {plus: true, force: true});
+    if (g("[data-iafull]")) { const b = g("[data-iafull]"); return iaRedo(+b.dataset.iafull, {full: b.dataset.it, force: true}); }
+    const n = g("[data-ianao]"); if (n) { const i = +n.dataset.ianao, m = ia.msgs[i], u = ia.msgs[i - 1]; if (m && !m.nao) { m.nao = true; iaSave(); iaRender(); if (u && u.r === "u") rvNao(u.t); } p.remove(); chamadoForm("sup"); }
+  });
   iaRender(); setTimeout(() => inp.focus(), 50);
 }
 function iaFotos() { const box = $("#ia-fotos"); if (!box) return; box.innerHTML = ia.fotos.map((u, i) => `<span><img src="${u}" alt="Foto ${i + 1}"><button type="button" data-iarm="${i}" aria-label="Tirar foto">×</button></span>`).join(""); box.classList.toggle("on", !!ia.fotos.length); }
+function rvAnsHtml(m, i) {
+  const tag = m.mode && !m.live ? `<span class="ia-tag ia-t-${m.mode}">${m.mode === "plus" ? "🔍 " : ""}${RV_NOME[m.mode]}</span>` : "";
+  const body = m.err ? `<p class="ia-err">${esc(m.t)}</p>` : m.html ? `<div class="ia-faq">${m.html}</div>` : iaMd(rvClean(m.t)) || `<span class="ia-dots"><i></i><i></i><i></i></span>${m.status ? `<small class="ia-st">${esc(m.status)}</small>` : ""}`;
+  let extra = "";
+  if (!m.live && !m.err) {
+    if (m.mode === "ajuda") extra += `<div class="ia-note">${m.cache ? "Resposta que o Rivet já deu para essa pergunta (0 tokens)." : "Resposta pronta da Ajuda (0 tokens)."}</div>`;
+    if (m.mode === "lite") extra += `<div class="ia-note">Modo reserva: só texto, fotos voltam quando a cota renovar (por volta das 5h).</div>`;
+    if (m.note) extra += `<div class="ia-note">${esc(m.note)}</div>`;
+    if (m.refs && m.refs.length) {
+      const docs = [...new Map(m.refs.map(r => [r.id, r])).values()];
+      extra += `<div class="ia-refs"><b>Fontes</b>${m.refs.map(r => `<details><summary>${esc(r.code)} · pág. ${esc(r.pg)}${r.sec ? " · " + esc(String(r.sec).slice(0, 60)) : ""}</summary><p>${esc(r.t)}</p></details>`).join("")}<div class="ia-act">${docs.map(d => `${m.full ? "" : `<button type="button" data-iafull="${i}" data-it="${esc(d.id)}">📖 Ler a ${esc(d.code)} inteira</button>`}${d.url ? `<a href="${esc(d.url)}" target="_blank" rel="noopener">Abrir PDF</a>` : ""}`).join("")}</div></div>`;
+    }
+    if (m.dbAt) extra += `<div class="ia-note">Dados do sistema em ${esc(fmtDH(new Date(m.dbAt)))}</div>`;
+  }
+  const act = m.r === "a" && !m.live && (m.t || m.html) && !m.err ? `<div class="ia-act"><button type="button" data-iacp="${i}">Copiar</button>${m.mode === "ajuda" ? `<button type="button" data-iaforce="${i}">Perguntar ao Rivet mesmo assim</button>` : m.mode !== "plus" ? `<button type="button" data-iaplus="${i}" title="Refaz a resposta com um modelo mais forte (usa a cota menor)">🔍 Aprofundar</button>` : ""}${m.nao ? `<span class="sub">Marcada para revisão</span>` : `<button type="button" data-ianao="${i}">Não resolveu</button>`}</div>` : "";
+  return `<div class="ia-m a">${tag}${body}${extra}${act}</div>`;
+}
 function iaRender() {
   const box = $("#ia-msgs"); if (!box) return;
-  const sug = ["Como fecho e assino uma FV?", "Qual o G.C. mínimo na compactação de aterro?", "Como anexo o relatório de ensaio no Solos?", "Quais os cuidados na cura do concreto?"];
-  box.innerHTML = ia.msgs.length ? ia.msgs.map((m, i) => `<div class="ia-m ${m.r}">${m.fotos && m.fotos.length ? `<div class="ia-mf">${m.fotos.map(u => `<img src="${u}" alt="Foto enviada">`).join("")}</div>` : m.nf ? `<div class="sub">📷 ${m.nf} foto(s) enviada(s)</div>` : ""}${m.r === "u" ? `<p>${esc(m.t).replace(/\n/g, "<br>")}</p>` : m.err ? `<p class="ia-err">${esc(m.t)}</p>` : iaMd(m.t) || `<span class="ia-dots"><i></i><i></i><i></i></span>`}${m.r === "a" && !m.err && m.t && !m.live ? `<div class="ia-act"><button type="button" data-iacp="${i}">Copiar</button><button type="button" data-iach>Não resolveu? Abrir chamado</button></div>` : ""}</div>`).join("")
-    : `<div class="ia-hi"><span class="ia-hiav"><svg viewBox="0 0 24 24" width="34" height="34" aria-hidden="true"><ellipse cx="12" cy="8.5" rx="8" ry="4.6" fill="currentColor"/><ellipse cx="10" cy="7.3" rx="3.2" ry="1.4" fill="rgba(255,255,255,.45)"/><rect x="9.6" y="11.5" width="4.8" height="9" rx="1.4" fill="currentColor" opacity=".85"/></svg></span><b>Olá${myName() ? ", " + esc(myName().split(" ")[0]) : ""}! Eu sou o Rivet.</b><p>Pergunte como usar o sistema ou tire dúvidas da obra. Pode mandar foto de um serviço para eu analisar.</p><div class="ia-sugs">${sug.map(s => `<button type="button" data-iasug="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`;
+  const sug = ["Como fecho e assino uma FV?", "Qual o G.C. mínimo na compactação de aterro?", "Quantas FVs estão abertas com item reprovado?", "Quais os cuidados na cura do concreto?"];
+  box.innerHTML = ia.msgs.length ? ia.msgs.map((m, i) => m.r === "u" ? `<div class="ia-m u">${m.fotos && m.fotos.length ? `<div class="ia-mf">${m.fotos.map(u => `<img src="${u}" alt="Foto enviada">`).join("")}</div>` : m.nf ? `<div class="sub">📷 ${m.nf} foto(s) enviada(s)</div>` : ""}<p>${esc(m.t).replace(/\n/g, "<br>")}</p></div>` : rvAnsHtml(m, i)).join("") + (ia.msgs.length >= 10 && !ia.busy ? `<div class="ia-long">Conversa longa: toque em ↺ para começar uma nova. O Rivet responde mais rápido e gasta menos.</div>` : "")
+    : `<div class="ia-hi"><span class="ia-hiav">${RV_AVATAR(34)}</span><b>Olá${myName() ? ", " + esc(myName().split(" ")[0]) : ""}! Eu sou o Rivet.</b><p>Pergunte como usar o sistema, tire dúvidas da obra e das ITs ou peça um resumo dos dados (FVs, reprovações, PDA, solos).</p><div class="ia-sugs">${sug.map(s => `<button type="button" data-iasug="${esc(s)}">${esc(s)}</button>`).join("")}</div></div>`;
   box.scrollTop = box.scrollHeight;
 }
 const iaErrTxt = e => { const c = e && e.code, m = String((e && e.message) || "");
   if (c === "cfg") return isOwner || isGestor ? "O Rivet ainda não foi configurado: falta a chave do reCAPTCHA (App Check) em firebase-config.js → window.IA_SUPORTE. Veja o passo a passo no LEIA-ME." : "O Rivet ainda não foi configurado. Avise o administrador.";
   if (c === "lib") return "Não foi possível carregar o Rivet. Verifique a internet.";
+  if (c === "quota") return "A cota gratuita do Rivet acabou por hoje" + (iaCfg().groq ? " (também a do Rivet Lite)" : "") + ". Ela renova por volta das 5h. Enquanto isso, veja a Ajuda no botão \"?\".";
+  if (c === "lite-min") return "O Rivet Lite está no limite por minuto. Espere um minuto e tente de novo.";
+  if (c === "lite-net" || c === "lite") return "O Rivet Lite (reserva) não respondeu. Confira o endereço do Worker em firebase-config.js ou tente mais tarde.";
+  if (c === "lite-foto") return "Modo reserva: só texto, fotos voltam quando a cota renovar (por volta das 5h). Escreva a dúvida em texto para eu responder agora.";
+  if (c === "lite-full") return "A IT inteira não cabe no modo reserva. Tente depois que a cota renovar (por volta das 5h) ou pergunte sobre um item específico.";
   if (/app.?check|attestation|recaptcha/i.test(m)) return "O assistente recusou o acesso (verificação App Check/reCAPTCHA). Confira se o domínio do site está na chave do reCAPTCHA e se o app da Web está registrado no App Check.";
-  if (/429|quota|resource.?exhausted|rate/i.test(m)) return "O limite gratuito do Rivet foi atingido agora. Espere um pouco e tente de novo.";
   if (/api.?not.?enabled|has not been used|firebasevertexai|generativelanguage/i.test(m)) return "O Firebase AI Logic ainda não está ativado no projeto (console do Firebase › AI Logic › Começar).";
   if (/safety|blocked/i.test(m)) return "A resposta foi bloqueada pelo filtro de segurança da IA. Tente perguntar de outro jeito.";
   if (!navigator.onLine) return "Sem internet: o Rivet precisa de conexão.";
   return "Não consegui responder agora. Tente de novo em instantes."; };
-async function iaSend(text) {
-  if (ia.busy || (!text && !ia.fotos.length)) return;
-  const C = iaCfg(), lim = +C.limiteDia || 60;
-  const box = $("#ia-msgs"), inp = $("#ia-in"); if (!box) return;
-  if (iaCount() >= lim) { ia.msgs.push({r: "a", t: `Você chegou ao limite de ${lim} perguntas por dia neste aparelho. Volte amanhã ou abra um chamado no botão "?".`, err: true, at: nowIso()}); iaRender(); return; }
-  const fotos = ia.fotos.slice(), q = text || "Analise esta foto da obra.";
-  ia.msgs.push({r: "u", t: q, fotos, at: nowIso()}); ia.fotos = []; iaFotos(); if (inp) { inp.value = ""; inp.style.height = "auto"; }
-  const ans = {r: "a", t: "", live: true, at: nowIso()}; ia.msgs.push(ans); ia.busy = true; iaRender();
+function iaRedo(i, opt) { const u = ia.msgs[i - 1]; if (!u || u.r !== "u" || ia.busy) return; iaSend(u.t, {...opt, redo: i}); }
+const RV_HERE = /\b(essa|esta|este|esse|nessa|nesta|neste|nesse|aqui|desta|deste|dessa|desse|minha|meu|minhas|meus)\b/;
+async function iaSend(text, opt = {}) {
+  if (ia.busy) return;
+  const redo = opt.redo != null ? ia.msgs[opt.redo] : null, uMsg = redo ? ia.msgs[opt.redo - 1] : null;
+  if (!redo && !text && !ia.fotos.length) return;
+  const C = iaCfg(), lim = +C.limiteDia || 60, box = $("#ia-msgs"), inp = $("#ia-in"); if (!box) return;
+  const fotos = redo ? (uMsg.fotos || []).slice() : ia.fotos.slice(), q = text || "Analise esta foto da obra.";
+  let ans;
+  if (redo) { ans = redo; Object.keys(ans).forEach(k => { if (!["r", "at"].includes(k)) delete ans[k]; }); ans.t = ""; ans.live = true; }
+  else { ia.msgs.push({r: "u", t: q, fotos, at: nowIso()}); ia.fotos = []; iaFotos(); if (inp) { inp.value = ""; inp.style.height = "auto"; } ans = {r: "a", t: "", live: true, at: nowIso()}; ia.msgs.push(ans); }
+  const idx = ia.msgs.indexOf(ans), prevU = ia.msgs.slice(0, idx - 1).filter(m => m.r === "u").slice(-1)[0];
+  const r = rvRoute(q + (q.split(/\s+/).length < 6 && prevU ? " " + prevU.t : "")), here = RV_HERE.test(norm(q)) || !!(fotos.length);
+  ia.busy = true; iaRender();
+  const paint = (status) => { const el = box.querySelectorAll(".ia-m")[idx]; if (el) { el.outerHTML = rvAnsHtml(ans, idx); box.scrollTop = box.scrollHeight; } };
   try {
-    const {AI, ai} = await iaClient();
-    const hist = ia.msgs.slice(0, -2).slice(-12).filter(m => m.t && !m.err).map(m => ({role: m.r === "u" ? "user" : "model", parts: [{text: m.r === "u" && (m.fotos && m.fotos.length || m.nf) ? `[enviou ${m.fotos ? m.fotos.length : m.nf} foto(s)] ${m.t}` : m.t}]}));
-    while (hist.length && hist[0].role !== "user") hist.shift();
-    const extra = iaContext(q + " " + ia.msgs.filter(m => m.r === "u").slice(-3, -1).map(m => m.t).join(" "));
-    const parts = [...fotos.map(u => ({inlineData: {mimeType: u.slice(5, u.indexOf(";")) || "image/jpeg", data: u.slice(u.indexOf(",") + 1)}})), {text: q}];
-    const sys = IA_SYS(iaScreen() + (extra ? "\n\n" + extra : ""));
-    const tryModels = [...new Set([C.modelo, iaModelOk, ...IA_MODELOS].filter(Boolean))];
-    let lastErr = null, done = false;
-    for (const name of tryModels) {
-      try {
-        const model = AI.getGenerativeModel(ai, {model: name, systemInstruction: sys, generationConfig: {maxOutputTokens: 2048}});
-        const chat = model.startChat({history: hist}), res = await chat.sendMessageStream(parts);
-        for await (const ch of res.stream) { let t = ""; try { t = ch.text(); } catch {} if (t) { ans.t += t; const el = box.lastElementChild; if (el) { el.innerHTML = iaMd(ans.t); box.scrollTop = box.scrollHeight; } } }
-        if (!ans.t) { const r = await res.response; try { ans.t = r.text(); } catch {} }
-        iaModelOk = name; done = true; break;
-      } catch (e) { lastErr = e; const m = String(e && e.message || ""); if (!ans.t && (/404|not.?found|not supported|is not found|limit: ?0/i.test(m))) continue; throw e; }
+    /* 1. Ajuda: resposta pronta ou já dada (0 tokens) */
+    if (!opt.force && !fotos.length) {
+      const hit = await rvAjudaMatch(q);
+      if (hit) { Object.assign(ans, hit.html ? {html: hit.html} : {t: hit.t}, {mode: "ajuda"}); rvUso("ajuda"); rvLog(q); return; }
+      if (!r.db && !here) { const s = await rvTimeout(db ? db.doc(`rivetLog/${rvKey(q)}`).get() : Promise.resolve(null), 2500).catch(() => null), o = s && s.exists ? s.data() : null;
+        if (o && o.a && o.cache && Date.now() - Date.parse(o.aAt || o.last || 0) < 60 * 864e5) { Object.assign(ans, {t: o.a, mode: "ajuda", cache: true, refs: o.refs || []}); rvUso("ajuda"); rvLog(q); return; } }
     }
-    if (!done) throw lastErr || new Error("sem modelo");
+    if (iaCount() >= lim) { Object.assign(ans, {t: `Você chegou ao limite de ${lim} perguntas por dia neste aparelho. Volte amanhã ou abra um chamado no botão "?".`, err: true}); return; }
+    /* 2. contexto: buscas antes da chamada da IA */
+    ans.status = "Procurando nas ITs e nos dados…"; paint();
+    let refs = [], full = null, dbr = null;
+    if (opt.full) { full = await rvItFull(opt.full).catch(() => null); }
+    else refs = await rvItSearch(q + (prevU && q.split(/\s+/).length < 6 ? " " + prevU.t : "")).catch(() => []);
+    const detail0 = r.db && /problema|soluc|\bpda\b|plano de acao|vencid|motivo|por que|porque|causa/.test(norm(q));
+    if (r.db) dbr = await rvRetrato(q, detail0);
+    const ctxFor = (lite, detail) => {
+      const parts = [iaScreen()];
+      if (full) parts.push(`Texto completo da ${full.code} – ${full.title}${full.cut ? " (cortado no fim por tamanho)" : ""}:\n${full.txt}`);
+      else if (refs.length) parts.push(rvItTxt(lite ? refs.slice(0, 2) : refs));
+      if (r.tec && !full) { const cr = iaCrit(q, lite ? 2500 : 7000); if (cr) parts.push(cr); if (!refs.length) { const its = docLib.map(d => ({d, s: iaWords(d.title || "").filter(w => r.W.includes(w)).length})).filter(x => x.s).sort((a, b) => b.s - a.s).slice(0, 4); if (its.length) parts.push("ITs/ETs da biblioteca com nome parecido (o texto delas não foi importado para você; indique consultar): " + its.map(x => `${x.d.code || x.d.kind} – ${x.d.title}`).join("; ")); } }
+      if (dbr) parts.push(lite ? dbr.txt.slice(0, 5000) : dbr.txt);
+      return RV_SYS({plus: !!opt.plus, db: !!dbr, detail, manual: lite ? IA_MAN[0][2] + "\n" + rvManual(q, r).split("\n").slice(2).join("\n").slice(0, 1500) : rvManual(q, r), ctx: parts.join("\n\n")});
+    };
+    const histAll = ia.msgs.slice(0, idx - 1).filter(m => (m.t || m.html) && !m.err && m.mode !== "ajuda").slice(-4).map(m => ({role: m.r === "u" ? "user" : "model", parts: [{text: m.r === "u" && (m.fotos && m.fotos.length || m.nf) ? `[enviou ${m.fotos ? m.fotos.length : m.nf} foto(s)] ${m.t}` : rvClean(m.t).slice(0, 1500)}]}));
+    while (histAll.length && histAll[0].role !== "user") histAll.shift();
+    const parts = [...fotos.map(u => ({inlineData: {mimeType: u.slice(5, u.indexOf(";")) || "image/jpeg", data: u.slice(u.indexOf(",") + 1)}})), {text: q}];
+    const maxOut = opt.plus ? 3000 : full ? 2000 : 1200;
+    const onText = t => { ans.t = t; delete ans.status; const el = box.querySelectorAll(".ia-m")[idx]; if (el && !/^\s*\[\[/.test(t)) { el.innerHTML = iaMd(rvClean(t)); box.scrollTop = box.scrollHeight; } };
+    let res = null, mode = opt.plus ? "plus" : "rivet";
+    const callGem = async (detail) => {
+      if (opt.plus) { try { return await rvGemini(RV_PLUS, {sys: ctxFor(false, detail), hist: histAll, parts, maxOut, onText}); } catch (e) { if (e.code !== "quota") throw e; mode = "rivet"; ans.note = "O Rivet+ já usou a cota de hoje: respondido pelo Rivet. Renova por volta das 5h."; } }
+      return await rvGemini(rvLiteModels(), {sys: ctxFor(false, detail), hist: histAll, parts, maxOut: opt.plus ? 2000 : maxOut, onText});
+    };
+    const callLite = async (detail) => {
+      if (fotos.length && !text) throw Object.assign(new Error("lite-foto"), {code: "lite-foto"});
+      if (full) throw Object.assign(new Error("lite-full"), {code: "lite-full"});
+      ans.status = "Respondendo pelo Rivet Lite…"; paint();
+      const x = await rvGroq({sys: ctxFor(true, detail), hist: histAll.slice(-2), q, maxOut: 1000}); mode = "lite"; return x;
+    };
+    const call = async (detail) => { try { return await callGem(detail); } catch (e) { if (e.code !== "quota" || !iaCfg().groq) throw e; return await callLite(detail); } };
+    res = await call(detail0);
+    rvUso(mode, res.tk);
+    if (dbr && !detail0 && /^\s*\[\[DETALHE/i.test(res.text)) {
+      ans.t = ""; ans.status = "Buscando os problemas e o PDA…"; paint();
+      dbr = await rvRetrato(q, true); res = await call(true); rvUso(mode, res.tk);
+    }
+    ans.t = rvClean(res.text); ans.mode = mode; delete ans.status;
+    if (refs.length) ans.refs = refs; if (full) { ans.full = true; ans.refs = [{id: opt.full, code: full.code, title: full.title, url: full.url, pg: "todas", sec: "IT inteira", t: "O texto completo da IT foi enviado ao Rivet para esta resposta."}]; }
+    if (dbr) ans.dbAt = dbr.at;
     if (!ans.t.trim()) { ans.t = "Não consegui gerar uma resposta. Tente perguntar de outro jeito."; ans.err = true; }
-  } catch (e) { ans.t = iaErrTxt(e); ans.err = true; }
-  finally { ans.live = false; ia.busy = false; ia.msgs.forEach(m => { if (m.fotos && m.fotos.length) { m.nf = m.fotos.length; } }); iaSave(); iaRender(); }
+    else { const cache = !dbr && !here && !full && mode !== "lite"; rvLog(q, cache ? {a: ans.t.slice(0, 6000), aAt: nowIso(), cache: true, refs: (ans.refs || []).map(x => ({...x, t: String(x.t).slice(0, 600)})), modelo: res.model} : {modelo: res.model}); }
+  } catch (e) { ans.t = iaErrTxt(e); ans.err = true; delete ans.status; }
+  finally { ans.live = false; ia.busy = false; ia.msgs.forEach(m => { if (m.fotos && m.fotos.length) m.nf = m.fotos.length; }); iaSave(); iaRender(); }
 }
+/* ---------- Configurações › Rivet ---------- */
+function rvClusters(logs) {
+  const C = [];
+  logs.slice().sort((a, b) => (b.n || 0) - (a.n || 0)).forEach(l => {
+    const w = iaWords(l.q || ""); if (!w.length) return; let best = null, bs = 0;
+    C.forEach(c => { const s = rvSim(w, c.w); if (s > bs) { bs = s; best = c; } });
+    if (best && bs >= .5) { best.n += l.n || 1; best.nao += l.nao || 0; best.items.push(l); if (!best.a && l.a) best.a = l.a; best.ign = best.ign || !!l.ign; }
+    else C.push({w, q: l.q, n: l.n || 1, nao: l.nao || 0, items: [l], a: l.a || "", ign: !!l.ign});
+  });
+  return C;
+}
+async function rvPublicar(box, c, pub) {
+  const r = await modal({title: pub && pub.id ? "Editar resposta da Ajuda" : "Publicar na Ajuda", wide: true, body: `${c && c.items.length > 1 ? `<p class="sub" style="margin:0 0 8px">Jeitos que perguntaram: ${c.items.slice(0, 6).map(x => "“" + esc(x.q) + "”").join(" · ")}</p>` : ""}
+      <label class="fld">Pergunta (como aparece na Ajuda)<input type="text" id="rv-pq" maxlength="200" value="${esc((pub && pub.q) || (c && c.q) || "")}"></label>
+      <label class="fld">Resposta (pode usar **negrito** e listas com -)<textarea id="rv-pa" rows="9" maxlength="4000">${esc((pub && pub.a) || (c && c.a) || "")}</textarea></label>
+      <button type="button" class="btn sm" data-rvgen>✨ Gerar resposta caprichada (Rivet+)</button><span class="sub" id="rv-gst" style="margin-left:8px"></span>`,
+    onOpen: bg => { $("[data-rvgen]", bg).onclick = async () => {
+      const q = $("#rv-pq", bg).value.trim(); if (!q) return toast("Escreva a pergunta.");
+      const st = $("#rv-gst", bg), ta = $("#rv-pa", bg); st.textContent = "Gerando…"; ta.value = "";
+      const sys = `Você escreve respostas para a página de Ajuda do sistema "FVs da Obra" (Tenda, obra Parque dos Sonhos V). Responda em português do Brasil, curto e claro, com passo a passo quando for uso do sistema. Use **negrito** e listas com "-". Não invente telas que não existem no manual. Se depender da IT/ET ou do projeto, diga isso.\n\n${IA_MAN.map(x => x[2]).join("\n")}`;
+      const hits = await rvItSearch(q).catch(() => []), extra = rvItTxt(hits) + iaCrit(q, 3000), parts = [{text: `Pergunta: ${q}${c && c.items.length > 1 ? "\nOutras formas: " + c.items.slice(1, 6).map(x => x.q).join(" | ") : ""}${extra ? "\n\n" + extra : ""}`}];
+      try { let res; try { res = await rvGemini(RV_PLUS, {sys, parts, maxOut: 1500, onText: t => { ta.value = t; }}); rvUso("plus", res.tk); } catch (e) { if (e.code !== "quota") throw e; res = await rvGemini(rvLiteModels(), {sys, parts, maxOut: 1200, onText: t => { ta.value = t; }}); rvUso("rivet", res.tk); }
+        ta.value = res.text; st.textContent = res.model.includes("lite") ? "Gerado pelo Rivet (o Rivet+ está sem cota)." : "Gerado pelo Rivet+. Revise antes de publicar."; }
+      catch (e) { st.textContent = iaErrTxt(e); }
+    }; },
+    actions: [{label: "Cancelar", value: null}, {label: pub && pub.id ? "Salvar" : "Publicar na Ajuda", cls: "primary", value: bg => ({q: $("#rv-pq", bg).value.trim(), a: $("#rv-pa", bg).value.trim()}), validate: v => v.q && v.a ? "" : "Preencha a pergunta e a resposta."}]});
+  if (!r) return;
+  try { const ref = pub && pub.id ? db.doc(`ajuda/${pub.id}`) : db.collection("ajuda").doc(); await ref.set({q: r.q, a: r.a, kws: iaWords(r.q).map(rvStem), by: myName() || "", at: nowIso(), origem: c ? "rivet" : "manual", n: c ? c.n : (pub && pub.n) || 0}); rvAjudaP = null; toast("Publicado na Ajuda."); }
+  catch { toast("Não foi possível publicar. Confira as regras do Firestore."); }
+  rvConfig(box);
+}
+async function rvConfig(box) {
+  const gest = isGestor || isOwner, adm = isOwner, quem = rvQuem(), uso = rvUsoL(), esg = rvEsgL(), C = iaCfg();
+  const ateTxt = ms => { const d = new Date(ms); return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`; };
+  const models = [...rvLiteModels().map(m => [m, "Rivet"]), ...RV_PLUS.map(m => [m, "Rivet+"]), ...(C.groq ? [["groq", "Rivet Lite (Groq)"]] : [])];
+  let html = `<div class="panel"><h2 class="sec-h">Quem está respondendo agora</h2><p class="rv-quem rv-q-${quem.k}"><b>${esc(quem.t)}</b></p>
+    <div class="rv-mods">${models.map(([m, n]) => `<span class="${esg[m] > Date.now() ? "off" : iaBad.has(m) ? "bad" : ""}">${esc(n)} · ${esc(m === "groq" ? RV_GROQ : m)}${esg[m] > Date.now() ? ` · sem cota até ~${ateTxt(esg[m])}` : iaBad.has(m) ? " · indisponível" : ""}</span>`).join("")}</div>
+    ${C.groq ? "" : `<p class="sub">Rivet Lite (reserva) desligado: falta o endereço do Worker em <code>IA_SUPORTE.groq</code>. Veja o LEIA-ME.</p>`}
+    <h2 class="sec-h" style="margin-top:14px">Uso de hoje neste aparelho</h2>
+    <div class="rv-uso">${["rivet", "plus", "lite", "ajuda"].map(k => `<div><b>${(uso[k] || {}).n || 0}</b><span>${RV_NOME[k]}</span><small>${k === "ajuda" ? "0 tokens" : ((uso[k] || {}).tk || 0).toLocaleString("pt-BR") + " tokens"}</small></div>`).join("")}</div>
+    <p class="sub">Limite deste aparelho: ${+C.limiteDia || 60} perguntas por dia à IA (as respostas da Ajuda não contam). A cota do Gemini renova por volta das 5h.</p>
+    ${Object.keys(esg).length ? `<button type="button" class="btn sm ghost" data-rvclr>Tentar o Gemini de novo agora</button>` : ""}</div>`;
+  if (adm) {
+    const idx = await rvIdx();
+    html += `<div class="panel"><h2 class="sec-h">Biblioteca do Rivet (ITs e ETs)</h2><p class="sub" style="margin:0 0 8px">O Rivet lê o texto destes documentos para responder e citar a página. Importe o PDF de cada IT/ET (se for escaneado, ele lê a imagem).</p>
+      <button type="button" class="btn primary sm" data-rvimp>+ Importar ITs/ETs (PDF)</button>
+      <div class="rv-lib">${idx.length ? idx.slice().sort((a, b) => String(a.code).localeCompare(String(b.code), "pt-BR", {numeric: true})).map(d => `<div class="rv-li"><b>${esc(rvCode(d))}</b><span>${esc(d.title || "")}<small>${d.pages || "?"} pág. · ${d.nChunks || 0} trechos${d.ocr ? " · lida como imagem" : ""} · ${d.at ? fmtDate(String(d.at).slice(0, 10)) : ""}${d.by ? " · " + esc(d.by) : ""}</small></span><button type="button" class="btn sm ghost danger" data-rvdel="${esc(d.id)}">Excluir</button></div>`).join("") : `<p class="sub">Nenhuma IT importada ainda.</p>`}</div>
+      ${docLib.length ? `<p class="sub">${docLib.filter(d => !idx.some(x => x.libId === d.id)).length} de ${docLib.length} documentos da biblioteca ainda sem texto para o Rivet.</p>` : ""}</div>`;
+  }
+  if (gest) {
+    let logs = []; try { logs = (await db.collection("rivetLog").get()).docs.map(d => ({id: d.id, ...d.data()})); } catch {}
+    const lim = Date.now() - 90 * 864e5, velhos = logs.filter(l => Date.parse(l.last || l.first || 0) < lim); logs = logs.filter(l => !velhos.includes(l));
+    velhos.slice(0, 60).forEach(l => db.doc(`rivetLog/${l.id}`).delete().catch(() => {}));
+    const pub = await rvAjudaPub(), C2 = rvClusters(logs), isPub = c => pub.some(p => rvSim(c.w, iaWords(p.q)) >= .5) || FAQ.some(([fq]) => rvSim(c.w, iaWords(fq)) >= .55);
+    const sug = C2.filter(c => c.n >= 5 && !c.ign && !isPub(c)).slice(0, 12), rank = C2.slice(0, 10), nao = C2.filter(c => c.nao).sort((a, b) => b.nao - a.nao).slice(0, 6);
+    rvConfig.C = C2; rvConfig.pub = pub;
+    html += `<div class="panel"><h2 class="sec-h">Ajuda que aprende</h2><p class="sub" style="margin:0 0 8px">O sistema guarda só o texto das perguntas (sem nome e sem foto) por 90 dias e junta as parecidas. Quando uma dúvida aparece 5 vezes ou mais, ela vira sugestão: revise e publique na Ajuda. Depois disso o Rivet responde na hora, sem gastar cota.</p>
+      <h3 class="rv-h3">Sugestões para a Ajuda</h3>${sug.length ? sug.map(c => `<div class="rv-sg"><div><b>${esc(c.q)}</b><small>${c.n} pergunta(s)${c.items.length > 1 ? ` · ${c.items.length} jeitos de perguntar` : ""}${c.nao ? ` · ${c.nao} “não resolveu”` : ""}</small></div><button type="button" class="btn sm primary" data-rvpub="${C2.indexOf(c)}">Revisar e publicar</button><button type="button" class="btn sm ghost" data-rvign="${C2.indexOf(c)}">Ignorar</button></div>`).join("") : `<p class="sub">Nenhuma dúvida chegou a 5 perguntas ainda.</p>`}
+      <h3 class="rv-h3">Mais perguntadas (90 dias)</h3>${rank.length ? `<ol class="rv-rank">${rank.map(c => `<li>${esc(c.q)} <small>· ${c.n}×</small></li>`).join("")}</ol>` : `<p class="sub">Sem perguntas registradas.</p>`}
+      <h3 class="rv-h3">Mais “Não resolveu”</h3>${nao.length ? nao.map(c => `<div class="rv-sg"><div><b>${esc(c.q)}</b><small>${c.nao} “não resolveu” de ${c.n}</small></div><button type="button" class="btn sm" data-rvpub="${C2.indexOf(c)}">Escrever resposta</button></div>`).join("") : `<p class="sub">Nenhuma resposta marcada.</p>`}
+      <h3 class="rv-h3">Publicadas na Ajuda</h3>${pub.length ? pub.map((p, i) => `<div class="rv-sg"><div><b>${esc(p.q)}</b><small>${esc(p.by || "")}${p.at ? " · " + fmtDate(String(p.at).slice(0, 10)) : ""}</small></div><button type="button" class="btn sm" data-rvped="${i}">Editar</button><button type="button" class="btn sm ghost danger" data-rvprm="${i}">Tirar</button></div>`).join("") : `<p class="sub">Nada publicado ainda. As perguntas fixas da Ajuda continuam valendo.</p>`}
+      <button type="button" class="btn sm" data-rvnew style="margin-top:8px">+ Escrever pergunta nova</button></div>`;
+  }
+  box.innerHTML = html;
+  const on = (s, f) => $$(s, box).forEach(b => b.onclick = () => f(b));
+  on("[data-rvclr]", () => { try { localStorage.removeItem("fvs-ia-esg"); } catch {} iaBad.clear(); rvConfig(box); });
+  on("[data-rvimp]", () => rvImport(box));
+  on("[data-rvdel]", async b => { if (!await confirmBox("Excluir da biblioteca do Rivet?", "O texto deste documento sai do Rivet. O PDF na biblioteca de ITs continua.", "Excluir", true)) return; const id = b.dataset.rvdel; try { const s = await db.collection(`itx/${id}/partes`).get(); for (const d of s.docs) await db.doc(`itx/${id}/partes/${d.id}`).delete(); await db.doc(`itx/${id}`).delete(); toast("Excluído."); } catch { toast("Não foi possível excluir."); } rvIdxP = null; rvPartes.clear(); rvConfig(box); });
+  on("[data-rvpub]", b => rvPublicar(box, rvConfig.C[+b.dataset.rvpub]));
+  on("[data-rvign]", async b => { const c = rvConfig.C[+b.dataset.rvign]; await Promise.all(c.items.map(l => db.doc(`rivetLog/${l.id}`).merge({ign: true}).catch(() => {}))); toast("Sugestão ignorada."); rvConfig(box); });
+  on("[data-rvped]", b => rvPublicar(box, null, rvConfig.pub[+b.dataset.rvped]));
+  on("[data-rvprm]", async b => { const p = rvConfig.pub[+b.dataset.rvprm]; if (!await confirmBox("Tirar da Ajuda?", `“${esc(p.q)}” deixa de aparecer na Ajuda.`, "Tirar", true)) return; try { await db.doc(`ajuda/${p.id}`).delete(); rvAjudaP = null; toast("Retirado da Ajuda."); } catch { toast("Não foi possível retirar."); } rvConfig(box); });
+  on("[data-rvnew]", () => rvPublicar(box, null, {}));
+}
+
 async function supportFlow() {
+  const pub = await rvTimeout(rvAjudaPub(), 2500) || [];
   const r = await modal({title: "🛟 Suporte", wide: true, body: `<p class="sub" style="margin:0 0 10px">Veja se a sua dúvida já tem resposta. Se não tiver, fale com o suporte.</p>
       <input type="search" id="faq-q" placeholder="Buscar na ajuda… (ex.: fechar, foto, mapa)" autocomplete="off" style="width:100%">
-      <div class="faq" id="faq">${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div>`,
+      <div class="faq" id="faq">${pub.map(x => `<details><summary>${esc(x.q)} <span class="faq-new" title="Pergunta frequente aprendida com o Rivet">frequente</span></summary><div class="faq-a">${iaMd(x.a)}</div></details>`).join("")}${FAQ.map(([q, a]) => `<details><summary>${esc(q)}</summary><p>${a}</p></details>`).join("")}</div>`,
     onOpen: bg => { $("#faq-q", bg).oninput = e => { const q = norm(e.target.value); $$("#faq details", bg).forEach(d => { const hit = !q || norm(d.textContent).includes(q); d.classList.toggle("hidden", !hit); if (q && hit) d.open = true; }); }; },
     actions: [{label: "Fechar", value: null}, {label: "Ainda preciso de ajuda", cls: "primary", value: "form"}]});
   if (r === "form") chamadoForm("sup");
@@ -9035,6 +9439,7 @@ const CFG = [
   {k: "gestao", t: "Gestão da equipe", ic: "🛡", d: "Pessoas, acessos por obra e equipe, registro de acessos", href: "#equipe", gest: true},
   {k: "usuarios", t: "Usuários e cargos", ic: "🪪", d: "Cargo e função de cada pessoa", gest: true},
   {k: "licencas", t: "Licenças temporárias", ic: "⏳", d: "Liberar alguém de fora para ver (sem editar) por um prazo", gest: true},
+  {k: "rivet", t: "Rivet (assistente IA)", ic: "🔩", d: "Quem está respondendo, uso de hoje, biblioteca de ITs e ajuda que aprende"},
   {k: "dados", t: "Dados e aparelho", ic: "💾", d: "Envios pendentes, uso offline e memória do aparelho"},
   {k: "sobre", t: "Sobre e atalhos", ic: "ℹ️", d: "Versão, atalhos de teclado e ajuda"}
 ];
@@ -9076,6 +9481,8 @@ async function renderConfig(sec) {
     body = `<div class="panel"><h2 class="sec-h">Usuários e cargos · ${esc((FRENTES[curFrente] || {}).nome || "")}</h2><p class="sub" style="margin:0 0 10px">Só a gestão define o cargo. Ele aparece no perfil da pessoa e na busca do Social.</p>
       <input type="search" id="us-q" placeholder="Buscar pessoa…" style="width:100%;max-width:360px;margin-bottom:8px"><datalist id="cg-l">${CARGOS.map(c => `<option>${esc(c)}</option>`).join("")}</datalist>
       <div class="us-list">${L2.map(u => `<div class="us-row" data-us="${esc(u.uid)}"><span class="soc-av">${avatarHtml(u)}</span><div class="us-n"><b>${esc(u.full || u.name)}</b><small>${esc(u.apelido ? "“" + u.apelido + "” · " : "")}${esc(u.email)} · ${esc(socPerfil(u, acc))}</small></div><input type="text" list="cg-l" value="${esc(u.cargo || "")}" placeholder="Cargo" data-cg maxlength="60"><button type="button" class="btn sm" data-cgs>Salvar</button></div>`).join("") || `<p class="sub">Ninguém nesta equipe.</p>`}</div></div>`;
+  } else if (sec === "rivet") {
+    body = `<div id="rv-box"><div class="panel"><p class="sub">Carregando…</p></div></div>`;
   } else if (sec === "licencas" && isGestor) {
     body = `<div id="lic-box"><div class="panel"><p class="sub">Carregando…</p></div></div>`;
   } else if (sec === "dados") {
@@ -9104,6 +9511,7 @@ async function renderConfig(sec) {
   if (q("[data-hc]")) q("[data-hc]").onchange = e => setHc(e.target.checked);
   if (q("[data-carimbo]")) q("[data-carimbo]").onchange = e => { try { localStorage.setItem("fvs-carimbo", e.target.checked ? "1" : "0"); } catch {} toast(e.target.checked ? "Carimbo ligado neste aparelho." : "Carimbo desligado neste aparelho."); };
   if (q("#lic-box")) renderLicencas(q("#lic-box"));
+  if (q("#rv-box")) rvConfig(q("#rv-box"));
   $$("[data-np]", v).forEach(c => c.onchange = () => { try { localStorage.setItem("fvs-n-" + c.dataset.np, c.checked ? "1" : "0"); } catch {} });
   if (q("#us-q")) q("#us-q").oninput = e => { const s0 = norm(e.target.value); $$(".us-row", v).forEach(r => r.classList.toggle("hidden", !!s0 && !norm(r.textContent).includes(s0))); };
   $$("[data-cgs]", v).forEach(b => b.onclick = async () => { const r = b.closest("[data-us]"), uid0 = r.dataset.us, cg = $("[data-cg]", r).value.trim(); try { await db.doc(`users/${uid0}`).merge({cargo: cg}); const u = team.find(x => x.uid === uid0); if (u) u.cargo = cg; if (uid0 === me) myProf.cargo = cg; toast("Cargo salvo."); } catch { toast("Não foi possível salvar. Publique as regras novas do Firebase."); } });
