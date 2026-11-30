@@ -1446,6 +1446,73 @@ label.fld,div.fld{font-size:13px;font-weight:600}
 .prob-tbl textarea,.pda-tbl textarea{color:#000;-webkit-text-fill-color:#000}
 .prob-tbl td.x,.pda-tbl td.x{width:40px!important;padding:0 0 0 6px}
 .rdots-n{top:-2px;right:-2px}
+/* painel etapa B: gráficos */
+.pa-chipf{display:flex;gap:8px;align-items:center;font-size:13px;color:var(--muted);margin-bottom:12px}
+.pa-chipf button{border:1px solid var(--red);color:var(--red);background:var(--panel);border-radius:var(--r);padding:3px 9px;font-weight:600;font-size:13px}
+.pa-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pa-c{margin:0;padding:16px 18px;border-radius:var(--r2)}
+.pa-c h2{margin:0 0 2px}
+.pa-c>.sub{margin:0 0 12px;font-size:13px}
+.pa-w{grid-column:1/-1}
+.pa-svg{width:100%;height:auto;display:block;overflow:visible}
+.pa-l{font:500 13px var(--f);fill:var(--graphite)}
+.pa-v{font:700 13px var(--f);fill:var(--ink)}
+.pa-ax{font:500 11.5px var(--f);fill:var(--muted)}
+.pa-svg .pa-gl{stroke:var(--line);stroke-width:1}
+.pa-hit:hover rect[rx]{filter:brightness(.88)}
+.pa-keys{display:flex;gap:16px;flex-wrap:wrap;font-size:12.5px;color:var(--graphite);margin-top:10px}
+.pa-keys i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.pa-heat{display:grid;grid-template-columns:110px repeat(6,minmax(0,1fr));gap:2px;font-size:13px}
+.pa-hc{padding:9px 4px;text-align:center;font-weight:600;border-radius:2px;font-variant-numeric:tabular-nums}
+.pa-hc.h{background:none;color:var(--muted);font-size:12.5px;font-weight:600;padding-bottom:4px}
+.pa-hc.rl{background:none;text-align:left;color:var(--ink);padding-left:0}
+.pa-hc[data-tip]:hover{outline:2px solid var(--ink);outline-offset:-2px}
+.pa-leg{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);margin-top:10px}
+.pa-leg i{display:block;width:140px;height:8px;border-radius:2px}
+.pa-age{display:flex;align-items:flex-end;gap:10px;height:170px;padding-top:6px}
+.pa-ag{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;justify-content:flex-end;height:100%}
+.pa-ag i{display:block;width:100%;max-width:56px;background:var(--graphite);border-radius:2px 2px 0 0}
+.pa-ag.late i{background:var(--red)}
+.pa-ag b{font-family:var(--fd);font-weight:800;font-size:24px;line-height:1;color:var(--ink)}
+.pa-ag span{font-size:12px;color:var(--muted);text-align:center}
+.pa-st{display:grid;gap:10px}
+.pa-sr{display:grid;grid-template-columns:140px 1fr 88px;gap:10px;align-items:center;font-size:13.5px}
+.pa-sn{color:var(--ink);font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pa-sb{display:flex;gap:2px;height:14px;background:var(--fill);border-radius:2px;overflow:hidden}
+.pa-sb i{display:block;height:100%}
+.pa-sv{text-align:right;font-weight:600;color:var(--graphite)}
+.pa-sv .bad,.pa-tbl .bad,.pa-faixas .bad{color:var(--red)}
+.pa-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pa-mini div{display:grid;gap:4px;border-top:2px solid var(--line);padding-top:8px}
+.pa-mini b{font-family:var(--fd);font-weight:800;font-size:34px;line-height:1;color:var(--ink)}
+.pa-mini span{font-size:13px;color:var(--muted)}
+.pa-tip{position:fixed;z-index:90;display:none;background:var(--ink);color:var(--panel);font-size:12.5px;padding:6px 9px;border-radius:var(--r);pointer-events:none;max-width:230px}
+.pa-c h2 .pn-c{font-family:var(--f);font-size:13px;vertical-align:middle}
+.pa-tw{overflow-x:auto}
+.pa-grid{margin:0 0 12px}
+[data-pnitem],[data-pncat],[data-pnfold]{cursor:pointer}
+.pa-sr[data-pncat]:hover .pa-sn,.pa-sr[data-pnfold]:hover .pa-sn,.pa-sr[data-pnitem]:hover .pa-sn{color:var(--red)}
+.pa-sv b.bad{color:var(--red);margin-left:4px}
+@media (max-width:900px){.pa-grid{grid-template-columns:1fr}}
+@media (max-width:760px){.pa-heat{font-size:11.5px}.pa-hc.h{font-size:10.5px}.pa-sr{grid-template-columns:104px 1fr 70px;font-size:12.5px}.pa-mini{grid-template-columns:1fr}}
+/* quem está online */
+.on-btn{display:inline-flex;align-items:center;gap:6px;background:none;border:1px solid rgba(255,255,255,.7);color:#fff;border-radius:var(--r);padding:4px 9px;font-weight:600;font-size:12.5px}
+.on-btn:hover{background:rgba(0,0,0,.14)}
+.on-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#3ddc6a;box-shadow:0 0 0 2px rgba(255,255,255,.9);flex:none}
+.on-panel{position:fixed;z-index:80;width:min(340px,calc(100vw - 16px));max-height:70vh;overflow:auto;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:var(--r2);box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.on-h{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.on-i{display:flex;gap:10px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line)}
+.on-i:last-child{border-bottom:0}
+.on-i>div{flex:1;min-width:0;display:grid;gap:1px}
+.on-i small{color:var(--muted);font-size:12px}
+.on-av{position:relative;flex:none;width:34px;height:34px;border-radius:var(--r);background:var(--fill);display:grid;place-items:center;font-weight:700;color:var(--ink)}
+.on-av .on-dot{position:absolute;right:-3px;bottom:-3px}
+.soc-it .soc-av{position:relative}
+.soc-it.on-line .soc-av::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#2fbf5a;box-shadow:0 0 0 2px var(--panel)}
+.tm-last{display:block;font-size:11.5px;color:var(--muted);word-break:normal;margin-top:2px}
+.tm-last.on{color:var(--ok);font-weight:700}.tm-last.on .on-dot{width:7px;height:7px;box-shadow:none;margin-right:5px;vertical-align:0}
+.tm-last.old{color:var(--red)}
+@media (max-width:760px){.on-btn .on-t{display:none}.on-btn{padding:4px 7px}}
 /* modo escuro no mesmo sistema */
 body.dark{--ink:#f2f2f0;--graphite:#cfd0cd;--muted:#9a9b97;--bg:#151614;--panel:#1d1e1c;--fill:#262724;--line:#363734}
 body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
@@ -2099,8 +2166,7 @@ async function newFvDialog(preTpl) {
   const body = `<div class="grid2">
     <label class="fld" style="grid-column:1/-1">Buscar modelo<input type="search" id="n-filter" placeholder="Digite parte do nome ou código (ex.: estaca, FV030)"></label>
     <label class="fld" style="grid-column:1/-1">Modelo da FV<select id="n-tpl">${tplOptions(list, preTpl, "")}</select></label>
-    <label class="fld">Pasta<select id="n-folder">${folderOptions(curFolder)}</select></label>
-    <label class="fld">Equipe (onde a FV aparece)<select id="n-frente">${FV_EQ.filter(k => canEq(k) || k === eqFv()).map(k => `<option value="${k}" ${k === eqFv() ? "selected" : ""}>${esc(FRENTES[k].nome)}</option>`).join("")}</select></label>
+    <label class="fld" style="grid-column:1/-1">Pasta<select id="n-folder">${folderOptions(curFolder)}</select></label>
     <label class="fld">Obra<input type="text" id="n-obra" list="dl-obras" value="${esc(lastObra)}" placeholder="Nome da obra"></label>
     <label class="fld">Local (conjunto)<input type="text" id="n-local" placeholder="Escolha ou digite: Trechos, Bloco, Piscina…"></label>
     <label class="fld">Data de abertura<input type="date" id="n-ab" value="${today()}"></label>
@@ -2109,7 +2175,7 @@ async function newFvDialog(preTpl) {
     <div class="fld" style="grid-column:1/-1"><span id="n-loclbl">Locais inspecionados</span>${chipHtml("n-cols", "Digite ou escolha da lista (ex.: Trecho 1) e aperte Enter")}<button type="button" class="btn sm tmap-pickbtn hidden" id="n-tmap">${ui("map")} Escolher os trechos no mapa de trechos</button></div>
   </div><datalist id="dl-obras">${obras.map(o => `<option value="${esc(o)}">`).join("")}</datalist>`;
   const res = await modal({title:"Nova FV", body, actions:[{label:"Cancelar", value:null},{label:"Criar FV", cls:"primary", value: bg => ({
-    tpl: $("#n-tpl", bg).value, folder: $("#n-folder", bg).value, frente: $("#n-frente", bg).value, obra: $("#n-obra", bg).value.trim(), local: $("#n-local", bg).value.trim(), abertura: $("#n-ab", bg).value,
+    tpl: $("#n-tpl", bg).value, folder: $("#n-folder", bg).value, frente: eqFv(), obra: $("#n-obra", bg).value.trim(), local: $("#n-local", bg).value.trim(), abertura: $("#n-ab", bg).value,
     conferente: myName() || $("#n-conf", bg).value.trim(), gestor: $("#n-gest", bg).value, cols: bg._cf ? bg._cf.get() : []
   })}], onOpen: bg => {
     const upd = () => { const t = templates.get($("#n-tpl", bg).value); $("#n-loclbl", bg).textContent = `Locais inspecionados · ${t?.localLabel || "Local"} · ${tplMaxCols(t)} por folha (o que passar vai para uma nova folha)`; };
@@ -2420,7 +2486,7 @@ function showPop(btn, itId, cid) {
     const v = b.dataset.v; if (v === curV) return;
     const ck = itId + "_" + cid;
     if (v === "AR") return reinspFoto(id, it, col, ck);
-    patch(`fvs/${id}`, stamp({cells: {[ck]: v}}));
+    patch(`fvs/${id}`, stamp({cells: {[ck]: v}, ...(v === "R" ? {cellT: {[ck]: {r: nowIso()}}} : {})}));
     if (v === "R") ncTrack(id, ck, {itId, n: it.n, local: col.name}); else if (ncSess.get(id)) ncSess.get(id).delete(ck);
     logAct(id, `${it.n} em ${col.name}: ${ST[v].name}`);
     if (v === "R") setTimeout(() => {
@@ -3524,6 +3590,7 @@ function myPda() {
 function bellRender() {
   let b = $("#bell");
   if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "bell"; b.className = "bell-btn"; b.onclick = notifPanel; $("header.top .wrap").insertBefore(b, $("#hc-btn") || $("#userbox")); }
+  const ob = $("#on-btn"); if (ob && ob.nextElementSibling !== b) b.before(ob);
   const L = myPda(), late = L.filter(x => x.d !== null && x.d < 0).length, soon = L.filter(x => x.d !== null && x.d >= 0 && x.d <= 3).length;
   const NL = notifList(), nM = typeof socUnreadN === "function" ? socUnreadN() : 0, nUn = NL.filter(n => !n.lida).length + nM, crit = NL.some(n => !n.lida && (n.urg === "critica" || n.urg === "alta"));
   b.innerHTML = `<span aria-hidden="true">${ui("bell")}</span>${nUn ? `<span class="bell-n ${crit ? "bad" : ""}">${nUn}</span>` : ""}`;
@@ -5146,12 +5213,116 @@ function pnItemSec(L) {
     <div class="pn-kpis" style="margin:8px 0 12px"><div class="pn-kpi"><span>FVs com o item</span><b>${rows.length}</b><small>${t.total} verificação(ões)</small></div><div class="pn-kpi ok"><span>Aprovado</span><b>${ap}%</b><small>${t.A + t.AR} de ${t.total - t.NA} aplicáveis</small></div><div class="pn-kpi bad"><span>Reprovado</span><b>${t.R}</b><small>sem reinspeção</small></div><div class="pn-kpi"><span>A verificar</span><b>${t.E}</b><small>em branco</small></div><div class="pn-kpi"><span>Não aplicável</span><b>${t.NA}</b><small>NA</small></div></div>
     <div class="tbl-wrap"><table class="pn-tbl"><thead><tr><th>FV</th><th>Item</th><th>Andamento</th><th>Aprov.</th><th>Reprov.</th><th>A verificar</th><th>Reprovado em</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="#fv-${esc(r.f.id)}"><b>${esc(r.f.code || "")}</b> ${esc(r.f.local || "")}</a></td><td>${esc(r.n)}</td><td style="min-width:140px">${barHtml(r.s)}</td><td>${pctTxt(r.s)}</td><td>${r.s.R || "—"}</td><td>${r.s.E || "—"}</td><td>${esc(r.rep.join(", ")) || "—"}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
+/* ---------- Painel, etapa B: onde está o problema e andamento ---------- */
+const pnCap = t => { t = String(t || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
+const PN_FX = [[0, 30, "0 a 30"], [30, 60, "30 a 60"], [60, 90, "60 a 90"], [90, 180, "90 a 180"], [180, Infinity, "mais de 180"]];
+/* problemas registrados (tabela da FV e F.007): ficam em subcoleções, então são lidos só quando o painel abre, com cache de 10 minutos */
+const pnObs = new Map(); let pnObsBusy = false;
+async function pnObsLoad(L) {
+  if (!db || pnObsBusy) return;
+  const falta = L.filter(f => { const c = pnObs.get(f.id); return !c || Date.now() - c.t > 600000; });
+  if (!falta.length) return;
+  pnObsBusy = true;
+  try {
+    for (let i = 0; i < falta.length; i += 8) {
+      await Promise.all(falta.slice(i, i + 8).map(async f => {
+        try { const sn = await db.collection(`fvs/${f.id}/obs`).get(); pnObs.set(f.id, {t: Date.now(), L: sn.docs.map(d => d.data()).filter(o => !o.trashAt && String(o.problema || "").trim())}); }
+        catch { pnObs.set(f.id, {t: Date.now(), L: []}); }
+      }));
+    }
+  } finally { pnObsBusy = false; }
+  if (location.hash === "#painel" && !document.activeElement?.closest?.(".pn-filters")) renderPainel();
+}
+function pnChartsHtml(L, LP, R) {
+  const MOB = innerWidth < 760, W = MOB ? 340 : 560;
+  // por item e por local: inspecionados, reprovados de primeira (R) e corrigidos (AR)
+  const itens = new Map(), locais = new Map(), cruz = new Map();
+  let reiT = 0, reiN = 0;
+  LP.forEach(f => { const cols = activeCols(f), cells = f.cells || {}, ct = f.cellT || {};
+    (f.items || []).forEach(it => { const lb = itemLbl(it); if (!lb) return;
+      cols.forEach(([cid, c]) => { const k = it.id + "_" + cid, v = cells[k]; if (v !== "A" && v !== "R" && v !== "AR") return;
+        const ln = String(c.name).trim(), rep = v !== "A" ? 1 : 0;
+        const a = itens.get(lb) || {n: 0, r: 0}; a.n++; a.r += rep; itens.set(lb, a);
+        const b = locais.get(ln) || {n: 0, r: 0}; b.n++; b.r += rep; locais.set(ln, b);
+        const x = cruz.get(ln + "\u0001" + lb) || {n: 0, r: 0}; x.n++; x.r += rep; cruz.set(ln + "\u0001" + lb, x);
+        const t = ct[k]; if (v === "AR" && t && t.r && t.ar) { const d = (new Date(t.ar) - new Date(t.r)) / 864e5; if (d >= 0) { reiT += d; reiN++; } }
+      }); }); });
+  const top = [...itens.entries()].filter(([, a]) => a.r).sort((a, b) => b[1].r - a[1].r || b[1].n - a[1].n).slice(0, 10);
+  // 1. itens que mais reprovam
+  const barsItens = () => { if (!top.length) return `<div class="pn-okmsg">✓ Nenhum item reprovado nas FVs do período.</div>`;
+    const mx = top[0][1].r, rh = 26, LX = MOB ? 150 : 270, BW = MOB ? 140 : 240, h = top.length * rh + 6;
+    return `<svg viewBox="0 0 ${W} ${h}" class="pa-svg" role="img" aria-label="Itens que mais reprovam">${top.map(([lb, a], i) => { const y = i * rh + 3, w = Math.max(4, a.r / mx * BW), nm0 = pnCap(lb), nm = nm0.length > (MOB ? 22 : 38) ? nm0.slice(0, MOB ? 21 : 37) + "…" : nm0;
+      return `<g class="pa-hit" data-pnitem="${esc(lb)}" data-tip="${esc(nm0)}: ${a.r} de ${a.n} verificações reprovaram (${Math.round(100 * a.r / a.n)}%)"><rect x="0" y="${y}" width="${W}" height="${rh}" fill="transparent"/><text x="0" y="${y + 17}" class="pa-l">${esc(nm)}</text><rect x="${LX}" y="${y + 6}" width="${w}" height="14" rx="2" fill="${i < 3 ? "var(--red)" : "#e58b85"}"/><text x="${LX + 6 + w}" y="${y + 17}" class="pa-v">${a.r}</text></g>`; }).join("")}</svg>`; };
+  // 2. mapa de calor local × item
+  const heat = () => { const its = top.slice(0, MOB ? 5 : 6).map(([lb]) => lb);
+    const locs = [...locais.entries()].filter(([, b]) => b.r).sort((a, b) => b[1].r - a[1].r || b[1].n - a[1].n).slice(0, 10).map(([ln]) => ln).sort((a, b) => a.localeCompare(b, "pt-BR", {numeric: true}));
+    if (!its.length || !locs.length) return `<div class="pn-okmsg">✓ Nenhuma reprovação para cruzar por local.</div>`;
+    const curto = lb => { const t = pnCap(lb); return t.length > (MOB ? 9 : 16) ? t.slice(0, MOB ? 8 : 15) + "." : t; };
+    return `<div class="pa-heat" style="grid-template-columns:${MOB ? 78 : 120}px repeat(${its.length},minmax(0,1fr))" role="table" aria-label="Reprovação por local e item"><div class="pa-hc h"></div>${its.map(lb => `<div class="pa-hc h" title="${esc(pnCap(lb))}">${esc(curto(lb))}</div>`).join("")}${locs.map(ln => `<div class="pa-hc rl">${esc(ln)}</div>${its.map(lb => { const x = cruz.get(ln + "\u0001" + lb); if (!x) return `<div class="pa-hc" style="background:var(--fill);color:var(--muted)" data-tip="${esc(ln)}, ${esc(pnCap(lb))}: não inspecionado">·</div>`;
+      const p = Math.round(100 * x.r / x.n); return `<div class="pa-hc" data-pnitem="${esc(lb)}" data-tip="${esc(ln)}, ${esc(pnCap(lb))}: ${x.r} de ${x.n} reprovaram (${p}%)" style="background:${p ? `color-mix(in srgb, var(--red) ${Math.min(100, 12 + p * 1.4)}%, var(--panel))` : "var(--fill)"};color:${p > 38 ? "#fff" : "var(--graphite)"}">${p ? p + "%" : "–"}</div>`; }).join("")}`).join("")}</div>
+      <div class="pa-leg"><span>0%</span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--red) 12%,var(--panel)),var(--red))"></i><span>60% ou mais</span></div>`; };
+  // 3. itens com mais problemas registrados
+  const probs = () => { const falta = LP.some(f => !pnObs.has(f.id)); if (falta && !pnObs.size) return `<div class="sub">Carregando os problemas registrados…</div>`;
+    const cnt = new Map(); LP.forEach(f => { const c = pnObs.get(f.id); if (!c) return; const byId = new Map((f.items || []).map(it => [it.id, it])); c.L.forEach(o => { const it = byId.get(o.item), lb = it ? itemLbl(it) : "SEM ITEM", x = cnt.get(lb) || {fv: 0, f7: 0}; o.sheet === "f007" ? x.f7++ : x.fv++; cnt.set(lb, x); }); });
+    const L2 = [...cnt.entries()].sort((a, b) => (b[1].fv + b[1].f7) - (a[1].fv + a[1].f7)).slice(0, 8);
+    if (!L2.length) return `<div class="pn-okmsg">✓ Nenhum problema registrado nas FVs do período.</div>`;
+    const mx = L2[0][1].fv + L2[0][1].f7;
+    return `<div class="pa-st">${L2.map(([lb, x]) => `<div class="pa-sr" ${lb !== "SEM ITEM" ? `data-pnitem="${esc(lb)}"` : ""} data-tip="${esc(pnCap(lb))}: ${x.fv} na tabela da FV, ${x.f7} na F.007"><span class="pa-sn">${esc(pnCap(lb))}</span><span class="pa-sb">${x.fv ? `<i style="width:${x.fv / mx * 100}%;background:var(--graphite)"></i>` : ""}${x.f7 ? `<i style="width:${x.f7 / mx * 100}%;background:#9a9b97"></i>` : ""}</span><span class="pa-sv">${x.fv + x.f7}</span></div>`).join("")}</div>
+      <div class="pa-keys"><span><i style="background:var(--graphite)"></i>Tabela da FV</span><span><i style="background:#9a9b97"></i>F.007</span>${falta ? `<span class="sub">Carregando o restante…</span>` : ""}</div>`; };
+  // 4. abertas × fechadas por semana (segunda a domingo)
+  const semanas = () => { const seg = y => { const d = new Date(y + "T12:00:00"), w = (d.getDay() + 6) % 7; d.setDate(d.getDate() - w); return ymdOf(d); };
+    const fim = seg(R.fim), S = []; let ini = seg(R.ini); const nS = Math.round(ymdDiff(ini, fim) / 7) + 1;
+    if (nS < 8) ini = ymdAdd(fim, -7 * 7); else if (nS > 26) ini = ymdAdd(fim, -25 * 7);
+    for (let k = ini; k <= fim; k = ymdAdd(k, 7)) S.push(k);
+    const ab = S.map(k => L.filter(f => { const d = fvDia(f); return d >= k && d <= ymdAdd(k, 6); }).length), fe = S.map(k => L.filter(f => f.status === "fechada" && f.fechamento >= k && f.fechamento <= ymdAdd(k, 6)).length);
+    const mx = Math.max(4, ...ab, ...fe), h = 220, pl = 28, pb = 28, cw = (W - pl - 6) / S.length, bw = Math.max(4, Math.min(16, cw / 2 - 3)), y = v => h - pb - v / mx * (h - pb - 14);
+    const step = mx <= 5 ? 1 : mx <= 12 ? 2 : Math.ceil(mx / 5); let g = "";
+    for (let t = 0; t <= mx; t += step) g += `<line x1="${pl}" x2="${W}" y1="${y(t)}" y2="${y(t)}" class="pa-gl"/><text x="${pl - 6}" y="${y(t) + 4}" class="pa-ax" text-anchor="end">${t}</text>`;
+    const lblEvery = Math.ceil(S.length / (MOB ? 5 : 9));
+    return `<svg viewBox="0 0 ${W} ${h}" class="pa-svg" role="img" aria-label="FVs abertas e fechadas por semana">${g}${S.map((k, i) => { const x = pl + i * cw + cw / 2;
+      return `<g class="pa-hit" data-tip="Semana de ${fmtDM(k)}: ${plu(ab[i], "aberta", "abertas")}, ${plu(fe[i], "fechada", "fechadas")}"><rect x="${x - cw / 2}" y="0" width="${cw}" height="${h}" fill="transparent"/>${ab[i] ? `<rect x="${x - bw - 1}" y="${y(ab[i])}" width="${bw}" height="${y(0) - y(ab[i])}" rx="2" fill="var(--graphite)"/>` : ""}${fe[i] ? `<rect x="${x + 1}" y="${y(fe[i])}" width="${bw}" height="${y(0) - y(fe[i])}" rx="2" fill="var(--ok)"/>` : ""}${i % lblEvery === 0 ? `<text x="${x}" y="${h - 9}" class="pa-ax" text-anchor="middle">${fmtDM(k)}</text>` : ""}</g>`; }).join("")}</svg>
+      <div class="pa-keys"><span><i style="background:var(--graphite)"></i>Abertas</span><span><i style="background:var(--ok)"></i>Fechadas</span></div>`; };
+  // 5. idade das FVs abertas
+  const idade = () => { const ab = L.filter(f => f.status !== "fechada").map(fvAge); if (!ab.length) return `<div class="pn-okmsg">✓ Nenhuma FV aberta.</div>`;
+    const F = PN_FX.map(([a, b, t]) => ({t, n: ab.filter(d => d >= a && d < b).length, late: a >= 60})), mx = Math.max(1, ...F.map(x => x.n));
+    return `<div class="pa-age">${F.map(x => `<div class="pa-ag ${x.late ? "late" : ""}" data-tip="${x.t} dias: ${plu(x.n, "FV aberta", "FVs abertas")}"><b>${x.n}</b><i style="height:${Math.max(x.n ? 4 : 0, x.n / mx * 110)}px"></i><span>${x.t} dias</span></div>`).join("")}</div>`; };
+  // 6. situação por categoria e por pasta (barras empilhadas)
+  const stack = (rows, attr) => rows.length ? `<div class="pa-st">${rows.map(r => { const s = sumStats(r.list), base = s.total || 1, pc = pctAprov(s);
+      return `<div class="pa-sr" ${attr}="${esc(r.key)}" data-tip="${esc(r.name)}: ${plu(r.list.length, "FV", "FVs")}. ${s.A} aprovados, ${s.AR} após reinspeção, ${s.R} reprovados, ${s.E} a verificar, ${s.NA} não se aplica"><span class="pa-sn" style="padding-left:${(r.depth || 0) * 12}px">${esc(r.name)}</span><span class="pa-sb">${[["A", "var(--ok)"], ["AR", "#6aa583"], ["R", "var(--red)"], ["E", "#cfd0cd"], ["NA", "#e6e7e5"]].map(([k, c]) => s[k] ? `<i style="width:${s[k] / base * 100}%;background:${c}"></i>` : "").join("")}</span><span class="pa-sv">${pc === null ? "—" : pc + "%"}${s.R ? ` <b class="bad">${s.R}</b>` : ""}</span></div>`; }).join("")}</div>` : `<div class="sub">Nenhuma FV no período.</div>`;
+  const keys = `<div class="pa-keys"><span><i style="background:var(--ok)"></i>Aprovado</span><span><i style="background:#6aa583"></i>Após reinspeção</span><span><i style="background:var(--red)"></i>Reprovado</span><span><i style="background:#cfd0cd"></i>A verificar</span><span><i style="background:#e6e7e5;outline:1px solid #cfd0cd"></i>Não se aplica</span></div>`;
+  const fOpts = [...folders.keys()].map(id => ({id, p: pathText(id)})).sort((a, b) => a.p.localeCompare(b.p, "pt-BR"));
+  const rowsCat = Object.keys(CATS).map(k => ({key: k, name: CATS[k], list: LP.filter(f => (f.cat || "OUTRO") === k)})).filter(r => r.list.length);
+  const rowsPasta = [{key: "", name: "Sem pasta", depth: 0, list: LP.filter(f => !f.folder || !folders.has(f.folder))}]
+    .concat(fOpts.filter(o => !pnl.folder || o.id === pnl.folder || inFolder({folder: o.id}, pnl.folder)).map(o => ({key: o.id, name: folders.get(o.id).name, depth: folderPath(o.id).length - 1, list: LP.filter(f => inFolder(f, o.id))})))
+    .filter(r => r.list.length);
+  const rei = reiN ? plu(Math.round(reiT / reiN), "dia", "dias") : "sem dados ainda";
+  return `<div class="pa-grid">
+      <section class="panel pa-c"><h2>Itens que mais reprovam</h2><p class="sub">Reprovados e aprovados após reinspeção, nas FVs do período. Toque num item para ver o andamento dele.</p>${barsItens()}</section>
+      <section class="panel pa-c"><h2>FVs abertas e fechadas por semana</h2><p class="sub">Quando o verde passa o cinza, a fila diminui.</p>${semanas()}</section>
+      <section class="panel pa-c pa-w"><h2>Reprovação por local e item</h2><p class="sub">Porcentagem das verificações que reprovaram em cada cruzamento, nos locais com mais reprovações. Toque numa célula para ver o andamento do item.</p>${heat()}</section>
+      <section class="panel pa-c"><h2>Há quanto tempo as FVs estão abertas</h2><p class="sub">${plu(L.filter(f => f.status !== "fechada").length, "FV aberta", "FVs abertas")}. As faixas em vermelho passam de 60 dias.</p>${idade()}</section>
+      <section class="panel pa-c"><h2>Itens com mais problemas registrados</h2><p class="sub">Linhas escritas na tabela de problemas da FV e na F.007.</p>${probs()}</section>
+      <section class="panel pa-c"><h2>Situação por categoria</h2><p class="sub">À direita, o total aprovado (contando após reinspeção) e, em vermelho, as reprovações em aberto.</p>${stack(rowsCat, "data-pncat")}${keys}</section>
+      <section class="panel pa-c"><h2>Situação por pasta</h2><p class="sub">Cada pasta soma as subpastas. Toque para filtrar o painel.</p>${stack(rowsPasta, "data-pnfold")}</section>
+      <section class="panel pa-c pa-w pa-rei"><h2>Reinspeção</h2><div class="pa-mini"><div><b>${rei}</b><span>tempo médio da reprovação até a aprovação após reinspeção${reiN ? `, em ${plu(reiN, "item corrigido", "itens corrigidos")}` : ". Começa a contar com as reprovações marcadas a partir desta atualização"}</span></div><div><b>${[...itens.values()].reduce((a, x) => a + x.r, 0)}</b><span>verificações reprovadas no período (incluindo as já corrigidas)</span></div></div></section>
+    </div>`;
+}
+let pnTip;
+function pnBindCharts(v) {
+  if (!pnTip) { pnTip = document.createElement("div"); pnTip.className = "pa-tip ui"; document.body.appendChild(pnTip); }
+  v.onpointermove = e => { const t = e.target.closest && e.target.closest("[data-tip]"); if (!t || e.pointerType === "touch") { pnTip.style.display = "none"; return; } pnTip.textContent = t.dataset.tip; pnTip.style.display = "block"; pnTip.style.left = Math.min(innerWidth - 250, e.clientX + 12) + "px"; pnTip.style.top = (e.clientY + 14) + "px"; };
+  v.onpointerleave = () => pnTip.style.display = "none";
+  v.onclick = e => { const t = e.target.closest && e.target.closest("[data-pnitem],[data-pncat],[data-pnfold]"); if (!t) return;
+    pnTip.style.display = "none";
+    if (t.dataset.pnitem !== undefined) pnl.item = t.dataset.pnitem; else if (t.dataset.pncat !== undefined) pnl.cat = t.dataset.pncat; else pnl.folder = t.dataset.pnfold;
+    renderPainel(); scrollTo({top: 0, behavior: "smooth"}); };
+}
 function renderPainel() {
   const v = $("#view-painel"); if (!v) return;
   const all = [...fvs].map(([id, f]) => ({...f, id})).filter(f => !f.deleted && fvFrente(f) === eqFv());
   const L = all.filter(f => inFolder(f, pnl.folder) && (!pnl.cat || f.cat === pnl.cat));
   const R = pnRange(), LP = L.filter(f => fvAtiva(f, R)), filtrado = !!(pnl.folder || pnl.cat);
-  pnHistLoad(eqFv()); pnSnap();
+  pnHistLoad(eqFv()); pnSnap(); pnObsLoad(LP);
   const tot = sumStats(LP), abertas = L.filter(f => f.status !== "fechada"), fechadas = LP.length - LP.filter(f => f.status !== "fechada").length;
   // topo: situação de hoje (com tendência pela foto diária) e o que aconteceu no período (comparado com o período anterior)
   const now = pnNums(L), ant = filtrado ? null : pnAt(R.pFim), antTxt = ant ? `que em ${fmtDM(ant.day)}` : (filtrado ? "comparação só sem filtro de pasta ou categoria" : "sem comparação ainda");
@@ -5183,11 +5354,6 @@ function renderPainel() {
   const pf = x => !pnl.pessoa || pKey(x.a.ru, x.a.r) === pnl.pessoa || pKey(x.a.su, x.a.sp) === pnl.pessoa, pp = {late: ppAll.late.filter(pf), soon: ppAll.soon.filter(pf), miss: ppAll.miss.filter(pf)};
   const pName = (u, t) => (u && names.get(u)) || t;
   const pdaRow = x => `<tr><td>${fvLink(x.f)}</td><td>${esc(x.a.t || "")}</td><td>${x.a.r ? esc(pName(x.a.ru, x.a.r)) : `<span style="color:var(--warn)">sem responsável</span>`}</td><td>${x.a.sp ? esc(pName(x.a.su, x.a.sp)) : `<span style="color:var(--warn)">sem suporte</span>`}</td><td>${x.a.p ? fmtD(x.a.p) : `<span style="color:var(--warn)">sem prazo</span>`}</td><td>${x.d === null ? "—" : x.d < 0 ? `<b style="color:var(--bad)">${-x.d} dia${x.d < -1 ? "s" : ""} de atraso</b>` : x.d === 0 ? `<b style="color:var(--warn)">vence hoje</b>` : `em ${x.d} dia${x.d > 1 ? "s" : ""}`}</td></tr>`;
-  // por pasta (cada pasta soma as subpastas)
-  const rowsPasta = [{id: "", name: "Sem pasta", depth: 0, list: LP.filter(f => !f.folder || !folders.has(f.folder))}]
-    .concat(fOpts.filter(o => !pnl.folder || o.id === pnl.folder || inFolder({folder: o.id}, pnl.folder)).map(o => ({id: o.id, name: folders.get(o.id).name, depth: folderPath(o.id).length - 1, path: o.p, list: LP.filter(f => inFolder(f, o.id))})))
-    .filter(r => r.list.length);
-  const rowsCat = Object.keys(CATS).map(k => ({k, name: CATS[k], list: LP.filter(f => (f.cat || "OUTRO") === k)})).filter(r => r.list.length);
   const byFv = LP.map(f => ({f, s: stats(f), d: fvAge(f)}));
   const sorters = {pct: (a, b) => (pctAprov(a.s) ?? 101) - (pctAprov(b.s) ?? 101), rep: (a, b) => b.s.R - a.s.R, age: (a, b) => b.d - a.d, code: (a, b) => String(a.f.code).localeCompare(String(b.f.code), "pt-BR", {numeric: true})};
   byFv.sort(sorters[pnl.sort] || sorters.pct);
@@ -5204,11 +5370,8 @@ function renderPainel() {
     </div>
     ${topo}
     ${pnItemSec(LP)}
-    <div class="pn-legend"><span><i style="background:var(--ok)"></i>Aprovado</span><span><i style="background:var(--graphite)"></i>Aprovado após reinspeção</span><span><i style="background:var(--red)"></i>Reprovado</span><span><i style="background:#b5b5b5"></i>Não se aplica</span><span><i style="background:#e9e9e9;border:1px solid #ccc"></i>A verificar</span>
-      <span class="sub" style="margin-left:auto">% aprovado = aprovados (inclui após reinspeção) ÷ itens aplicáveis (sem N/A)</span></div>
+    ${pnChartsHtml(L, LP, R)}
     <div class="pn-grid">
-      <section class="panel pn-sec"><h2>Por pasta</h2>${rowsPasta.length ? `<table class="pn-t">${tblHead(["Pasta", "FVs", "Situação", "% aprov.", "Reprov.", "A verificar"])}<tbody>${rowsPasta.map(r => { const s = sumStats(r.list); return `<tr><td style="padding-left:${8 + r.depth * 14}px">${r.id ? `<a href="#pasta-${esc(r.id)}">${esc(r.name)}</a>` : esc(r.name)}</td><td class="n">${r.list.length}</td><td class="bc">${barCell(s)}</td><td class="n b">${pctTxt(s)}</td><td class="n ${s.R ? "red" : ""}">${s.R}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV.</div>`}</section>
-      <section class="panel pn-sec"><h2>Por categoria</h2>${rowsCat.length ? `<table class="pn-t">${tblHead(["Categoria", "FVs", "Situação", "% aprov.", "Reprov.", "A verificar"])}<tbody>${rowsCat.map(r => { const s = sumStats(r.list); return `<tr><td>${esc(r.name)}</td><td class="n">${r.list.length}</td><td class="bc">${barCell(s)}</td><td class="n b">${pctTxt(s)}</td><td class="n ${s.R ? "red" : ""}">${s.R}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV.</div>`}</section>
       <section class="panel pn-sec"><h2>${ui("warn")} Reprovações pendentes <span class="pn-c">${reprov.length}</span></h2>${reprov.length ? `<table class="pn-t">${tblHead(["FV", "Item", "Local"])}<tbody>${reprov.slice(0, 60).map(r => `<tr><td>${fvLink(r.f)}</td><td>${esc(r.it.n || "")} ${esc(splitLbl(r.it.t || "")[0].slice(0, 70))}</td><td>${esc(r.col || "")}</td></tr>`).join("")}</tbody></table>${reprov.length > 60 ? `<div class="sub" style="margin-top:6px">+ ${reprov.length - 60} outras. Use o filtro de pasta para ver por partes.</div>` : ""}` : `<div class="pn-okmsg">✓ Nenhuma reprovação pendente.</div>`}</section>
       <section class="panel pn-sec pn-wide2"><h2>${ui("clock")} PDA: prazos <span class="pn-c">${pp.late.length} vencida${pp.late.length === 1 ? "" : "s"}</span></h2>${pPeople.length ? `<label class="fld noprint" style="max-width:260px;margin:0 0 8px">Pessoa (responsável ou suporte)<select id="pn-pessoa"><option value="">Todas</option>${pPeople.map(([k, n]) => `<option value="${esc(k)}" ${k === pnl.pessoa ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}${pp.late.length + pp.soon.length + pp.miss.length ? `<table class="pn-t">${tblHead(["FV", "Problema / ação", "Responsável (executa)", "Suporte (engenharia)", "Prazo", "Situação"])}<tbody>${pp.late.concat(pp.soon, pp.miss.filter(x => !pp.late.includes(x) && !pp.soon.includes(x))).slice(0, 80).map(pdaRow).join("")}</tbody></table>` : `<div class="sub">Nenhuma ação do PDA vencida, vencendo ou sem prazo.</div>`}</section>
       <section class="panel pn-sec"><h2>${ui("clock")} FVs abertas há mais de ${pnl.dias} dias <span class="pn-c">${velhas.length}</span></h2>${faixas.length ? `<div class="pa-faixas">${faixas.map(x => `<span class="${x.last && lim[lim.length - 1] >= 180 ? "bad" : ""}">${x.txt}</span>`).join("")}</div>` : ""}${velhas.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Aberta há", "% aprov.", "A verificar"])}<tbody>${velhas.slice(0, 40).map(x => { const s = stats(x.f); return `<tr><td>${fvLink(x.f)}</td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td class="n b">${x.d} dias</td><td class="n">${pctTxt(s)}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="pn-okmsg">✓ Nenhuma FV aberta há mais de ${pnl.dias} dias.</div>`}</section>
@@ -5228,6 +5391,7 @@ function renderPainel() {
   $("#pn-sort", v).onchange = e => { pnl.sort = e.target.value; renderPainel(); };
   const pps = $("#pn-pessoa", v); if (pps) pps.onchange = e => { pnl.pessoa = e.target.value; renderPainel(); };
   $("#pn-pdf", v).onclick = exportPainelPdf;
+  pnBindCharts(v);
 }
 async function exportPainelPdf() {
   const btn = $("#pn-pdf"); btn.disabled = true; btn.textContent = "Gerando PDF…";
@@ -5406,9 +5570,10 @@ async function renderTeam() {
   v.innerHTML = `<div class="empty">Carregando…</div>`;
   let acc; try { acc = await window.__fb.getAccess(); } catch { v.innerHTML = `<div class="empty"><b>Não foi possível ler a lista de acesso.</b>Confira se as regras do Firestore foram publicadas.</div>`; return; }
   acc.editors = acc.editors || []; acc.viewers = acc.viewers || []; acc.gestores = acc.gestores || [];
+  const ult = await presUltimo().catch(() => new Map());
   // o gestor só remove editores e leitores; gestores e o administrador só o administrador mexe
   const canRm = (e, k) => own || (k !== "gestores" && !acc.gestores.includes(e) && !admins.includes(e) && e !== String((user && user.email) || "").toLowerCase());
-  const list = (arr0, k) => { const arr = k === "gestores" ? arr0 : arr0.filter(e => inEqEmail(e)); return arr.length ? arr.map(e => `<div><span>${esc(e)}</span>${canRm(e, k) ? `<button class="btn sm ghost danger" type="button" data-rmv="${k}" data-e="${esc(e)}">Remover</button>` : (!own && k === "editors" && acc.gestores.includes(e) ? `<span class="sub" style="font-size:11.5px">gestor</span>` : "")}</div>`).join("") : `<div style="color:var(--muted);justify-content:center">Ninguém ainda</div>`; };
+  const list = (arr0, k) => { const arr = k === "gestores" ? arr0 : arr0.filter(e => inEqEmail(e)); return arr.length ? arr.map(e => `<div><span>${esc(e)}${presUltTxt(ult.get(String(e).toLowerCase()))}</span>${canRm(e, k) ? `<button class="btn sm ghost danger" type="button" data-rmv="${k}" data-e="${esc(e)}">Remover</button>` : (!own && k === "editors" && acc.gestores.includes(e) ? `<span class="sub" style="font-size:11.5px">gestor</span>` : "")}</div>`).join("") : `<div style="color:var(--muted);justify-content:center">Ninguém ainda</div>`; };
   if (!own) {
     v.innerHTML = `<div class="page-title"><div><h1>Gestão: ${esc(EQN)}</h1><div class="sub" style="max-width:760px">Pessoas da equipe ${esc(EQN)}. Cada equipe tem a sua gestão e a sua lixeira. Como gestor(a), você pode <b>remover o acesso</b> de editores e de quem só visualiza (por exemplo, quando alguém sai da obra). A pessoa perde o acesso na hora. Para adicionar pessoas ou mudar gestores, fale com o administrador: ${esc(admins.join(", "))}.</div></div></div>
       <div class="team-grid">
@@ -6521,6 +6686,89 @@ window.__beforeSignOut = async why => {
   return true;
 };
 if ("serviceWorker" in navigator && location.protocol !== "file:") window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+/* ---------- quem está online: cada aparelho avisa "estou aqui" a cada 2 minutos enquanto o sistema está na tela ---------- */
+const PRES_BEAT = 120000, PRES_ON = 180000, PRES_POLL = 180000;
+let pres = new Map(), presDesde = "", presT = 0, presPollT = 0, presLastWrite = 0, presAll = false, presPanel = null;
+const presEm = () => String((window.__fb && window.__fb.email && window.__fb.email()) || (user && user.email) || "").toLowerCase();
+function presTela() {
+  const h = decodeURIComponent(location.hash.slice(1) || "");
+  const fv = /^fv-(.+)$/.exec(h); if (fv) { const f = fvs.get(fv[1]); return f ? `na ${f.code || "FV"}` : "numa FV"; }
+  const pl = /^planic-(.+)$/.exec(h); if (pl) { const p = typeof planics !== "undefined" && planics.get(pl[1]); return p ? `na Planicidade ${p.torre || p.nome || ""}`.trim() : "na Planicidade"; }
+  if (/^solo-|^solos/.test(h)) return "em Solos";
+  if (/^gape/.test(h)) return "nos relatórios do GAPE";
+  if (/^painel/.test(h)) return "no Painel";
+  if (/^pend/.test(h)) return "nas Pendências";
+  if (/^social/.test(h)) return "no Social";
+  if (/^config|^modelos/.test(h)) return "nas Configurações";
+  if (/^equipe/.test(h)) return "na Gestão";
+  if (/^lixeira/.test(h)) return "na Lixeira";
+  if (/^planic/.test(h)) return "na Planicidade";
+  if (/^eq-/.test(h)) return "no Início";
+  if (/^pasta-/.test(h) || (FRENTES[h] && FRENTES[h].fv)) return "nas Fichas de verificação";
+  return "no sistema";
+}
+function presBeat(force) {
+  if (!db || !me || !user || document.visibilityState !== "visible" || !navigator.onLine) return;
+  const now = Date.now(); clearTimeout(presBeat.t);
+  if (!force && now - presLastWrite < 20000) { presBeat.t = setTimeout(() => presBeat(true), 20000 - (now - presLastWrite)); return; }
+  presLastWrite = now;
+  if (!presDesde) presDesde = nowIso();
+  db.doc(`presenca/${me}`).set({name: myName() || names.get(me) || "", em: presEm(), eq: curFrente || "", tela: presTela().slice(0, 120), at: nowIso(), desde: presDesde, off: false}).catch(() => {});
+}
+function presOff() { if (!db || !me || !presDesde) return; presDesde = ""; db.doc(`presenca/${me}`).merge({off: true, at: nowIso()}).catch(() => {}); }
+const presOn = uid => { const p = pres.get(uid); return !!p && !p.off && Date.now() - new Date(p.at) < PRES_ON; };
+const presLista = () => [...pres.entries()].filter(([u]) => presOn(u)).map(([uid, p]) => ({uid, ...p, ...(uid === me ? {eq: curFrente || p.eq, tela: presTela()} : {})})).sort((a, b) => (a.uid === me ? -1 : b.uid === me ? 1 : String(a.name).localeCompare(String(b.name), "pt-BR")));
+async function presLoad(all) {
+  if (!db) return;
+  try {
+    const q = all ? db.collection("presenca") : db.collection("presenca").where("at", ">", new Date(Date.now() - PRES_ON).toISOString());
+    const s = await q.get(); const m = all ? new Map() : new Map([...pres].filter(([, p]) => p.keep));
+    s.docs.forEach(d => m.set(d.id, {...d.data(), keep: all || undefined}));
+    if (all) presAll = true; pres = m;
+  } catch {}
+  presRender();
+}
+function presRender() {
+  const L = presLista(), b = $("#on-btn"), bell = $("#bell");
+  if (b && bell && b.nextElementSibling !== bell) bell.before(b);
+  if (b) { b.classList.toggle("hidden", !L.length); const h = `<i class="on-dot"></i><span>${L.length}</span><span class="on-t">online</span>`; if (b.innerHTML !== h) b.innerHTML = h; b.title = L.length === 1 ? "1 pessoa online" : `${L.length} pessoas online`; }
+  $$("[data-soc]").forEach(el => el.classList.toggle("on-line", presOn(el.dataset.soc)));
+  if (presPanel && !presPanel.classList.contains("hidden")) presPanelFill();
+}
+const presDur = iso => { const m = Math.max(0, Math.round((Date.now() - new Date(iso)) / 60000)); return m < 1 ? "agora" : m < 60 ? `há ${m} min` : `há ${Math.floor(m / 60)} h${m % 60 ? " " + (m % 60) + " min" : ""}`; };
+function presPanelFill() {
+  const L = presLista();
+  presPanel.innerHTML = `<div class="on-h"><b>${L.length === 1 ? "1 pessoa online" : L.length + " pessoas online"}</b><span class="sub">Atualiza a cada 2 minutos</span></div>${L.map(p => { const nm = (p.uid === me ? "Você" : (names.get(p.uid) || p.name || "Alguém")), eq = (FRENTES[p.eq] || {}).nome || "";
+    return `<div class="on-i"><span class="on-av">${esc((p.name || nm || "?").trim().charAt(0).toUpperCase())}<i class="on-dot"></i></span><div><b>${esc(nm)}</b><small>${esc([eq, p.tela].filter(Boolean).join(", "))}</small><small>Ativo desde ${new Date(p.desde || p.at).toLocaleTimeString("pt-BR", {hour: "2-digit", minute: "2-digit"})} (${presDur(p.desde || p.at)})</small></div>${p.uid !== me ? `<a class="btn sm" href="#social-${esc(p.uid)}" data-onclose>Mensagem</a>` : ""}</div>`; }).join("") || `<div class="sub" style="padding:12px">Ninguém online agora.</div>`}`;
+}
+function presToggle() {
+  if (!presPanel) { presPanel = document.createElement("div"); presPanel.className = "on-panel ui hidden"; document.body.appendChild(presPanel);
+    presPanel.addEventListener("click", e => { if (e.target.closest("[data-onclose]")) presPanel.classList.add("hidden"); });
+    document.addEventListener("click", e => { if (presPanel && e.target.isConnected && !e.target.closest(".on-panel") && !e.target.closest("#on-btn")) presPanel.classList.add("hidden"); }); }
+  const open = presPanel.classList.contains("hidden");
+  presPanel.classList.toggle("hidden", !open);
+  if (open) { presPanelFill(); const r = $("#on-btn").getBoundingClientRect(), w = presPanel.offsetWidth; presPanel.style.top = r.bottom + 8 + "px"; presPanel.style.left = Math.max(8, Math.min(innerWidth - w - 8, r.right - w)) + "px"; presLoad(false); }
+}
+function presStart() {
+  if (!db || !me || presT) return;
+  if (!$("#on-btn")) { const b = document.createElement("button"); b.type = "button"; b.id = "on-btn"; b.className = "on-btn hidden"; b.setAttribute("aria-label", "Quem está online"); b.onclick = presToggle; const bell = $("#bell"); bell ? bell.before(b) : $("header.top .wrap").appendChild(b); }
+  presBeat(true); presLoad(false);
+  presT = setInterval(() => presBeat(true), PRES_BEAT);
+  presPollT = setInterval(() => { if (document.visibilityState === "visible") presLoad(false); }, PRES_POLL);
+  addEventListener("hashchange", () => setTimeout(() => presBeat(false), 300));
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { presBeat(true); presLoad(false); } else presOff(); });
+  addEventListener("pagehide", presOff);
+  addEventListener("online", () => presBeat(true));
+}
+/* último acesso (Gestão): o aviso mais recente de cada pessoa */
+async function presUltimo() { await presLoad(true); const m = new Map(); pres.forEach((p, uid) => { if (p.em) m.set(p.em, {uid, ...p}); }); return m; }
+function presUltTxt(p) {
+  if (!p) return `<small class="tm-last">sem registro desde a atualização</small>`;
+  if (presOn(p.uid)) return `<small class="tm-last on"><i class="on-dot"></i>online agora</small>`;
+  const d = Math.floor((Date.now() - new Date(p.at)) / 864e5);
+  return `<small class="tm-last ${d >= 60 ? "old" : ""}">${d < 1 ? "visto hoje" : d === 1 ? "visto ontem" : `visto há ${d} dias`}</small>`;
+}
 
 /* ---------- modo sol (alto contraste) ---------- */
 const hcOn = () => { try { return localStorage.getItem("fvs-hc") === "1"; } catch { return false; } };
@@ -9331,7 +9579,7 @@ function socList() {
     .filter(u => (!q || norm(`${u.name} ${u.full || ""} ${u.apelido || ""} ${u.email} ${u.cargo || ""}`).includes(q)) && (!socQ.eq || u.eqs.includes(socQ.eq)) && (!socQ.cargo || u.cargo === socQ.cargo) && (!socQ.perfil || u.perfil === socQ.perfil))
     .sort((a, b) => (b.c && b.c.ult ? b.c.ult.at : "").localeCompare(a.c && a.c.ult ? a.c.ult.at : "") || a.name.localeCompare(b.name));
   const withC = people.filter(u => u.c && u.c.ult), rest = people.filter(u => !(u.c && u.c.ult));
-  const item = u => `<button type="button" class="soc-it ${socCur === u.cid ? "on" : ""} ${convUnread(u.c) ? "un" : ""}" data-soc="${esc(u.uid)}"><span class="soc-av">${avatarHtml(u)}</span><span class="soc-it-t"><b>${esc(u.name)}</b><small>${u.c && u.c.ult ? esc((u.c.ult.by === me ? "Você: " : "") + (u.c.ult.txt || TIPO_PREV[u.c.ult.tipo] || "")).slice(0, 80) : esc([u.cargo, u.perfil].filter(Boolean).join(" · ") || u.email)}</small></span><span class="soc-it-m">${u.c && u.c.ult ? `<small>${esc(socWhen(u.c.ult.at))}</small>` : ""}${convUnread(u.c) ? `<i></i>` : ""}</span></button>`;
+  const item = u => `<button type="button" class="soc-it ${socCur === u.cid ? "on" : ""} ${convUnread(u.c) ? "un" : ""} ${presOn(u.uid) ? "on-line" : ""}" data-soc="${esc(u.uid)}"><span class="soc-av">${avatarHtml(u)}</span><span class="soc-it-t"><b>${esc(u.name)}</b><small>${u.c && u.c.ult ? esc((u.c.ult.by === me ? "Você: " : "") + (u.c.ult.txt || TIPO_PREV[u.c.ult.tipo] || "")).slice(0, 80) : esc([u.cargo, u.perfil].filter(Boolean).join(" · ") || u.email)}</small></span><span class="soc-it-m">${u.c && u.c.ult ? `<small>${esc(socWhen(u.c.ult.at))}</small>` : ""}${convUnread(u.c) ? `<i></i>` : ""}</span></button>`;
   setTimeout(() => fillAvatars(box), 0);
   box.innerHTML = (withC.length ? `<div class="soc-sec">Conversas</div>${withC.map(item).join("")}` : "") + (rest.length ? `<div class="soc-sec">${withC.length ? "Outras pessoas" : "Pessoas"}</div>${rest.map(item).join("")}` : "") || `<div class="soc-empty">Ninguém encontrado com esses filtros.</div>`;
 }
@@ -9723,7 +9971,7 @@ async function reinspFoto(id, it, col, ck) {
   if (!r || !file || !cur || cur.id !== id) return;
   const ids = await uploadPhotos([file], {item: it.id, local: col.name, cell: ck, fase: "depois", cam, ...(rows[0] ? {links: {["obs:" + rows[0].id]: true}} : {})});
   if (!ids || !ids.length) { toast("A foto não foi enviada: o item continua reprovado."); return; }
-  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}}));
+  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}, cellT: {[ck]: {ar: nowIso()}}}));
   if (ncSess.get(id)) ncSess.get(id).delete(ck);
   logAct(id, `${it.n} em ${col.name}: ${ST.AR.name} (com foto do depois)`);
   toast("Aprovado após reinspeção, com a foto do depois.");
@@ -10860,6 +11108,7 @@ async function init() {
   idleTouch(); renderNet();
   loadTeam().then(bellRender);
   try { if (sessionStorage.getItem("fvs-acesso") !== me) { sessionStorage.setItem("fvs-acesso", me); setTimeout(() => logAccess("entrada"), 2500); } } catch {}
+  presStart();
   if (isOwner && window.__fb && !window.__fb.accessExists()) banner("team", `Primeiro acesso: abra <a href="#equipe"><b>Gestão</b></a> para importar os modelos e o arquivo de dados iniciais e liberar os e-mails da equipe.`);
   const loadTimer = setTimeout(() => { if (!fvsLoaded) banner("slow", "Os dados estão demorando para carregar. Verifique a conexão; a página continua tentando.", "warn"); }, 10000);
   db.collection("fvs").onSnapshot(s => {
