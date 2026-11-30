@@ -1403,6 +1403,49 @@ label.fld,div.fld{font-size:13px;font-weight:600}
 .ia-tag{border-radius:var(--r);background:var(--fill);color:var(--graphite)}
 .ia-t-plus{background:var(--red-soft);color:var(--red)}
 .ia-refs summary{color:var(--red)}
+/* painel: topo com tendência, período e faixas de atraso */
+.pa-kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);background:var(--panel);margin:4px 0 0}
+.pa-k{padding:14px 18px 12px;border-right:1px solid var(--line);display:grid;gap:2px;align-content:start}
+.pa-k:last-child{border-right:0}
+.pa-k>span:first-child{font-size:13px;color:var(--muted);font-weight:600}
+.pa-k b{font-family:var(--fd);font-weight:800;font-size:52px;line-height:1;color:var(--ink)}
+.pa-k.bad b{color:var(--red)}
+.pa-tr{font-size:12.5px;font-weight:700}
+.pa-tr.gd{color:var(--ok)}.pa-tr.bd{color:var(--red)}.pa-tr.eq{color:var(--muted);font-weight:600}
+.pa-sub{display:flex;gap:10px 28px;flex-wrap:wrap;padding:10px 2px 16px;font-size:14px;color:var(--graphite)}
+.pa-sub b{color:var(--ink)}.pa-sub a{color:inherit}
+.pa-faixas{display:flex;gap:6px 18px;flex-wrap:wrap;font-size:14px;font-weight:600;margin:4px 0 10px;color:var(--graphite)}
+.pa-faixas .bad{color:var(--red)}
+.pn-per{display:flex;flex-direction:column;gap:4px;flex:1 0 100%}
+.pn-per .chips{gap:6px}
+.pn-dt{display:inline-flex;gap:8px;align-items:center;font-size:13px;margin-top:4px}
+.pn-dt input{width:auto}
+.pn-dias{display:flex;gap:6px;align-items:center;font-size:13px;font-weight:600}
+.pn-dias input{width:76px}
+@media (max-width:900px){.pa-kpis{grid-template-columns:repeat(2,1fr)}.pa-k:nth-child(2){border-right:0}.pa-k:nth-child(-n+2){border-bottom:1px solid var(--line)}}
+@media (max-width:760px){.pa-k b{font-size:40px}.pa-k{padding:12px}.pa-sub{flex-direction:column;gap:6px}}
+.pn-c{font-family:var(--f);font-weight:700;vertical-align:middle}
+.pn-st{border-radius:var(--r)}
+/* botão Voltar */
+.back,.cfg-back{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px 6px 8px;margin:0 0 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--panel);color:var(--ink);text-decoration:none;font-size:14px;line-height:1.1;align-self:flex-start}
+.back .ic,.cfg-back .ic{width:18px;height:18px;color:var(--red)}
+.back b,.cfg-back b{font-weight:700}
+.back span,.cfg-back span{font-weight:500;color:var(--muted);padding-left:8px;border-left:1px solid var(--line)}
+.back:hover,.cfg-back:hover{border-color:var(--red);color:var(--ink)}
+.crumbs .back{margin:0 12px 0 0}
+.pt-top .back,.pt-lbar .back{margin:0}
+@media (max-width:760px){.back,.cfg-back{min-height:44px;padding-right:12px}.back span,.cfg-back span{max-width:140px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* tabelas de problemas e PDA: bordas que não somem ao sair da célula, e acabamento */
+.sheet .prob-tbl,.sheet .pda-tbl{border-collapse:separate;border-spacing:0}
+.sheet .prob-tbl td,.sheet .prob-tbl th,.sheet .pda-tbl td,.sheet .pda-tbl th{border-width:0 1px 1px 0}
+.sheet .prob-tbl tr>:first-child,.sheet .pda-tbl tr>:first-child{border-left-width:1px}
+.sheet .prob-tbl thead tr:first-child>*,.sheet .pda-tbl thead tr:first-child>*{border-top-width:1px}
+.sheet .prob-tbl td,.sheet .prob-tbl th{min-height:26px}
+.prob-tbl th,.prob-tbl td:first-child select{color:#000}
+.prob-tbl td:first-child select{width:auto;min-width:54px;display:block;margin:0 auto;text-align-last:left;padding-right:2px;cursor:pointer}
+.prob-tbl textarea,.pda-tbl textarea{color:#000;-webkit-text-fill-color:#000}
+.prob-tbl td.x,.pda-tbl td.x{width:40px!important;padding:0 0 0 6px}
+.rdots-n{top:-2px;right:-2px}
 /* modo escuro no mesmo sistema */
 body.dark{--ink:#f2f2f0;--graphite:#cfd0cd;--muted:#9a9b97;--bg:#151614;--panel:#1d1e1c;--fill:#262724;--line:#363734}
 body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
@@ -1553,6 +1596,7 @@ const UI_IC = {
 };
 const plu = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 const carimbo = (t, sub = "", cls = "") => `<span class="carimbo ${cls}" role="img" aria-label="${t}${sub ? " em " + sub : ""}"><b>${t}</b>${sub ? `<small>${sub}</small>` : ""}</span>`;
+const backBtn = (href, dest, extra = "") => `<a class="back" href="${href}" ${extra}>${ui("back")}<b>Voltar</b><span>${esc(dest)}</span></a>`;
 const ui = (k, c = "") => `<svg class="ic${c ? " " + c : ""}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${UI_IC[k] || ""}</svg>`;
 
 /* ---------- utilidades ---------- */
@@ -1912,7 +1956,7 @@ function renderList() {
   if (curFolder && foldersLoaded && !folders.has(curFolder)) curFolder = "";
   const q = norm(filt.q).trim(), fold = curFolder, path = folderPath(fold);
   const FR = FRENTES[eqFv()];
-  $("#crumbs").innerHTML = fold ? `<a href="#${eqFv()}">${esc(FR.nome)}</a>` + path.map((p, i) => `<span class="sep">/</span>${i < path.length - 1 ? `<a href="#pasta-${esc(p.id)}">${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}`).join("") : "";
+  $("#crumbs").innerHTML = fold ? backBtn(path.length > 1 ? "#pasta-" + path[path.length - 2].id : "#" + eqFv(), path.length > 1 ? path[path.length - 2].name : "Fichas de verificação") + `<a href="#${eqFv()}">${esc(FR.nome)}</a>` + path.map((p, i) => `<span class="sep">/</span>${i < path.length - 1 ? `<a href="#pasta-${esc(p.id)}">${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}`).join("") : "";
   $("#list-title").textContent = fold ? folders.get(fold).name : "Fichas de verificação";
   catSelect();
   $("#btn-edit-folder").classList.toggle("hidden", !fold);
@@ -1958,7 +2002,7 @@ $("#btn-edit-folder").onclick = () => curFolder && folderDialog(curFolder);
 /* ---------- modelos ---------- */
 const sortedTemplates = () => [...templates.entries()].map(([id, t]) => ({id, ...t}))
   .sort((a, b) => (CAT_ORDER.indexOf(a.cat) - CAT_ORDER.indexOf(b.cat)) || String(a.code).localeCompare(String(b.code)));
-function cfgBack(v) { if (v && !v.querySelector(":scope > .cfg-back")) { const a = document.createElement("a"); a.className = "cfg-back"; a.href = "#config"; a.innerHTML = ui("back") + "Configurações"; v.insertBefore(a, v.firstChild); } }
+function cfgBack(v) { if (v && !v.querySelector(":scope > .cfg-back")) { const a = document.createElement("a"); a.className = "cfg-back back"; a.href = "#config"; a.innerHTML = ui("back") + "<b>Voltar</b><span>Configurações</span>"; v.insertBefore(a, v.firstChild); } }
 function renderTemplates() {
   cfgBack($("#view-tpl"));
   const box = $("#tpl-list"), q = norm(tplQ).trim(), fc = catsOrdered(eqFv()), list = sortedTemplates().filter(t => !q || norm(`${t.code} ${t.title}`).includes(q));
@@ -2114,7 +2158,7 @@ function closeFv() { if (!cur) return; cur.unsubs.forEach(u => { try { u(); } ca
 const locked = fv => !canWrite || fv.status === "fechada";
 
 function buildFvSkeleton() {
-  $("#view-fv").innerHTML = `<a class="back" href="#${eqFv()}">${ui("back")}Todas as FVs</a>
+  $("#view-fv").innerHTML = `${backBtn(`#${eqFv()}`, "Todas as FVs")}
     <div class="fvbar" id="fvbar"></div>
     <div class="tabs" role="tablist">
       <button data-tab="fv" type="button" role="tab">Ficha de verificação</button>
@@ -2141,7 +2185,7 @@ function setTab(t, silent) {
 function renderFvAll(force) {
   if (!cur) return;
   const fv = fvs.get(cur.id);
-  if (!fv) { if (fvsLoaded) $("#view-fv").innerHTML = `<a class="back" href="#${eqFv()}">${ui("back")}Todas as FVs</a><div class="empty"><b>FV não encontrada</b>Ela pode ter sido excluída.</div>`; return; }
+  if (!fv) { if (fvsLoaded) $("#view-fv").innerHTML = `${backBtn(`#${eqFv()}`, "Todas as FVs")}<div class="empty"><b>FV não encontrada</b>Ela pode ter sido excluída.</div>`; return; }
   if (!$("#fvbar")) buildFvSkeleton();
   if (force) cur.chkKey = null;
   renderBar(fv); renderSheet(fv); renderMap(fv); ["pda","obs","docs","projs","photos","log","maps"].forEach(renderSub);
@@ -2186,7 +2230,7 @@ function renderBar(fv) {
   const bd = $("#b-del"); bd.disabled = !canWrite; bd.innerHTML = (isGestor ? "" : ui("lock") + " ") + "Excluir"; bd.classList.toggle("locked", !isGestor); bd.title = isGestor ? "" : "Somente o gestor pode excluir a FV";
   const bf = $("#b-folder"); if (document.activeElement !== bf) { bf.innerHTML = folderOptions(folderOf(fv)); bf.value = folderOf(fv); } bf.disabled = !canWrite;
   const beq = $("#b-eq"); if (beq) beq.textContent = (FRENTES[fvFrente(fv)] || {}).nome || "";
-  const back = $("#view-fv .back"); if (back) { const fp = folderOf(fv); back.href = fp ? "#pasta-" + fp : "#" + fvFrente(fv); back.innerHTML = ui("back") + esc(fp ? folders.get(fp).name : "Todas as FVs"); }
+  const back = $("#view-fv .back"); if (back) { const fp = folderOf(fv); back.href = fp ? "#pasta-" + fp : "#" + fvFrente(fv); back.innerHTML = ui("back") + "<b>Voltar</b><span>" + esc(fp ? folders.get(fp).name : "Todas as FVs") + "</span>"; }
   $("#b-stats").innerHTML = barHtml(s) + `<div style="margin-top:8px">${countsHtml(s)}</div>`;
   $("#b-rev").innerHTML = tplRevBar(fv); const tb = $("#b-tplrev"); if (tb) tb.onclick = tplRevUpdate;
   renderSpellChip();
@@ -2643,7 +2687,7 @@ function probRowFactory(fv, sheet) {
   const id = cur.id, label = sheet === "fv" ? "um problema na FV" : "uma observação F.007";
   return () => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="fill"><select data-f="item" aria-label="Item">${itemOpts(fv)}</select></td><td class="fill"><textarea data-f="problema" rows="1" aria-label="Problema identificado"></textarea></td><td class="fill"><textarea data-f="solucao" rows="1" aria-label="Solução"></textarea></td><td class="x"><button type="button" class="rdots" data-rdots title="Ações da linha" aria-label="Ações da linha">⋯<b class="rdots-n"></b></button><button type="button" data-photos class="rph hidden" aria-label="Fotos do problema"></button><button type="button" data-del class="hidden" aria-label="Excluir linha">✕</button></td>`;
+    tr.innerHTML = `<td class="fill"><select data-f="item" aria-label="Item">${itemOpts(fv)}</select></td><td class="fill"><textarea spellcheck="false" data-f="problema" rows="1" aria-label="Problema identificado"></textarea></td><td class="fill"><textarea spellcheck="false" data-f="solucao" rows="1" aria-label="Solução"></textarea></td><td class="x"><button type="button" class="rdots" data-rdots title="Ações da linha" aria-label="Ações da linha">⋯<b class="rdots-n"></b></button><button type="button" data-photos class="rph hidden" aria-label="Fotos do problema"></button><button type="button" data-del class="hidden" aria-label="Excluir linha">✕</button></td>`;
     bindLazyRow(tr, `fvs/${id}/obs`, id, () => ({sheet, item: "", problema: "", solucao: "", ...(sheet === "fv" ? {folha: cur.folha || 0} : {})}), label);
     const itNow = () => { const f = fvs.get(id) || fv, x = (f.items || []).find(i => i.id === $("[data-f=item]", tr).value); return x ? `do item ${x.n}` : "sem item"; };
     tr._desc = f => f === "item" ? `${sheet === "fv" ? "FV" : "F.007"}: mudou o item de um problema para ${itNow().replace("do item ", "")}` : `${sheet === "fv" ? "FV" : "F.007"}: editou ${f === "solucao" ? "a solução" : "o problema"} ${itNow()}`;
@@ -2744,7 +2788,7 @@ function renderPda(fv) {
   const tb = $("#pda-tbl tbody", box);
   const make = () => {
     const tr = document.createElement("tr");
-    tr.innerHTML = `<td class="fill"><input type="date" data-f="data" aria-label="Data"></td><td class="fill"><textarea data-f="responsavel" rows="2" aria-label="Responsável"></textarea></td><td class="fill"><textarea data-f="problema" rows="3" aria-label="Problema"></textarea></td><td class="fill"><textarea data-f="acao" rows="3" aria-label="Ação"></textarea></td><td class="fill"><textarea data-f="suporte" rows="2" aria-label="Suporte"></textarea></td><td class="st"><button type="button" class="pdca" data-v="" aria-label="Status">${pdcaSvg("")}</button></td><td class="fill pz"><input type="date" data-f="prazo" aria-label="Prazo"></td><td class="x" style="border:0;background:#fff;vertical-align:middle"><button type="button" class="rdots" data-rdots title="Ações da linha" aria-label="Ações da linha">⋯<b class="rdots-n"></b></button><button type="button" data-photos class="rph hidden" aria-label="Fotos da ação"></button><button type="button" data-del class="hidden" aria-label="Excluir ação">✕</button></td>`;
+    tr.innerHTML = `<td class="fill"><input type="date" data-f="data" aria-label="Data"></td><td class="fill"><textarea data-f="responsavel" rows="2" aria-label="Responsável"></textarea></td><td class="fill"><textarea spellcheck="false" data-f="problema" rows="3" aria-label="Problema"></textarea></td><td class="fill"><textarea spellcheck="false" data-f="acao" rows="3" aria-label="Ação"></textarea></td><td class="fill"><textarea data-f="suporte" rows="2" aria-label="Suporte"></textarea></td><td class="st"><button type="button" class="pdca" data-v="" aria-label="Status">${pdcaSvg("")}</button></td><td class="fill pz"><input type="date" data-f="prazo" aria-label="Prazo"></td><td class="x" style="border:0;background:#fff;vertical-align:middle"><button type="button" class="rdots" data-rdots title="Ações da linha" aria-label="Ações da linha">⋯<b class="rdots-n"></b></button><button type="button" data-photos class="rph hidden" aria-label="Fotos da ação"></button><button type="button" data-del class="hidden" aria-label="Excluir ação">✕</button></td>`;
     bindLazyRow(tr, `fvs/${id}/pda`, id, () => ({data: today(), responsavel: "", problema: "", acao: "", suporte: "", status: "", prazo: ""}), "uma ação no PDA");
     tr._desc = f => { const t = String(($("[data-f=problema]", tr) || {}).value || ($("[data-f=acao]", tr) || {}).value || "").trim().slice(0, 40); return `PDA: editou ${({data: "a data", responsavel: "o responsável", problema: "o problema", acao: "a ação", suporte: "o suporte", prazo: "o prazo", status: "o status"})[f] || f} da ação${t ? ` “${t}${t.length >= 40 ? "…" : ""}”` : ""}`; };
     wireRowPhoto(tr, "pda", () => ({local: fv.local || ""}));
@@ -4647,7 +4691,7 @@ function renderGapeTable(r, spec) {
     v.dataset.rid = rid; v.dataset.kind = "tab";
     const colgroup = `<colgroup>${leaf.map(c => `<col style="width:${c.w}%">`).join("")}${ro ? "" : `<col style="width:34px">`}</colgroup>`;
     const nHead = spec.head.length, half = Math.ceil(nHead / 2);
-    v.innerHTML = `<a class="back" href="#gape">${ui("back")}Relatórios GAPE</a>
+    v.innerHTML = `${backBtn(`#gape`, "Relatórios GAPE")}
       <div class="g-top"><div class="g-tag ${r.origem === "importado" ? "imp" : ""}" id="g-orig"></div><div class="g-acts">${ro ? "" : `<button class="btn" type="button" id="g-dup">Criar novo a partir deste</button>`}<button class="btn dark" type="button" id="g-pdf">Baixar PDF</button>${ro ? "" : `<button class="btn ghost danger" type="button" id="g-del">Excluir</button>`}</div></div>
       <div class="sheet-wrap"><div class="sheet gt-sheet">
         <table class="gt-tbl">${colgroup}
@@ -4861,7 +4905,7 @@ function renderGape() {
   const ro = !canWrite, rid = gcur.id;
   if (v.dataset.rid !== rid || v.dataset.kind !== "fot" || !$("#g-items", v)) {
     v.dataset.rid = rid; v.dataset.kind = "fot";
-    v.innerHTML = `<a class="back" href="#gape">${ui("back")}Relatórios GAPE</a>
+    v.innerHTML = `${backBtn(`#gape`, "Relatórios GAPE")}
       <div class="g-top"><div class="g-tag ${r.origem === "importado" ? "imp" : ""}" id="g-orig"></div><div class="g-acts">${ro ? "" : `<button class="btn" type="button" id="g-dup">Criar novo a partir deste</button>`}<button class="btn dark" type="button" id="g-pdf">Baixar PDF</button>${ro ? "" : `<button class="btn ghost danger" type="button" id="g-del">Excluir</button>`}</div></div>
       <div class="g-sheet"><div class="g-head">
         <label>Criada:</label><input type="text" data-h="criada" ${ro ? "disabled" : ""}>
@@ -5021,12 +5065,63 @@ async function exportGapePdf() {
 }
 
 /* ---------- Painel de indicadores (resumo da obra para o gestor) ---------- */
-let pnl = {folder: "", cat: "", dias: 15, sort: "pct", pessoa: "", item: ""};
+let pnl = {folder: "", cat: "", dias: (() => { try { return +localStorage.getItem("pn.dias") || 60; } catch { return 60; } })(), sort: "pct", pessoa: "", item: "", per: "mes", de: "", ate: ""};
 const daysBetween = (a, b) => Math.max(0, Math.floor((b - a) / 864e5));
 function fvAge(fv) {
   const start = fv.abertura ? new Date(fv.abertura + "T12:00:00") : new Date(fv.createdAt || Date.now());
   const end = fv.status === "fechada" && fv.fechamento ? new Date(fv.fechamento + "T12:00:00") : new Date();
   return isNaN(start) ? 0 : daysBetween(start, end);
+}
+/* período do painel: este mês, últimos 30/90 dias ou personalizado; a tendência compara com o período anterior do mesmo tamanho */
+const PN_MESES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+const ymdOf = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const ymdAdd = (y, n) => { const d = new Date(y + "T12:00:00"); d.setDate(d.getDate() + n); return ymdOf(d); };
+const ymdDiff = (a, b) => Math.round((new Date(b + "T12:00:00") - new Date(a + "T12:00:00")) / 864e5);
+const fmtDM = y => y ? y.slice(8, 10) + "/" + y.slice(5, 7) : "";
+function pnRange() {
+  const t = new Date(), hoje = today();
+  let ini, fim = hoje, pIni, pFim, lbl, plbl;
+  if (pnl.per === "mes") {
+    ini = ymdOf(new Date(t.getFullYear(), t.getMonth(), 1)); pFim = ymdAdd(ini, -1); pIni = pFim.slice(0, 8) + "01";
+    lbl = PN_MESES[t.getMonth()] + " de " + t.getFullYear(); plbl = "em " + PN_MESES[+pFim.slice(5, 7) - 1];
+  } else {
+    if (pnl.per === "custom") { ini = pnl.de || ymdAdd(hoje, -29); fim = pnl.ate || hoje; if (ini > fim) [ini, fim] = [fim, ini]; }
+    else ini = ymdAdd(hoje, pnl.per === "d90" ? -89 : -29);
+    const n = ymdDiff(ini, fim) + 1; pFim = ymdAdd(ini, -1); pIni = ymdAdd(pFim, -(n - 1));
+    lbl = pnl.per === "custom" ? `de ${fmtDate(ini)} a ${fmtDate(fim)}` : `últimos ${n} dias`; plbl = `nos ${n} dias anteriores`;
+  }
+  return {ini, fim, pIni, pFim, lbl, plbl};
+}
+/* FV ativa no período: já estava aberta antes do fim e não tinha sido fechada antes do início */
+const fvDia = f => f.abertura || String(f.createdAt || "").slice(0, 10);
+const fvAtiva = (f, R) => fvDia(f) <= R.fim && !(f.status === "fechada" && f.fechamento && f.fechamento < R.ini);
+const pnFechadas = (L, a, b) => L.filter(f => f.status === "fechada" && f.fechamento && f.fechamento >= a && f.fechamento <= b);
+const pnMedia = L => L.length ? Math.round(L.reduce((a, f) => a + fvAge(f), 0) / L.length) : null;
+/* números do dia, guardados uma vez por dia por equipe, para as setinhas de tendência */
+function pnNums(L) { const s = sumStats(L), insp = s.A + s.AR + s.R; return {p1: insp ? Math.round(100 * s.A / insp) : null, rep: s.R, pda: pdaPanel(L).late.length, ab: L.filter(f => f.status !== "fechada").length}; }
+let pnHist = {}, pnHistEq = "";
+const pnSnapDone = new Set();
+const pnScope = eq => [...fvs].map(([id, f]) => ({...f, id})).filter(f => !f.deleted && !f.trashAt && fvFrente(f) === eq);
+async function pnHistLoad(eq) {
+  if (!db || pnHistEq === eq) return; pnHistEq = eq;
+  try { const sn = await db.doc(`painelHist/${eq}`).get(), ex = sn && (typeof sn.exists === "function" ? sn.exists() : sn.exists); pnHist = ex ? ((sn.data() || {}).d || {}) : {}; } catch { pnHist = {}; }
+  pnSnap(); if (location.hash === "#painel" && !document.activeElement?.closest?.(".pn-filters")) renderPainel();
+}
+function pnSnap() {
+  if (!db || !canWrite || !fvsLoaded) return;
+  const eq = eqFv(), day = today(); if (!eq || pnSnapDone.has(eq + day)) return; pnSnapDone.add(eq + day);
+  const val = pnNums(pnScope(eq));
+  if (pnHistEq === eq) pnHist[day] = val;
+  const keys = Object.keys(pnHist).sort();
+  if (pnHistEq === eq && keys.length > 400) { const keep = {}; keys.slice(-365).forEach(k => keep[k] = pnHist[k]); db.doc(`painelHist/${eq}`).set({d: keep, at: nowIso()}).catch(() => {}); }
+  else db.doc(`painelHist/${eq}`).merge({d: {[day]: val}, at: nowIso()}).catch(() => {});
+}
+/* foto mais próxima (até 10 dias antes) do fim do período anterior */
+function pnAt(day) { const ks = Object.keys(pnHist).filter(k => k <= day && ymdDiff(k, day) <= 10).sort(); return ks.length ? {day: ks[ks.length - 1], v: pnHist[ks[ks.length - 1]]} : null; }
+function pnTrend(d, txt, goodUp) {
+  if (d === null || d === undefined || isNaN(d)) return `<span class="pa-tr eq">${txt}</span>`;
+  if (d === 0) return `<span class="pa-tr eq">= ${txt}</span>`;
+  const up = d > 0; return `<span class="pa-tr ${up === goodUp ? "gd" : "bd"}">${up ? "▲" : "▼"} ${txt}</span>`;
 }
 function sumStats(list) {
   const t = {A: 0, R: 0, AR: 0, NA: 0, E: 0, total: 0};
@@ -5055,8 +5150,29 @@ function renderPainel() {
   const v = $("#view-painel"); if (!v) return;
   const all = [...fvs].map(([id, f]) => ({...f, id})).filter(f => !f.deleted && fvFrente(f) === eqFv());
   const L = all.filter(f => inFolder(f, pnl.folder) && (!pnl.cat || f.cat === pnl.cat));
-  const tot = sumStats(L), abertas = L.filter(f => f.status !== "fechada"), fechadas = L.length - abertas.length;
+  const R = pnRange(), LP = L.filter(f => fvAtiva(f, R)), filtrado = !!(pnl.folder || pnl.cat);
+  pnHistLoad(eqFv()); pnSnap();
+  const tot = sumStats(LP), abertas = L.filter(f => f.status !== "fechada"), fechadas = LP.length - LP.filter(f => f.status !== "fechada").length;
+  // topo: situação de hoje (com tendência pela foto diária) e o que aconteceu no período (comparado com o período anterior)
+  const now = pnNums(L), ant = filtrado ? null : pnAt(R.pFim), antTxt = ant ? `que em ${fmtDM(ant.day)}` : (filtrado ? "comparação só sem filtro de pasta ou categoria" : "sem comparação ainda");
+  const fch = pnFechadas(L, R.ini, R.fim), fchAnt = pnFechadas(L, R.pIni, R.pFim), med = pnMedia(fch), medAnt = pnMedia(fchAnt);
+  const antiga = abertas.map(f => ({f, d: fvAge(f)})).sort((a, b) => b.d - a.d)[0];
+  const qtd = (d, um, varios) => `${Math.abs(d)} ${Math.abs(d) === 1 ? um : varios}`;
+  const dTxt = (d, un1, unN, mais, menos, ctx) => d === null ? ctx : d === 0 ? `mesmo número ${ctx}` : `${qtd(d, un1, unN)} ${d > 0 ? mais : menos} ${ctx}`;
+  const kP1 = ant && now.p1 !== null && ant.v.p1 !== null && ant.v.p1 !== undefined ? now.p1 - ant.v.p1 : null;
+  const kRep = ant ? now.rep - ant.v.rep : null, kPda = ant ? now.pda - ant.v.pda : null, kF = fch.length - fchAnt.length;
+  const topo = `<div class="pa-kpis">
+      <div class="pa-k" title="Itens aprovados de primeira ÷ itens já inspecionados (aprovado, aprovado após reinspeção e reprovado)"><span>Aprovado na 1ª inspeção</span><b>${now.p1 === null ? "—" : now.p1 + "%"}</b>${pnTrend(kP1, kP1 === null ? antTxt : dTxt(kP1, "ponto", "pontos", "a mais", "a menos", antTxt), true)}</div>
+      <div class="pa-k"><span>FVs fechadas no período</span><b>${fch.length}</b>${pnTrend(kF, dTxt(kF, "", "", "a mais", "a menos", R.plbl).replace(/^(\d+)  /, "$1 "), true)}</div>
+      <div class="pa-k bad"><span>Reprovações em aberto</span><b>${now.rep}</b>${pnTrend(kRep, kRep === null ? antTxt : dTxt(kRep, "", "", "a mais", "a menos", antTxt).replace(/^(\d+)  /, "$1 "), false)}</div>
+      <div class="pa-k bad"><span>PDA vencido</span><b>${now.pda}</b>${pnTrend(kPda, kPda === null ? antTxt : dTxt(kPda, "", "", "a mais", "a menos", antTxt).replace(/^(\d+)  /, "$1 "), false)}</div>
+    </div>
+    <div class="pa-sub"><span>Tempo médio para fechar uma FV <b>${med === null ? "sem FVs fechadas no período" : plu(med, "dia", "dias")}</b> ${med !== null && medAnt !== null ? pnTrend(med - medAnt, med === medAnt ? `mesmo tempo ${R.plbl}` : `${qtd(med - medAnt, "dia", "dias")} ${med < medAnt ? "mais rápido" : "mais lento"} que ${R.plbl}`, false) : ""}</span>${antiga ? `<span>FV aberta mais antiga <a href="#fv-${esc(antiga.f.id)}"><b>${esc(antiga.f.code || "")}</b>, aberta há ${plu(antiga.d, "dia", "dias")}</a></span>` : ""}
+      <span>No período: <b>${plu(LP.length, "FV", "FVs")}</b> (${plu(LP.length - fechadas, "aberta", "abertas")}, ${plu(fechadas, "fechada", "fechadas")}), <b>${tot.E}</b> a verificar, <b>${tot.AR}</b> ${tot.AR === 1 ? "aprovado" : "aprovados"} após reinspeção</span></div>`;
   const velhas = abertas.map(f => ({f, d: fvAge(f)})).filter(x => x.d > pnl.dias).sort((a, b) => b.d - a.d);
+  const lim = [pnl.dias, ...[60, 90, 180].filter(b => b > pnl.dias)];
+  const faixas = lim.map((b, i) => { const t = lim[i + 1], n = velhas.filter(x => x.d > b && (!t || x.d <= t)).length; return {n, txt: t ? `${n} entre ${b} e ${t} dias` : `${n} com mais de ${b} dias`, last: !t}; }).filter(x => x.n);
+  const DIAS = [15, 30, 60, 90, 120, 180], diasOutro = !DIAS.includes(pnl.dias);
   const reprov = [];
   L.forEach(f => { const cols = activeCols(f), cells = f.cells || {}; (f.items || []).forEach(it => cols.forEach(([cid, c]) => { if (cells[it.id + "_" + cid] === "R") reprov.push({f, it, col: c.name}); })); });
   const fvRep = new Set(reprov.map(r => r.f.id)).size;
@@ -5068,33 +5184,26 @@ function renderPainel() {
   const pName = (u, t) => (u && names.get(u)) || t;
   const pdaRow = x => `<tr><td>${fvLink(x.f)}</td><td>${esc(x.a.t || "")}</td><td>${x.a.r ? esc(pName(x.a.ru, x.a.r)) : `<span style="color:var(--warn)">sem responsável</span>`}</td><td>${x.a.sp ? esc(pName(x.a.su, x.a.sp)) : `<span style="color:var(--warn)">sem suporte</span>`}</td><td>${x.a.p ? fmtD(x.a.p) : `<span style="color:var(--warn)">sem prazo</span>`}</td><td>${x.d === null ? "—" : x.d < 0 ? `<b style="color:var(--bad)">${-x.d} dia${x.d < -1 ? "s" : ""} de atraso</b>` : x.d === 0 ? `<b style="color:var(--warn)">vence hoje</b>` : `em ${x.d} dia${x.d > 1 ? "s" : ""}`}</td></tr>`;
   // por pasta (cada pasta soma as subpastas)
-  const rowsPasta = [{id: "", name: "Sem pasta", depth: 0, list: L.filter(f => !f.folder || !folders.has(f.folder))}]
-    .concat(fOpts.filter(o => !pnl.folder || o.id === pnl.folder || inFolder({folder: o.id}, pnl.folder)).map(o => ({id: o.id, name: folders.get(o.id).name, depth: folderPath(o.id).length - 1, path: o.p, list: L.filter(f => inFolder(f, o.id))})))
+  const rowsPasta = [{id: "", name: "Sem pasta", depth: 0, list: LP.filter(f => !f.folder || !folders.has(f.folder))}]
+    .concat(fOpts.filter(o => !pnl.folder || o.id === pnl.folder || inFolder({folder: o.id}, pnl.folder)).map(o => ({id: o.id, name: folders.get(o.id).name, depth: folderPath(o.id).length - 1, path: o.p, list: LP.filter(f => inFolder(f, o.id))})))
     .filter(r => r.list.length);
-  const rowsCat = Object.keys(CATS).map(k => ({k, name: CATS[k], list: L.filter(f => (f.cat || "OUTRO") === k)})).filter(r => r.list.length);
-  const byFv = L.map(f => ({f, s: stats(f), d: fvAge(f)}));
+  const rowsCat = Object.keys(CATS).map(k => ({k, name: CATS[k], list: LP.filter(f => (f.cat || "OUTRO") === k)})).filter(r => r.list.length);
+  const byFv = LP.map(f => ({f, s: stats(f), d: fvAge(f)}));
   const sorters = {pct: (a, b) => (pctAprov(a.s) ?? 101) - (pctAprov(b.s) ?? 101), rep: (a, b) => b.s.R - a.s.R, age: (a, b) => b.d - a.d, code: (a, b) => String(a.f.code).localeCompare(String(b.f.code), "pt-BR", {numeric: true})};
   byFv.sort(sorters[pnl.sort] || sorters.pct);
   const fvLink = f => `<a href="#fv-${esc(f.id)}"><b>${esc(f.code || "")}</b> ${esc(f.local || f.title || "")}</a>`;
   const tblHead = cols => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
-  v.innerHTML = `<div class="page-title"><div><h1>Painel da obra</h1><div class="sub">Resumo das fichas de verificação${pnl.folder ? " · " + esc(pathText(pnl.folder)) : ""}${pnl.cat ? " · " + esc(CATS[pnl.cat]) : ""} · atualizado em ${fmtFull(nowIso())}</div></div>
+  v.innerHTML = `<div class="page-title"><div><h1>Painel da obra</h1><div class="sub">${esc((FRENTES[curFrente] || {}).nome || "")}, ${esc(R.lbl)}${pnl.folder ? ", pasta " + esc(pathText(pnl.folder)) : ""}${pnl.cat ? ", " + esc(CATS[pnl.cat]) : ""}. Atualizado em ${fmtFull(nowIso())}.</div></div>
       <div class="g-acts noprint"><button class="btn" type="button" id="pn-xls" title="Dados das FVs e dos ensaios em planilha, para relatórios da regional">Exportar Excel</button><button class="btn dark" type="button" id="pn-pdf">Baixar PDF</button></div></div>
     <div class="pn-filters noprint">
+      <div class="pn-per"><span class="fl">Período</span><div class="chips">${Object.entries({mes: "Este mês", d30: "Últimos 30 dias", d90: "Últimos 90 dias", custom: "Personalizado"}).map(([k, n]) => `<button type="button" class="chip ${pnl.per === k ? "on" : ""}" data-pnper="${k}">${n}</button>`).join("")}</div>${pnl.per === "custom" ? `<span class="pn-dt"><input type="date" id="pn-de" value="${esc(R.ini)}" aria-label="De"> até <input type="date" id="pn-ate" value="${esc(R.fim)}" aria-label="Até"></span>` : ""}</div>
       <label class="fld">Pasta<select id="pn-folder"><option value="">Todas as pastas</option>${fOpts.map(o => `<option value="${esc(o.id)}" ${o.id === pnl.folder ? "selected" : ""}>${esc(o.p)}</option>`).join("")}</select></label>
       <label class="fld">Categoria<select id="pn-cat"><option value="">Todas</option>${Object.entries(CATS).map(([k, n]) => `<option value="${k}" ${k === pnl.cat ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
-      <label class="fld">Item da FV<select id="pn-item"><option value="">Todos os itens</option>${[...new Set(L.flatMap(f => (f.items || []).map(itemLbl)).filter(Boolean))].sort().map(t => `<option value="${esc(t)}" ${t === pnl.item ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
-      <label class="fld">FV aberta há mais de<select id="pn-dias">${[7, 15, 30, 60].map(d => `<option value="${d}" ${d === pnl.dias ? "selected" : ""}>${d} dias</option>`).join("")}</select></label>
+      <label class="fld">Item da FV<select id="pn-item"><option value="">Todos os itens</option>${[...new Set(LP.flatMap(f => (f.items || []).map(itemLbl)).filter(Boolean))].sort().map(t => `<option value="${esc(t)}" ${t === pnl.item ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
+      <label class="fld">FV aberta há mais de<span class="pn-dias"><select id="pn-dias">${DIAS.map(d => `<option value="${d}" ${d === pnl.dias ? "selected" : ""}>${d} dias</option>`).join("")}<option value="outro" ${diasOutro ? "selected" : ""}>Outro…</option></select>${diasOutro ? `<input type="number" id="pn-dias-n" min="1" max="999" value="${pnl.dias}" aria-label="Número de dias"> dias` : ""}</span></label>
     </div>
-    ${pnItemSec(L)}
-    <div class="pn-kpis">
-      <div class="pn-kpi"><span>FVs</span><b>${L.length}</b><small>${abertas.length} abertas · ${fechadas} fechadas</small></div>
-      <div class="pn-kpi ok"><span>Itens aprovados</span><b>${pctTxt(tot)}</b><small>${tot.A + tot.AR} de ${tot.total - tot.NA} aplicáveis</small></div>
-      <div class="pn-kpi"><span>A verificar</span><b>${tot.E}</b><small>${tot.total ? Math.round(100 * tot.E / tot.total) : 0}% das verificações</small></div>
-      <div class="pn-kpi bad"><span>Reprovações pendentes</span><b>${tot.R}</b><small>em ${fvRep} FV${fvRep === 1 ? "" : "s"}, sem reinspeção</small></div>
-      <div class="pn-kpi"><span>Aprovadas após reinspeção</span><b>${tot.AR}</b><small>itens corrigidos</small></div>
-      <div class="pn-kpi bad"><span>PDA vencido</span><b>${pp.late.length}</b><small>${pp.soon.length} vence${pp.soon.length === 1 ? "" : "m"} em 7 dias · ${pp.miss.length} sem prazo/responsável</small></div>
-      <div class="pn-kpi warn"><span>Abertas há mais de ${pnl.dias} dias</span><b>${velhas.length}</b><small>${velhas.length ? "a mais antiga: " + velhas[0].d + " dias" : "nenhuma"}</small></div>
-    </div>
+    ${topo}
+    ${pnItemSec(LP)}
     <div class="pn-legend"><span><i style="background:var(--ok)"></i>Aprovado</span><span><i style="background:var(--graphite)"></i>Aprovado após reinspeção</span><span><i style="background:var(--red)"></i>Reprovado</span><span><i style="background:#b5b5b5"></i>Não se aplica</span><span><i style="background:#e9e9e9;border:1px solid #ccc"></i>A verificar</span>
       <span class="sub" style="margin-left:auto">% aprovado = aprovados (inclui após reinspeção) ÷ itens aplicáveis (sem N/A)</span></div>
     <div class="pn-grid">
@@ -5102,15 +5211,19 @@ function renderPainel() {
       <section class="panel pn-sec"><h2>Por categoria</h2>${rowsCat.length ? `<table class="pn-t">${tblHead(["Categoria", "FVs", "Situação", "% aprov.", "Reprov.", "A verificar"])}<tbody>${rowsCat.map(r => { const s = sumStats(r.list); return `<tr><td>${esc(r.name)}</td><td class="n">${r.list.length}</td><td class="bc">${barCell(s)}</td><td class="n b">${pctTxt(s)}</td><td class="n ${s.R ? "red" : ""}">${s.R}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV.</div>`}</section>
       <section class="panel pn-sec"><h2>${ui("warn")} Reprovações pendentes <span class="pn-c">${reprov.length}</span></h2>${reprov.length ? `<table class="pn-t">${tblHead(["FV", "Item", "Local"])}<tbody>${reprov.slice(0, 60).map(r => `<tr><td>${fvLink(r.f)}</td><td>${esc(r.it.n || "")} ${esc(splitLbl(r.it.t || "")[0].slice(0, 70))}</td><td>${esc(r.col || "")}</td></tr>`).join("")}</tbody></table>${reprov.length > 60 ? `<div class="sub" style="margin-top:6px">+ ${reprov.length - 60} outras. Use o filtro de pasta para ver por partes.</div>` : ""}` : `<div class="pn-okmsg">✓ Nenhuma reprovação pendente.</div>`}</section>
       <section class="panel pn-sec pn-wide2"><h2>${ui("clock")} PDA: prazos <span class="pn-c">${pp.late.length} vencida${pp.late.length === 1 ? "" : "s"}</span></h2>${pPeople.length ? `<label class="fld noprint" style="max-width:260px;margin:0 0 8px">Pessoa (responsável ou suporte)<select id="pn-pessoa"><option value="">Todas</option>${pPeople.map(([k, n]) => `<option value="${esc(k)}" ${k === pnl.pessoa ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}${pp.late.length + pp.soon.length + pp.miss.length ? `<table class="pn-t">${tblHead(["FV", "Problema / ação", "Responsável (executa)", "Suporte (engenharia)", "Prazo", "Situação"])}<tbody>${pp.late.concat(pp.soon, pp.miss.filter(x => !pp.late.includes(x) && !pp.soon.includes(x))).slice(0, 80).map(pdaRow).join("")}</tbody></table>` : `<div class="sub">Nenhuma ação do PDA vencida, vencendo ou sem prazo.</div>`}</section>
-      <section class="panel pn-sec"><h2>${ui("clock")} FVs abertas há mais de ${pnl.dias} dias <span class="pn-c">${velhas.length}</span></h2>${velhas.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Aberta há", "% aprov.", "A verificar"])}<tbody>${velhas.slice(0, 40).map(x => { const s = stats(x.f); return `<tr><td>${fvLink(x.f)}</td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td class="n b">${x.d} dias</td><td class="n">${pctTxt(s)}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="pn-okmsg">✓ Nenhuma FV aberta há mais de ${pnl.dias} dias.</div>`}</section>
+      <section class="panel pn-sec"><h2>${ui("clock")} FVs abertas há mais de ${pnl.dias} dias <span class="pn-c">${velhas.length}</span></h2>${faixas.length ? `<div class="pa-faixas">${faixas.map(x => `<span class="${x.last && lim[lim.length - 1] >= 180 ? "bad" : ""}">${x.txt}</span>`).join("")}</div>` : ""}${velhas.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Aberta há", "% aprov.", "A verificar"])}<tbody>${velhas.slice(0, 40).map(x => { const s = stats(x.f); return `<tr><td>${fvLink(x.f)}</td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td class="n b">${x.d} dias</td><td class="n">${pctTxt(s)}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="pn-okmsg">✓ Nenhuma FV aberta há mais de ${pnl.dias} dias.</div>`}</section>
     </div>
     <section class="panel pn-sec pn-wide"><div class="pn-h"><h2>Por FV</h2><label class="fld noprint" style="margin:0">Ordenar<select id="pn-sort"><option value="pct">Menor % aprovado primeiro</option><option value="rep">Mais reprovações</option><option value="age">Aberta há mais tempo</option><option value="code">Código</option></select></label></div>
       ${byFv.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Status", "Situação", "% aprov.", "Reprov.", "A verificar", "Dias"])}<tbody>${byFv.map(x => `<tr><td>${fvLink(x.f)}<div class="sub" style="font-size:11px">${esc(x.f.title || "")}</div></td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td><span class="pn-st ${x.f.status === "fechada" ? "c" : "o"}">${x.f.status === "fechada" ? "Fechada" : "Aberta"}</span></td><td class="bc">${barCell(x.s)}</td><td class="n b">${pctTxt(x.s)}</td><td class="n ${x.s.R ? "red" : ""}">${x.s.R}</td><td class="n">${x.s.E}</td><td class="n">${x.d}</td></tr>`).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV com esses filtros.</div>`}</section>`;
   $("#pn-sort", v).value = pnl.sort;
   $("#pn-folder", v).onchange = e => { pnl.folder = e.target.value; renderPainel(); };
-  $("#pn-xls", v).onclick = exportExcel;
+  $("#pn-xls", v).onclick = () => exportExcel({de: R.ini, ate: R.fim});
   $("#pn-cat", v).onchange = e => { pnl.cat = e.target.value; renderPainel(); };
-  $("#pn-dias", v).onchange = e => { pnl.dias = +e.target.value; renderPainel(); };
+  const setDias = n => { n = Math.max(1, Math.min(999, Math.round(+n) || 60)); pnl.dias = n; try { localStorage.setItem("pn.dias", String(n)); } catch {} renderPainel(); };
+  $("#pn-dias", v).onchange = e => { if (e.target.value === "outro") { pnl.dias = DIAS.includes(pnl.dias) ? 45 : pnl.dias; renderPainel(); const n = $("#pn-dias-n"); if (n) { n.focus(); n.select(); } } else setDias(e.target.value); };
+  const dn = $("#pn-dias-n", v); if (dn) dn.onchange = e => setDias(e.target.value);
+  $$("[data-pnper]", v).forEach(b => b.onclick = () => { pnl.per = b.dataset.pnper; if (pnl.per === "custom" && !pnl.de) { pnl.de = R.ini; pnl.ate = R.fim; } renderPainel(); });
+  const pde = $("#pn-de", v), pat = $("#pn-ate", v); if (pde) { pde.onchange = e => { pnl.de = e.target.value; renderPainel(); }; pat.onchange = e => { pnl.ate = e.target.value; renderPainel(); }; }
   $("#pn-item", v).onchange = e => { pnl.item = e.target.value; renderPainel(); };
   $("#pn-sort", v).onchange = e => { pnl.sort = e.target.value; renderPainel(); };
   const pps = $("#pn-pessoa", v); if (pps) pps.onchange = e => { pnl.pessoa = e.target.value; renderPainel(); };
@@ -5776,12 +5889,12 @@ const sGet = (o, path) => path.split(".").reduce((x, k) => (x || {})[k], o);
 const sDisp = v => { const n = sNum(v); return isNaN(n) ? "" : sFmt(n, String(v).split(/[.,]/)[1] ? Math.min(3, String(v).split(/[.,]/)[1].length) : 0); };
 function renderSoloAll() {
   if (!scur) return; const v = $("#view-solos"), sid = scur.id, t = solos.get(sid), ro = !canWrite;
-  if (!t) { v.dataset.sid = ""; v.innerHTML = `<a class="back" href="#solos">${ui("back")}Solos</a><div class="empty"><b>Trecho não encontrado</b>Ele pode ter sido excluído.</div>`; return; }
+  if (!t) { v.dataset.sid = ""; v.innerHTML = `${backBtn(`#solos`, "Solos")}<div class="empty"><b>Trecho não encontrado</b>Ele pode ter sido excluído.</div>`; return; }
   if (v.dataset.sid !== sid) {
     v.dataset.sid = sid; const D = ro ? "disabled" : "";
     const f = (k, cls = "", type = "text", extra = "") => `<input type="${type}" data-s="${k}" class="${cls}" ${extra} ${D}>`;
     const opt = (k, val, lab) => `<button type="button" class="so-chk" data-sset="${k}:${val}" ${D}><i></i>${lab}</button>`;
-    v.innerHTML = `<a class="back" href="#solos">${ui("back")}Solos</a>
+    v.innerHTML = `${backBtn(`#solos`, "Solos")}
       <div class="g-top"><div class="so-id"><input type="text" class="so-name" data-s="nome" aria-label="Nome do trecho" maxlength="120" ${D}><label class="sub">Pasta: <select id="so-fsel" ${D}></select></label></div>
         <div class="g-acts"><span id="so-stamp"></span><span class="g-tag" id="so-pill"></span><button class="btn dark" type="button" id="so-pdf" title="Capa, mapa da demarcação, relatórios dos ensaios e validação do projetista, para enviar ao projetista">Baixar mapeamento (PDF)</button>${ro ? "" : `<button class="btn ghost danger" type="button" id="so-del">Excluir</button>`}</div></div>
       <div class="panel so-pend" id="so-pend"></div>
@@ -7218,8 +7331,8 @@ function plRefresh() {
 function renderPlanic() {
   { const p0 = pcur && planics.get(pcur.id); if (p0 && p0.tip) { ptRender(); return; } }
   const v = $("#view-planic"), p = planics.get(pcur.id);
-  if (!p) { v.innerHTML = `<a class="back" href="#planic">${ui("back")}Planicidade</a><div class="empty"><b>Planilha não encontrada</b>Ela pode ter sido excluída.</div>`; return; }
-  v.innerHTML = `<a class="back" href="#planic">${ui("back")}Planicidade</a><div id="pl-head"></div>
+  if (!p) { v.innerHTML = `${backBtn(`#planic`, "Planicidade")}<div class="empty"><b>Planilha não encontrada</b>Ela pode ter sido excluída.</div>`; return; }
+  v.innerHTML = `${backBtn(`#planic`, "Planicidade")}<div id="pl-head"></div>
     <div class="tabs" role="tablist" id="pl-tabs"><button type="button" data-pt="tab">Planilha <span class="n" id="pl-n-tab">0</span></button><button type="button" data-pt="map">Mapeamento <span class="n" id="pl-n-map">0</span></button><button type="button" data-pt="aval">Avaliação <span class="n" id="pl-n-aval">0</span></button><button type="button" data-pt="hist">Histórico</button></div>
     <div id="pl-fbar"></div><div id="pl-body"></div>`;
   $("#pl-tabs", v).onclick = e => { const b = e.target.closest("[data-pt]"); if (b) { pcur.tab = b.dataset.pt; plBody(); } };
@@ -8408,7 +8521,7 @@ function renderPlanicList() {
     return `<div class="pt-fold" data-plf="${esc(f.id)}" tabindex="0" role="button"><span class="pt-fic">${ui("folder")}</span><div><b>${esc(f.name)}</b><small>${L.length} torre(s)${tot ? ` · ${Math.round(A / tot * 100)}% aprovadas na 1ª` : ""}${nc ? ` · <span class="bad">${nc} NC</span>` : ""}</small></div>${W ? `<button type="button" class="pt-cm" data-plfm="${esc(f.id)}" aria-label="Opções da pasta">⋯</button>` : ""}</div>`; };
   v.innerHTML = `<div class="page-title"><div><h1>Planicidade e esquadro</h1><div class="sub" style="max-width:820px">F.009-QUALI · controle de planicidade e esquadro das paredes. Uma planilha por torre: lance os desvios no mapa ou na planilha (um preenche o outro) e o sistema avalia cada medição pelo F.009 e pela IT 162.${ro ? ` <span class="pt-ro">Estrutura · consulta</span>` : ""}</div></div>
     <div class="title-actions">${W ? `<button class="btn" type="button" id="pl-newf">Nova pasta</button><button class="btn" type="button" id="pl-imp" title="Importar um F.009 em Excel, PDF ou foto (planilha no formato antigo)">Importar arquivo</button><button class="btn primary" type="button" id="pl-new">Nova planilha</button>` : ""}</div></div>
-    <div class="pt-lbar"><nav class="pt-crumb"><a href="#" data-plgo="">Planicidade</a>${crumbs.map(c => ` › <a href="#" data-plgo="${esc(c.id)}">${esc(c.name)}</a>`).join("")}</nav><input type="search" id="pl-q" placeholder="Buscar torre ou planilha…" value="${esc(plListQ)}"></div>
+    <div class="pt-lbar">${plPastaCur ? backBtn("#", crumbs.length > 1 ? crumbs[crumbs.length - 2].name : "Planicidade", `data-plgo="${esc(crumbs.length > 1 ? crumbs[crumbs.length - 2].id : "")}"`) : ""}<nav class="pt-crumb"><a href="#" data-plgo="">Planicidade</a>${crumbs.map(c => ` › <a href="#" data-plgo="${esc(c.id)}">${esc(c.name)}</a>`).join("")}</nav><input type="search" id="pl-q" placeholder="Buscar torre ou planilha…" value="${esc(plListQ)}"></div>
     ${subs.length ? `<div class="pt-folds">${subs.map(fcard).join("")}</div>` : ""}
     ${vis.length ? `<div class="pl-grid">${vis.map(card).join("")}</div>` : !subs.length ? `<div class="empty"><b>${q ? "Nada encontrado" : plPastaCur ? "Pasta vazia" : "Nenhuma planilha ainda"}</b>${q ? "" : W ? "Crie uma planilha para cada torre em “Nova planilha”: ela já vem com os mapeamentos de parede e esquadro da tipologia." : ""}</div>` : ""}`;
   const on = (s, f) => $$(s, v).forEach(b => b.onclick = e => { e.preventDefault(); e.stopPropagation(); f(b); });
@@ -8484,7 +8597,7 @@ function ptState() {
 function ptRender() {
   const v = $("#view-planic"), p = ptP(); if (!p) return; const S = ptState(), T = pltGet(p.tip), W = plW();
   v.innerHTML = `<div class="pt-wrap" id="pt-wrap">
-    <div class="pt-top"><a class="back" href="#planic">${ui("back")}Planicidade</a><div class="pt-ttl"><b>${esc(p.torre || "")}</b><span>${esc(PT_TIPS[p.tip])}</span><h1>${esc(p.nome || "")}</h1>${curFrente === "quali" ? `<span class="pt-ro">Estrutura · consulta</span>` : ""}</div>
+    <div class="pt-top">${backBtn(`#planic`, "Planicidade")}<div class="pt-ttl"><b>${esc(p.torre || "")}</b><span>${esc(PT_TIPS[p.tip])}</span><h1>${esc(p.nome || "")}</h1>${curFrente === "quali" ? `<span class="pt-ro">Estrutura · consulta</span>` : ""}</div>
       <div class="pt-act">${W ? `<button type="button" class="btn sm" data-pta="campo">Folhas de campo ▾</button>` : ""}<button type="button" class="btn sm" data-pta="baixar">Baixar ▾</button>${W ? `<button type="button" class="btn sm" data-pta="mais" aria-label="Mais opções">⋯</button>` : ""}</div></div>
     <div class="pt-pavs" id="pt-pavs" role="tablist"></div>
     <div class="pt-views" role="tablist">${[["ini", "Início"], ["tab", "Planilha"], ["map", "Mapeamento"], ["hist", "Histórico"]].map(([k, n]) => `<button type="button" data-ptv="${k}">${n}</button>`).join("")}<span class="pt-kpi" id="pt-kpi"></span></div>
@@ -9133,6 +9246,7 @@ function renderCtxNav() { // trilha no topo: regional › fábrica › obra › 
 }
 /* página inicial da equipe (estilo INMETA) */
 function renderEqHome() {
+  pnSnap();
   const v = $("#view-eqhome"), F = FRENTES[curFrente], x = ctx.obra ? findObra(ctx.obra) : null;
   const nome = (names.get(me) && names.get(me) !== "Você") ? names.get(me).split(" ")[0] : "";
   const L = F.cats.length ? [...fvs.entries()].map(([id, f]) => ({id, ...f})).filter(f => fvFrente(f) === curFrente) : [];
@@ -9694,14 +9808,14 @@ function xlBuild(sheets) {
     ...sx.map((x, i) => ({name: `xl/worksheets/sheet${i + 1}.xml`, data: x}))];
   return xlZip(files);
 }
-async function exportExcel() {
+async function exportExcel(pre = {}) {
   if (!db) return;
   const eqs = eqsVis().filter(k => FRENTES[k] && (FRENTES[k].fv || k === "infra"));
   const r = await modal({title: "Exportar para Excel", wide: true, body: `<p class="sub" style="margin:0 0 10px">Gera uma planilha (.xlsx) com os dados das FVs e dos ensaios de solos, para os relatórios da regional. Cada parte vira uma aba, com filtro no cabeçalho.</p>
       <div class="grid2"><div><b>Equipes</b>${eqs.map(k => `<label class="ck"><input type="checkbox" data-xe="${k}" ${k === curFrente || (!FRENTES[curFrente].fv && k === "quali") ? "checked" : ""}> ${esc(FRENTES[k].nome)}</label>`).join("")}</div>
-      <div><b>FVs abertas entre</b><div style="display:flex;gap:6px;margin:4px 0 10px"><input type="date" id="xl-de" style="flex:1"><input type="date" id="xl-ate" style="flex:1"></div>
+      <div><b>FVs abertas entre</b><div style="display:flex;gap:6px;margin:4px 0 10px"><input type="date" id="xl-de" style="flex:1" value="${esc(pre.de || "")}"><input type="date" id="xl-ate" style="flex:1" value="${esc(pre.ate || "")}"></div>
         <b>Abas da planilha</b>${[["fvs", "Resumo das FVs"], ["itens", "Itens por local (cada marcação)"], ["prob", "Problemas (FV e F.007)"], ["pda", "PDA"], ["solos", "Ensaios de solos e trechos"]].map(([k, l]) => `<label class="ck"><input type="checkbox" data-xa="${k}" checked> ${l}</label>`).join("")}</div></div>
-      <p class="sub" style="margin:8px 0 0">Deixe as datas em branco para exportar tudo.</p>`,
+      <p class="sub" style="margin:8px 0 0">${pre.de ? "As datas vêm do período escolhido no painel. " : ""}Deixe as datas em branco para exportar tudo.</p>`,
     actions: [{label: "Cancelar", value: null}, {label: "Gerar Excel", cls: "primary", value: bg => ({eqs: $$("[data-xe]:checked", bg).map(c => c.dataset.xe), de: $("#xl-de", bg).value, ate: $("#xl-ate", bg).value, abas: new Set($$("[data-xa]:checked", bg).map(c => c.dataset.xa))})}]});
   if (!r) return;
   if (!r.abas.size) return toast("Escolha pelo menos uma aba.");
