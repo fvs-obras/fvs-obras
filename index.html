@@ -1513,6 +1513,19 @@ label.fld,div.fld{font-size:13px;font-weight:600}
 .tm-last.on{color:var(--ok);font-weight:700}.tm-last.on .on-dot{width:7px;height:7px;box-shadow:none;margin-right:5px;vertical-align:0}
 .tm-last.old{color:var(--red)}
 @media (max-width:760px){.on-btn .on-t{display:none}.on-btn{padding:4px 7px}}
+/* painel etapa C */
+.pa-tabs{display:flex;gap:0;border-bottom:1px solid var(--line);margin:0 0 12px;overflow-x:auto}
+.pa-tabs button{border:0;background:none;padding:10px 16px;font-weight:600;font-size:15px;color:var(--graphite);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.pa-tabs button.on{color:var(--ink);border-bottom-color:var(--red)}
+.pn-filters.only-per>label{display:none}
+.pn-filters.no-it>label:nth-of-type(n+3){display:none}
+.pa-resumo{margin:0 0 14px;padding:12px 16px;background:var(--panel);border-left:3px solid var(--red);font-size:15px;line-height:1.5;max-width:95ch;color:var(--graphite)}
+.pa-resumo b{color:var(--ink)}
+.pa-link{text-decoration:none;color:inherit;padding:4px 0;border-bottom:1px solid var(--line)}
+.pa-link:hover .pa-sn{color:var(--red)}
+[data-pnpess]{cursor:pointer}
+[data-pnpess]:hover .pa-sn{color:var(--red)}
+#print-root{--panel:#fff;--graphite:#3a3a3a;--red-soft:#fdeceb;color-scheme:light}
 /* modo escuro no mesmo sistema */
 body.dark{--ink:#f2f2f0;--graphite:#cfd0cd;--muted:#9a9b97;--bg:#151614;--panel:#1d1e1c;--fill:#262724;--line:#363734}
 body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
@@ -2486,7 +2499,7 @@ function showPop(btn, itId, cid) {
     const v = b.dataset.v; if (v === curV) return;
     const ck = itId + "_" + cid;
     if (v === "AR") return reinspFoto(id, it, col, ck);
-    patch(`fvs/${id}`, stamp({cells: {[ck]: v}, ...(v === "R" ? {cellT: {[ck]: {r: nowIso()}}} : {})}));
+    patch(`fvs/${id}`, stamp({cells: {[ck]: v}, ...(v ? {cellT: {[ck]: {by: me, at: nowIso(), ...(v === "R" ? {r: nowIso()} : {})}}} : {})}));
     if (v === "R") ncTrack(id, ck, {itId, n: it.n, local: col.name}); else if (ncSess.get(id)) ncSess.get(id).delete(ck);
     logAct(id, `${it.n} em ${col.name}: ${ST[v].name}`);
     if (v === "R") setTimeout(() => {
@@ -2848,7 +2861,7 @@ function renderPda(fv) {
       const tr = b.closest("tr"), curV = normPdca(b.dataset.v || ""), next = PDCA[(PDCA.indexOf(curV) + 1) % PDCA.length];
       b.dataset.v = next; b.innerHTML = pdcaSvg(next); b.title = PDCA_NAME[next];
       if (!tr.dataset.id) { tr._ensure("status", next); return; }
-      await tr._ready; patch(`fvs/${id}/pda/${tr.dataset.id}`, stamp({status: next})); touchFv(id, `PDA: status ${PDCA_NAME[next]}`);
+      await tr._ready; patch(`fvs/${id}/pda/${tr.dataset.id}`, stamp({status: next, fim: next === PDA_DONE ? today() : ""})); touchFv(id, `PDA: status ${PDCA_NAME[next]}`);
     });
   }
   const tb = $("#pda-tbl tbody", box);
@@ -3541,9 +3554,11 @@ function syncPdaSum(fv) {
   if (!cur.got || !cur.got.pda) return;   // só depois de ler o PDA desta FV
   const arr = cur.pda.filter(d => normPdca(d.status) !== PDA_DONE && String(d.problema || d.acao || "").trim())
     .map(d => { const r = String(d.responsavel || "").trim().slice(0, 60), sp = String(d.suporte || "").trim().slice(0, 60); return {id: d.id, p: d.prazo || "", r, sp, ru: personOf(r), su: personOf(sp), t: String(d.problema || d.acao || "").trim().slice(0, 90), s: normPdca(d.status)}; });
-  if (JSON.stringify(arr) === JSON.stringify(fv.pdaP || [])) return;
+  // ações concluídas, com a data, para o % de cumprimento de prazo no Painel
+  const arrF = cur.pda.filter(d => normPdca(d.status) === PDA_DONE && d.fim).map(d => { const r = String(d.responsavel || "").trim().slice(0, 60); return {id: d.id, p: d.prazo || "", f: d.fim, r, ru: personOf(r)}; }).sort((a, b) => a.f.localeCompare(b.f)).slice(-80);
+  if (JSON.stringify(arr) === JSON.stringify(fv.pdaP || []) && JSON.stringify(arrF) === JSON.stringify(fv.pdaF || [])) return;
   const id = cur.id;
-  cur.pdaT = setTimeout(() => { if (cur && cur.id === id) patch(`fvs/${id}`, {pdaP: arr}); }, 1200);
+  cur.pdaT = setTimeout(() => { if (cur && cur.id === id) patch(`fvs/${id}`, {pdaP: arr, pdaF: arrF}); }, 1200);
 }
 function pdaAlert(fv) {
   const L = cur.pda.filter(d => normPdca(d.status) !== PDA_DONE && String(d.problema || d.acao || "").trim());
@@ -5132,7 +5147,7 @@ async function exportGapePdf() {
 }
 
 /* ---------- Painel de indicadores (resumo da obra para o gestor) ---------- */
-let pnl = {folder: "", cat: "", dias: (() => { try { return +localStorage.getItem("pn.dias") || 60; } catch { return 60; } })(), sort: "pct", pessoa: "", item: "", per: "mes", de: "", ate: ""};
+let pnl = {folder: "", cat: "", dias: (() => { try { return +localStorage.getItem("pn.dias") || 60; } catch { return 60; } })(), sort: "pct", pessoa: "", item: "", per: "mes", de: "", ate: "", aba: "fvs"};
 const daysBetween = (a, b) => Math.max(0, Math.floor((b - a) / 864e5));
 function fvAge(fv) {
   const start = fv.abertura ? new Date(fv.abertura + "T12:00:00") : new Date(fv.createdAt || Date.now());
@@ -5214,6 +5229,8 @@ function pnItemSec(L) {
     <div class="tbl-wrap"><table class="pn-tbl"><thead><tr><th>FV</th><th>Item</th><th>Andamento</th><th>Aprov.</th><th>Reprov.</th><th>A verificar</th><th>Reprovado em</th></tr></thead><tbody>${rows.map(r => `<tr><td><a href="#fv-${esc(r.f.id)}"><b>${esc(r.f.code || "")}</b> ${esc(r.f.local || "")}</a></td><td>${esc(r.n)}</td><td style="min-width:140px">${barHtml(r.s)}</td><td>${pctTxt(r.s)}</td><td>${r.s.R || "—"}</td><td>${r.s.E || "—"}</td><td>${esc(r.rep.join(", ")) || "—"}</td></tr>`).join("")}</tbody></table></div></section>`;
 }
 /* ---------- Painel, etapa B: onde está o problema e andamento ---------- */
+/* mistura o vermelho Tenda com o fundo do painel (sem color-mix, para o PDF sair igual) */
+function pnMix(p) { const hx = (getComputedStyle(document.body).getPropertyValue("--panel") || "#ffffff").trim().replace("#", ""), b = hx.length === 3 ? hx.split("").map(c => parseInt(c + c, 16)) : [0, 2, 4].map(i => parseInt(hx.slice(i, i + 2), 16) || 255), r = [225, 37, 27], t = Math.max(0, Math.min(1, p / 100)); return `rgb(${r.map((v, i) => Math.round(b[i] + (v - b[i]) * t)).join(",")})`; }
 const pnCap = t => { t = String(t || "").toLowerCase(); return t.charAt(0).toUpperCase() + t.slice(1); };
 const PN_FX = [[0, 30, "0 a 30"], [30, 60, "30 a 60"], [60, 90, "60 a 90"], [90, 180, "90 a 180"], [180, Infinity, "mais de 180"]];
 /* problemas registrados (tabela da FV e F.007): ficam em subcoleções, então são lidos só quando o painel abre, com cache de 10 minutos */
@@ -5259,8 +5276,8 @@ function pnChartsHtml(L, LP, R) {
     if (!its.length || !locs.length) return `<div class="pn-okmsg">✓ Nenhuma reprovação para cruzar por local.</div>`;
     const curto = lb => { const t = pnCap(lb); return t.length > (MOB ? 9 : 16) ? t.slice(0, MOB ? 8 : 15) + "." : t; };
     return `<div class="pa-heat" style="grid-template-columns:${MOB ? 78 : 120}px repeat(${its.length},minmax(0,1fr))" role="table" aria-label="Reprovação por local e item"><div class="pa-hc h"></div>${its.map(lb => `<div class="pa-hc h" title="${esc(pnCap(lb))}">${esc(curto(lb))}</div>`).join("")}${locs.map(ln => `<div class="pa-hc rl">${esc(ln)}</div>${its.map(lb => { const x = cruz.get(ln + "\u0001" + lb); if (!x) return `<div class="pa-hc" style="background:var(--fill);color:var(--muted)" data-tip="${esc(ln)}, ${esc(pnCap(lb))}: não inspecionado">·</div>`;
-      const p = Math.round(100 * x.r / x.n); return `<div class="pa-hc" data-pnitem="${esc(lb)}" data-tip="${esc(ln)}, ${esc(pnCap(lb))}: ${x.r} de ${x.n} reprovaram (${p}%)" style="background:${p ? `color-mix(in srgb, var(--red) ${Math.min(100, 12 + p * 1.4)}%, var(--panel))` : "var(--fill)"};color:${p > 38 ? "#fff" : "var(--graphite)"}">${p ? p + "%" : "–"}</div>`; }).join("")}`).join("")}</div>
-      <div class="pa-leg"><span>0%</span><i style="background:linear-gradient(90deg,color-mix(in srgb,var(--red) 12%,var(--panel)),var(--red))"></i><span>60% ou mais</span></div>`; };
+      const p = Math.round(100 * x.r / x.n); return `<div class="pa-hc" data-pnitem="${esc(lb)}" data-tip="${esc(ln)}, ${esc(pnCap(lb))}: ${x.r} de ${x.n} reprovaram (${p}%)" style="background:${p ? pnMix(Math.min(100, 12 + p * 1.4)) : "var(--fill)"};color:${p > 38 ? "#fff" : "var(--graphite)"}">${p ? p + "%" : "–"}</div>`; }).join("")}`).join("")}</div>
+      <div class="pa-leg"><span>0%</span><i style="background:linear-gradient(90deg,${pnMix(12)},${pnMix(100)})"></i><span>60% ou mais</span></div>`; };
   // 3. itens com mais problemas registrados
   const probs = () => { const falta = LP.some(f => !pnObs.has(f.id)); if (falta && !pnObs.size) return `<div class="sub">Carregando os problemas registrados…</div>`;
     const cnt = new Map(); LP.forEach(f => { const c = pnObs.get(f.id); if (!c) return; const byId = new Map((f.items || []).map(it => [it.id, it])); c.L.forEach(o => { const it = byId.get(o.item), lb = it ? itemLbl(it) : "SEM ITEM", x = cnt.get(lb) || {fv: 0, f7: 0}; o.sheet === "f007" ? x.f7++ : x.fv++; cnt.set(lb, x); }); });
@@ -5312,10 +5329,72 @@ function pnBindCharts(v) {
   if (!pnTip) { pnTip = document.createElement("div"); pnTip.className = "pa-tip ui"; document.body.appendChild(pnTip); }
   v.onpointermove = e => { const t = e.target.closest && e.target.closest("[data-tip]"); if (!t || e.pointerType === "touch") { pnTip.style.display = "none"; return; } pnTip.textContent = t.dataset.tip; pnTip.style.display = "block"; pnTip.style.left = Math.min(innerWidth - 250, e.clientX + 12) + "px"; pnTip.style.top = (e.clientY + 14) + "px"; };
   v.onpointerleave = () => pnTip.style.display = "none";
-  v.onclick = e => { const t = e.target.closest && e.target.closest("[data-pnitem],[data-pncat],[data-pnfold]"); if (!t) return;
+  v.onclick = e => { const t = e.target.closest && e.target.closest("[data-pnitem],[data-pncat],[data-pnfold],[data-pnpess]"); if (!t) return;
+    if (t.dataset.pnpess !== undefined) { pnTip.style.display = "none"; pnl.pessoa = t.dataset.pnpess; renderPainel(); const tb = $("#pn-pessoa"); if (tb) tb.scrollIntoView({behavior: "smooth", block: "center"}); return; }
     pnTip.style.display = "none";
     if (t.dataset.pnitem !== undefined) pnl.item = t.dataset.pnitem; else if (t.dataset.pncat !== undefined) pnl.cat = t.dataset.pncat; else pnl.folder = t.dataset.pnfold;
     renderPainel(); scrollTo({top: 0, behavior: "smooth"}); };
+}
+/* ---------- Painel, etapa C: PDA por responsável, assinaturas, inspeções, resumo da semana e abas ---------- */
+const pnPK = (u, t) => u || (t ? "t:" + pnorm(t) : "");
+const pnNome = (u, t) => (u && names.get(u)) || t || "Sem responsável";
+function pnPdaResp(L, R) {
+  const M = new Map(), get = (u, t) => { const k = pnPK(u, t) || "-"; if (!M.has(k)) M.set(k, {k, nome: k === "-" ? "Sem responsável" : pnNome(u, t), ok: 0, soon: 0, late: 0, semp: 0, fim: 0, noPrazo: 0}); return M.get(k); };
+  L.forEach(f => {
+    pdaOpen(f).forEach(a => { const x = get(a.ru, a.r), d = pdaDays(a.p); if (d === null) x.semp++; else if (d < 0) x.late++; else if (d <= 7) x.soon++; else x.ok++; });
+    (f.pdaF || []).forEach(a => { if (!a.f || !a.p || a.f < R.ini || a.f > R.fim) return; const x = get(a.ru, a.r); x.fim++; if (a.f <= a.p) x.noPrazo++; });
+  });
+  return [...M.values()].filter(x => x.ok + x.soon + x.late + x.semp + x.fim).sort((a, b) => b.late - a.late || (b.soon + b.ok + b.semp) - (a.soon + a.ok + a.semp));
+}
+function pnResumo(L) {
+  const hoje = today(), ini = ymdAdd(hoje, -6), ab = L.filter(f => fvDia(f) >= ini && fvDia(f) <= hoje).length, fe = L.filter(f => f.status === "fechada" && f.fechamento >= ini && f.fechamento <= hoje).length;
+  const novas = new Map(); let nR = 0;
+  L.forEach(f => { const ct = f.cellT || {}, byId = new Map((f.items || []).map(it => [it.id, it])); Object.entries(ct).forEach(([k, t]) => { if (!t || !t.r || t.r.slice(0, 10) < ini) return; nR++; const it = byId.get(k.split("_")[0]), lb = it ? itemLbl(it) : ""; if (lb) novas.set(lb, (novas.get(lb) || 0) + 1); }); });
+  const pp = pdaPanel(L), frases = [];
+  if (ab || fe) frases.push(`${fe ? plu(fe, "FV fechada", "FVs fechadas") : "Nenhuma FV fechada"} e ${ab ? plu(ab, "aberta", "abertas") : "nenhuma aberta"}${fe > ab ? ", então a fila diminuiu" : ab > fe ? ", então a fila aumentou" : ""}.`);
+  else frases.push("Nenhuma FV aberta ou fechada.");
+  if (nR) { const [lb, n] = [...novas.entries()].sort((a, b) => b[1] - a[1])[0] || []; frases.push(`${nR === 1 ? "Entrou 1 reprovação nova" : `Entraram ${nR} reprovações novas`}${lb && nR > 1 ? `, ${n === nR ? "todas" : n + " delas"} em ${pnCap(lb).toLowerCase()}` : lb ? `, em ${pnCap(lb).toLowerCase()}` : ""}.`); }
+  if (pp.late.length || pp.soon.length) frases.push((pp.late.length ? plu(pp.late.length, "ação do PDA está vencida", "ações do PDA estão vencidas") : "Nenhuma ação do PDA está vencida") + (pp.soon.length ? `, e ${pp.soon.length === 1 ? "1 vence" : pp.soon.length + " vencem"} nos próximos 7 dias` : "") + ".");
+  const assin = L.filter(f => f.status === "fechada" && !f.assinatura).length;
+  if (assin) frases.push(`${plu(assin, "FV fechada espera", "FVs fechadas esperam")} a assinatura do(a) gestor(a).`);
+  return `<p class="pa-resumo"><b>Últimos 7 dias.</b> ${esc(frases.join(" "))}</p>`;
+}
+function pnPdaTab(L, R, pdaSec) {
+  const P = pnPdaResp(L, R), pp = pdaPanel(L), fim = P.reduce((a, x) => a + x.fim, 0), np = P.reduce((a, x) => a + x.noPrazo, 0), abertas = pp.n;
+  const mx = Math.max(1, ...P.map(x => x.ok + x.soon + x.late + x.semp));
+  const bars = P.filter(x => x.ok + x.soon + x.late + x.semp).map(x => `<div class="pa-sr" data-pnpess="${esc(x.k === "-" ? "" : x.k)}" data-tip="${esc(x.nome)}: ${x.ok} no prazo, ${x.soon} vencendo em 7 dias, ${x.late} vencidas, ${x.semp} sem prazo${x.fim ? `. No período, ${x.noPrazo} de ${x.fim} concluídas no prazo` : ""}"><span class="pa-sn">${esc(x.nome)}</span><span class="pa-sb">${[["ok", "var(--ok)"], ["soon", "var(--sinal)"], ["late", "var(--red)"], ["semp", "#cfd0cd"]].map(([k, c]) => x[k] ? `<i style="width:${x[k] / mx * 100}%;background:${c}"></i>` : "").join("")}</span><span class="pa-sv">${x.late ? `<b class="bad">${plu(x.late, "vencida", "vencidas")}</b>` : "em dia"}</span></div>`).join("");
+  return `<div class="pa-kpis"><div class="pa-k"><span>Ações abertas</span><b>${abertas}</b></div><div class="pa-k bad"><span>Vencidas</span><b>${pp.late.length}</b></div><div class="pa-k"><span>Vencem em 7 dias</span><b>${pp.soon.length}</b></div><div class="pa-k"><span>Concluídas no prazo, no período</span><b>${fim ? Math.round(100 * np / fim) + "%" : "—"}</b><span class="pa-tr eq">${fim ? `${np} de ${plu(fim, "ação concluída", "ações concluídas")}` : "conta a partir desta atualização"}</span></div></div>
+    <div class="pa-grid" style="margin-top:14px"><section class="panel pa-c pa-w"><h2>Ações do PDA por responsável</h2><p class="sub">Quem executa cada ação. Toque numa pessoa para ver só as ações dela na tabela abaixo.</p>${bars ? `<div class="pa-st">${bars}</div><div class="pa-keys"><span><i style="background:var(--ok)"></i>No prazo</span><span><i style="background:var(--sinal)"></i>Vence em 7 dias</span><span><i style="background:var(--red)"></i>Vencida</span><span><i style="background:#cfd0cd"></i>Sem prazo</span></div>` : `<div class="pn-okmsg">✓ Nenhuma ação do PDA em aberto.</div>`}</section></div>
+    <div class="pn-grid">${pdaSec}</div>`;
+}
+function pnAssinSec(L) {
+  const F = L.filter(f => f.status === "fechada" && !f.assinatura).map(f => ({f, d: f.fechamento ? ymdDiff(f.fechamento, today()) : 0})).sort((a, b) => b.d - a.d);
+  return `<section class="panel pn-sec"><h2>Assinaturas pendentes <span class="pn-c">${F.length}</span></h2><p class="sub" style="margin:0 0 8px">FVs fechadas que ainda esperam a assinatura do(a) gestor(a). A assinatura do conferente não é feita no sistema.</p>${F.length ? `<table class="pn-t"><thead><tr><th>FV</th><th>Gestor(a)</th><th>Fechada há</th></tr></thead><tbody>${F.slice(0, 40).map(x => `<tr><td><a href="#fv-${esc(x.f.id)}"><b>${esc(x.f.code || "")}</b> ${esc(x.f.local || x.f.title || "")}</a></td><td>${esc(x.f.gestor || "—")}</td><td class="n ${x.d > 3 ? "red" : ""}">${plu(x.d, "dia", "dias")}</td></tr>`).join("")}</tbody></table>` : `<div class="pn-okmsg">✓ Todas as FVs fechadas estão assinadas.</div>`}</section>`;
+}
+function pnInspSec(L, R) {
+  if (!isGestor) return "";
+  const C = new Map(); L.forEach(f => Object.values(f.cellT || {}).forEach(t => { if (t && t.by && t.at && t.at.slice(0, 10) >= R.ini && t.at.slice(0, 10) <= R.fim) C.set(t.by, (C.get(t.by) || 0) + 1); }));
+  const X = [...C.entries()].sort((a, b) => b[1] - a[1]), mx = Math.max(1, ...X.map(x => x[1]));
+  return `<section class="panel pn-sec"><h2>Inspeções lançadas no período</h2><p class="sub" style="margin:0 0 8px">Marcações feitas na ficha por pessoa. Só gestores veem. Conta a partir desta atualização.</p>${X.length ? `<div class="pa-st">${X.map(([u, n]) => `<div class="pa-sr"><span class="pa-sn">${esc(u === me ? "Você" : names.get(u) || "Alguém")}</span><span class="pa-sb"><i style="width:${n / mx * 100}%;background:var(--graphite)"></i></span><span class="pa-sv">${n}</span></div>`).join("")}</div>` : `<div class="sub">Sem marcações registradas no período ainda.</div>`}</section>`;
+}
+function pnSolosTab() {
+  if (typeof solos === "undefined") return `<div class="empty">Solos não está disponível.</div>`;
+  const L = [...solos.entries()].map(([id, t]) => ({id, t})).filter(x => !x.t.trashAt).map(x => ({...x, i: soloInfo(x.t)}));
+  if (!L.length) return `<div class="empty"><b>Nenhum trecho de Solos ainda.</b><a href="#solos">Abrir Solos</a></div>`;
+  const tot = L.reduce((a, x) => a + (x.i.total || 0), 0), V = L.reduce((a, x) => a + ((x.i.cnt || {}).V || 0), 0), pend = L.reduce((a, x) => a + (x.i.pend || []).filter(p => p.sev !== "info").length, 0);
+  const n = st => L.filter(x => x.i.state === st).length, ord = {bad: 0, run: 1, novo: 2, ok: 3};
+  return `<div class="pa-kpis"><div class="pa-k"><span>Trechos</span><b>${L.length}</b><span class="pa-tr eq">${plu(n("ok"), "concluído", "concluídos")}, ${plu(n("run"), "em andamento", "em andamento")}</span></div><div class="pa-k bad"><span>Com problema</span><b>${n("bad")}</b></div><div class="pa-k"><span>Camadas no critério</span><b>${tot ? Math.round(100 * V / tot) + "%" : "—"}</b><span class="pa-tr eq">${V} de ${plu(tot, "camada", "camadas")}</span></div><div class="pa-k"><span>Pendências</span><b>${pend}</b></div></div>
+    <section class="panel pa-c" style="margin-top:14px"><div class="pn-h"><h2>Trechos</h2><a class="btn sm" href="#solos-acomp">Abrir o acompanhamento completo</a></div>
+    <div class="pa-st">${L.sort((a, b) => (ord[a.i.state] ?? 4) - (ord[b.i.state] ?? 4)).slice(0, 30).map(x => `<a class="pa-sr pa-link" href="#solo-${esc(x.id)}"><span class="pa-sn">${esc(x.t.nome || "Trecho sem nome")}</span><span>${soBar(x.i)}</span><span class="pa-sv">${SOLO_ST[x.i.state] ? SOLO_ST[x.i.state][0] : ""}</span></a>`).join("")}</div></section>`;
+}
+function pnPlanicTab() {
+  if (typeof planics === "undefined") return `<div class="empty">Planicidade não está disponível.</div>`;
+  const L = [...planics.entries()].map(([id, p]) => ({id, p, s: plCardSum(p)})).filter(x => !x.p.trashAt);
+  if (!L.length) return `<div class="empty"><b>Nenhuma planilha de Planicidade ainda.</b><a href="#planic">Abrir Planicidade</a></div>`;
+  const tot = L.reduce((a, x) => a + x.s.tot, 0), exp = L.reduce((a, x) => a + x.s.exp, 0), A = L.reduce((a, x) => a + x.s.A, 0), NC = L.reduce((a, x) => a + x.s.NC, 0);
+  return `<div class="pa-kpis"><div class="pa-k"><span>Planilhas (torres)</span><b>${L.length}</b></div><div class="pa-k"><span>Medições feitas</span><b>${exp ? Math.round(100 * tot / exp) + "%" : tot}</b><span class="pa-tr eq">${tot}${exp ? " de " + exp : ""}</span></div><div class="pa-k"><span>Aprovadas na 1ª</span><b>${tot ? Math.round(100 * A / tot) + "%" : "—"}</b></div><div class="pa-k bad"><span>Não conformes</span><b>${NC}</b></div></div>
+    <section class="panel pa-c" style="margin-top:14px"><div class="pn-h"><h2>Por torre</h2><a class="btn sm" href="#planic">Abrir Planicidade</a></div><p class="sub">A barra mostra quanto já foi medido. À direita, o % aprovado na 1ª e as não conformidades.</p>
+    <div class="pa-st">${L.sort((a, b) => b.s.NC - a.s.NC || String(a.p.torre).localeCompare(String(b.p.torre), "pt-BR", {numeric: true})).map(x => `<a class="pa-sr pa-link" href="#planic-${esc(x.id)}" data-tip="${x.s.tot} de ${x.s.exp || "?"} medições, ${x.s.A} aprovadas na 1ª, ${x.s.NC} NC"><span class="pa-sn">${esc([x.p.torre, x.p.nome].filter(Boolean).join(", ") || "Planilha")}</span><span class="pa-sb">${x.s.exp ? `<i style="width:${Math.min(100, x.s.tot / x.s.exp * 100)}%;background:var(--graphite)"></i>` : ""}</span><span class="pa-sv">${x.s.tot ? Math.round(100 * x.s.A / x.s.tot) + "%" : "—"}${x.s.NC ? ` <b class="bad">${x.s.NC} NC</b>` : ""}</span></a>`).join("")}</div></section>`;
 }
 function renderPainel() {
   const v = $("#view-painel"); if (!v) return;
@@ -5359,26 +5438,33 @@ function renderPainel() {
   byFv.sort(sorters[pnl.sort] || sorters.pct);
   const fvLink = f => `<a href="#fv-${esc(f.id)}"><b>${esc(f.code || "")}</b> ${esc(f.local || f.title || "")}</a>`;
   const tblHead = cols => `<thead><tr>${cols.map(c => `<th>${c}</th>`).join("")}</tr></thead>`;
+  const aba = pnl.aba || "fvs";
+  const pdaSec = `<section class="panel pn-sec pn-wide2"><h2>${ui("clock")} PDA: prazos <span class="pn-c">${pp.late.length} vencida${pp.late.length === 1 ? "" : "s"}</span></h2>${pPeople.length ? `<label class="fld noprint" style="max-width:260px;margin:0 0 8px">Pessoa (responsável ou suporte)<select id="pn-pessoa"><option value="">Todas</option>${pPeople.map(([k, n]) => `<option value="${esc(k)}" ${k === pnl.pessoa ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}${pp.late.length + pp.soon.length + pp.miss.length ? `<table class="pn-t">${tblHead(["FV", "Problema / ação", "Responsável (executa)", "Suporte (engenharia)", "Prazo", "Situação"])}<tbody>${pp.late.concat(pp.soon, pp.miss.filter(x => !pp.late.includes(x) && !pp.soon.includes(x))).slice(0, 80).map(pdaRow).join("")}</tbody></table>` : `<div class="sub">Nenhuma ação do PDA vencida, vencendo ou sem prazo.</div>`}</section>`;
+  const ABAS = {fvs: "FVs", pda: "PDA", solos: "Solos", planic: "Planicidade"};
+  const tabs = `<div class="pa-tabs noprint" role="tablist">${Object.entries(ABAS).map(([k, n]) => `<button type="button" role="tab" class="${aba === k ? "on" : ""}" aria-selected="${aba === k}" data-pnaba="${k}">${n}</button>`).join("")}</div>`;
   v.innerHTML = `<div class="page-title"><div><h1>Painel da obra</h1><div class="sub">${esc((FRENTES[curFrente] || {}).nome || "")}, ${esc(R.lbl)}${pnl.folder ? ", pasta " + esc(pathText(pnl.folder)) : ""}${pnl.cat ? ", " + esc(CATS[pnl.cat]) : ""}. Atualizado em ${fmtFull(nowIso())}.</div></div>
       <div class="g-acts noprint"><button class="btn" type="button" id="pn-xls" title="Dados das FVs e dos ensaios em planilha, para relatórios da regional">Exportar Excel</button><button class="btn dark" type="button" id="pn-pdf">Baixar PDF</button></div></div>
-    <div class="pn-filters noprint">
+    ${tabs}
+    <div class="pn-filters noprint ${aba === "solos" || aba === "planic" ? "only-per" : aba === "pda" ? "no-it" : ""}">
       <div class="pn-per"><span class="fl">Período</span><div class="chips">${Object.entries({mes: "Este mês", d30: "Últimos 30 dias", d90: "Últimos 90 dias", custom: "Personalizado"}).map(([k, n]) => `<button type="button" class="chip ${pnl.per === k ? "on" : ""}" data-pnper="${k}">${n}</button>`).join("")}</div>${pnl.per === "custom" ? `<span class="pn-dt"><input type="date" id="pn-de" value="${esc(R.ini)}" aria-label="De"> até <input type="date" id="pn-ate" value="${esc(R.fim)}" aria-label="Até"></span>` : ""}</div>
       <label class="fld">Pasta<select id="pn-folder"><option value="">Todas as pastas</option>${fOpts.map(o => `<option value="${esc(o.id)}" ${o.id === pnl.folder ? "selected" : ""}>${esc(o.p)}</option>`).join("")}</select></label>
       <label class="fld">Categoria<select id="pn-cat"><option value="">Todas</option>${Object.entries(CATS).map(([k, n]) => `<option value="${k}" ${k === pnl.cat ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>
       <label class="fld">Item da FV<select id="pn-item"><option value="">Todos os itens</option>${[...new Set(LP.flatMap(f => (f.items || []).map(itemLbl)).filter(Boolean))].sort().map(t => `<option value="${esc(t)}" ${t === pnl.item ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>
       <label class="fld">FV aberta há mais de<span class="pn-dias"><select id="pn-dias">${DIAS.map(d => `<option value="${d}" ${d === pnl.dias ? "selected" : ""}>${d} dias</option>`).join("")}<option value="outro" ${diasOutro ? "selected" : ""}>Outro…</option></select>${diasOutro ? `<input type="number" id="pn-dias-n" min="1" max="999" value="${pnl.dias}" aria-label="Número de dias"> dias` : ""}</span></label>
     </div>
+    ${aba === "pda" ? pnPdaTab(L, R, pdaSec) : aba === "solos" ? pnSolosTab() : aba === "planic" ? pnPlanicTab() : `${pnResumo(L)}
     ${topo}
     ${pnItemSec(LP)}
     ${pnChartsHtml(L, LP, R)}
     <div class="pn-grid">
+      ${pnAssinSec(L)}${pnInspSec(L, R)}
       <section class="panel pn-sec"><h2>${ui("warn")} Reprovações pendentes <span class="pn-c">${reprov.length}</span></h2>${reprov.length ? `<table class="pn-t">${tblHead(["FV", "Item", "Local"])}<tbody>${reprov.slice(0, 60).map(r => `<tr><td>${fvLink(r.f)}</td><td>${esc(r.it.n || "")} ${esc(splitLbl(r.it.t || "")[0].slice(0, 70))}</td><td>${esc(r.col || "")}</td></tr>`).join("")}</tbody></table>${reprov.length > 60 ? `<div class="sub" style="margin-top:6px">+ ${reprov.length - 60} outras. Use o filtro de pasta para ver por partes.</div>` : ""}` : `<div class="pn-okmsg">✓ Nenhuma reprovação pendente.</div>`}</section>
-      <section class="panel pn-sec pn-wide2"><h2>${ui("clock")} PDA: prazos <span class="pn-c">${pp.late.length} vencida${pp.late.length === 1 ? "" : "s"}</span></h2>${pPeople.length ? `<label class="fld noprint" style="max-width:260px;margin:0 0 8px">Pessoa (responsável ou suporte)<select id="pn-pessoa"><option value="">Todas</option>${pPeople.map(([k, n]) => `<option value="${esc(k)}" ${k === pnl.pessoa ? "selected" : ""}>${esc(n)}</option>`).join("")}</select></label>` : ""}${pp.late.length + pp.soon.length + pp.miss.length ? `<table class="pn-t">${tblHead(["FV", "Problema / ação", "Responsável (executa)", "Suporte (engenharia)", "Prazo", "Situação"])}<tbody>${pp.late.concat(pp.soon, pp.miss.filter(x => !pp.late.includes(x) && !pp.soon.includes(x))).slice(0, 80).map(pdaRow).join("")}</tbody></table>` : `<div class="sub">Nenhuma ação do PDA vencida, vencendo ou sem prazo.</div>`}</section>
       <section class="panel pn-sec"><h2>${ui("clock")} FVs abertas há mais de ${pnl.dias} dias <span class="pn-c">${velhas.length}</span></h2>${faixas.length ? `<div class="pa-faixas">${faixas.map(x => `<span class="${x.last && lim[lim.length - 1] >= 180 ? "bad" : ""}">${x.txt}</span>`).join("")}</div>` : ""}${velhas.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Aberta há", "% aprov.", "A verificar"])}<tbody>${velhas.slice(0, 40).map(x => { const s = stats(x.f); return `<tr><td>${fvLink(x.f)}</td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td class="n b">${x.d} dias</td><td class="n">${pctTxt(s)}</td><td class="n">${s.E}</td></tr>`; }).join("")}</tbody></table>` : `<div class="pn-okmsg">✓ Nenhuma FV aberta há mais de ${pnl.dias} dias.</div>`}</section>
     </div>
     <section class="panel pn-sec pn-wide"><div class="pn-h"><h2>Por FV</h2><label class="fld noprint" style="margin:0">Ordenar<select id="pn-sort"><option value="pct">Menor % aprovado primeiro</option><option value="rep">Mais reprovações</option><option value="age">Aberta há mais tempo</option><option value="code">Código</option></select></label></div>
-      ${byFv.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Status", "Situação", "% aprov.", "Reprov.", "A verificar", "Dias"])}<tbody>${byFv.map(x => `<tr><td>${fvLink(x.f)}<div class="sub" style="font-size:11px">${esc(x.f.title || "")}</div></td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td><span class="pn-st ${x.f.status === "fechada" ? "c" : "o"}">${x.f.status === "fechada" ? "Fechada" : "Aberta"}</span></td><td class="bc">${barCell(x.s)}</td><td class="n b">${pctTxt(x.s)}</td><td class="n ${x.s.R ? "red" : ""}">${x.s.R}</td><td class="n">${x.s.E}</td><td class="n">${x.d}</td></tr>`).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV com esses filtros.</div>`}</section>`;
-  $("#pn-sort", v).value = pnl.sort;
+      ${byFv.length ? `<table class="pn-t">${tblHead(["FV", "Pasta", "Status", "Situação", "% aprov.", "Reprov.", "A verificar", "Dias"])}<tbody>${byFv.map(x => `<tr><td>${fvLink(x.f)}<div class="sub" style="font-size:11px">${esc(x.f.title || "")}</div></td><td>${esc(pathText(x.f.folder || "") || "—")}</td><td><span class="pn-st ${x.f.status === "fechada" ? "c" : "o"}">${x.f.status === "fechada" ? "Fechada" : "Aberta"}</span></td><td class="bc">${barCell(x.s)}</td><td class="n b">${pctTxt(x.s)}</td><td class="n ${x.s.R ? "red" : ""}">${x.s.R}</td><td class="n">${x.s.E}</td><td class="n">${x.d}</td></tr>`).join("")}</tbody></table>` : `<div class="sub">Nenhuma FV com esses filtros.</div>`}</section>`}`;
+  const pso = $("#pn-sort", v); if (pso) { pso.value = pnl.sort; pso.onchange = e => { pnl.sort = e.target.value; renderPainel(); }; }
+  $$("[data-pnaba]", v).forEach(b => b.onclick = () => { pnl.aba = b.dataset.pnaba; renderPainel(); });
   $("#pn-folder", v).onchange = e => { pnl.folder = e.target.value; renderPainel(); };
   $("#pn-xls", v).onclick = () => exportExcel({de: R.ini, ate: R.fim});
   $("#pn-cat", v).onchange = e => { pnl.cat = e.target.value; renderPainel(); };
@@ -5387,8 +5473,7 @@ function renderPainel() {
   const dn = $("#pn-dias-n", v); if (dn) dn.onchange = e => setDias(e.target.value);
   $$("[data-pnper]", v).forEach(b => b.onclick = () => { pnl.per = b.dataset.pnper; if (pnl.per === "custom" && !pnl.de) { pnl.de = R.ini; pnl.ate = R.fim; } renderPainel(); });
   const pde = $("#pn-de", v), pat = $("#pn-ate", v); if (pde) { pde.onchange = e => { pnl.de = e.target.value; renderPainel(); }; pat.onchange = e => { pnl.ate = e.target.value; renderPainel(); }; }
-  $("#pn-item", v).onchange = e => { pnl.item = e.target.value; renderPainel(); };
-  $("#pn-sort", v).onchange = e => { pnl.sort = e.target.value; renderPainel(); };
+  const pit = $("#pn-item", v); if (pit) pit.onchange = e => { pnl.item = e.target.value; renderPainel(); };
   const pps = $("#pn-pessoa", v); if (pps) pps.onchange = e => { pnl.pessoa = e.target.value; renderPainel(); };
   $("#pn-pdf", v).onclick = exportPainelPdf;
   pnBindCharts(v);
@@ -5403,13 +5488,27 @@ async function exportPainelPdf() {
     root.appendChild(pg);
     const {jsPDF} = window.jspdf, pdf = new jsPDF({orientation: "landscape", unit: "mm", format: "a4"});
     const PW = 297, PH = 210, M = 8, CW = PW - 2 * M, CH = PH - 2 * M;
+    // gráficos em SVG: cores e fontes escritas no próprio desenho, para o gerador de PDF não perder nada
+    pg.querySelectorAll("svg").forEach(svg => { const r = svg.getBoundingClientRect(); svg.setAttribute("width", Math.round(r.width)); svg.setAttribute("height", Math.round(r.height));
+      svg.querySelectorAll("*").forEach(el => { const cs = getComputedStyle(el); if (cs.fill && cs.fill !== "none") el.setAttribute("fill", cs.fill); if (cs.stroke && cs.stroke !== "none") el.setAttribute("stroke", cs.stroke); if (el.tagName === "text") { el.setAttribute("font-family", cs.fontFamily); el.setAttribute("font-size", cs.fontSize); el.setAttribute("font-weight", cs.fontWeight); } }); });
+    // corta as páginas entre os blocos (números, gráficos, tabelas), nunca no meio de um gráfico
+    const base = pg.getBoundingClientRect().top, cuts = [...new Set([...pg.querySelectorAll(".page-title, .pa-resumo, .pa-kpis, .pa-sub, .pn-item, .pa-grid > section, .pn-grid > section, .pn-wide, .pa-c, .pn-t tr")].map(e => Math.round(e.getBoundingClientRect().top - base)))].sort((a, b) => a - b);
     const canvas = await window.html2canvas(pg, {scale: 2, backgroundColor: "#ffffff", useCORS: true, logging: false, windowWidth: 1280});
-    const pxPerMm = canvas.width / CW, sliceH = Math.floor(CH * pxPerMm);
-    for (let y = 0, i = 0; y < canvas.height; y += sliceH, i++) {
-      const h = Math.min(sliceH, canvas.height - y), part = mkCanvas(canvas.width, h);
+    const k = canvas.width / pg.offsetWidth, FH = 6, pxPerMm = canvas.width / CW, sliceH = Math.floor((CH - FH) * pxPerMm), parts = [];
+    for (let y = 0; y < canvas.height - 2;) {
+      let end = Math.min(canvas.height, y + sliceH);
+      if (end < canvas.height) { const c = cuts.map(t => Math.round(t * k)).filter(t => t > y + sliceH * .35 && t <= y + sliceH).pop(); if (c) end = c; }
+      parts.push([y, end]); y = end;
+    }
+    const sub = ($("#view-painel .page-title .sub") || {}).textContent || "";
+    parts.forEach(([y, end], i) => {
+      const h = end - y, part = mkCanvas(canvas.width, h);
       part.getContext("2d").drawImage(canvas, 0, y, canvas.width, h, 0, 0, canvas.width, h);
       if (i) pdf.addPage(); pdf.addImage(part.toDataURL("image/jpeg", .92), "JPEG", M, M, CW, h / pxPerMm);
-    }
+      pdf.setFont("helvetica", "normal"); pdf.setFontSize(8); pdf.setTextColor(110);
+      pdf.text(("Painel da obra. " + sub.split(". Atualizado")[0]).slice(0, 140), M, PH - 4);
+      pdf.text(`Página ${i + 1} de ${parts.length}`, PW - M, PH - 4, {align: "right"});
+    });
     await dl.save({filename: `Painel_FVs_${today()}.pdf`, data: pdf.output("blob")});
     toast("PDF pronto.");
   } catch (e) {
@@ -9971,7 +10070,7 @@ async function reinspFoto(id, it, col, ck) {
   if (!r || !file || !cur || cur.id !== id) return;
   const ids = await uploadPhotos([file], {item: it.id, local: col.name, cell: ck, fase: "depois", cam, ...(rows[0] ? {links: {["obs:" + rows[0].id]: true}} : {})});
   if (!ids || !ids.length) { toast("A foto não foi enviada: o item continua reprovado."); return; }
-  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}, cellT: {[ck]: {ar: nowIso()}}}));
+  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}, cellT: {[ck]: {ar: nowIso(), by: me, at: nowIso()}}}));
   if (ncSess.get(id)) ncSess.get(id).delete(ck);
   logAct(id, `${it.n} em ${col.name}: ${ST.AR.name} (com foto do depois)`);
   toast("Aprovado após reinspeção, com a foto do depois.");
