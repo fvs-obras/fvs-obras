@@ -29,6 +29,8 @@ h1,h2,h3{font-weight:800;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .wrap{max-width:1320px;margin:0 auto;padding:0 16px}
 header.top{background:var(--red);color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 1px 0 rgba(0,0,0,.08)}
 header.top .wrap{display:flex;align-items:center;gap:14px;min-height:58px;flex-wrap:wrap}
+.env-teste header.top::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:6px;background:repeating-linear-gradient(-45deg,#f7c600 0 12px,#1b1b1a 12px 24px);pointer-events:none}
+.env-teste header.top .brand span{display:none}.env-tag{background:#f7c600;color:#1b1b1a;font-weight:800;font-size:11.5px;letter-spacing:.02em;padding:4px 9px;border-radius:2px;white-space:nowrap;align-self:center}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff}
 .brand .mark{width:34px;height:34px;border-radius:8px;background:#fff;color:var(--red);display:grid;place-items:center;font-weight:800;font-size:14px;letter-spacing:-.02em}
 .brand b{font-size:19px;font-weight:800;letter-spacing:-.01em;text-transform:uppercase}
@@ -951,7 +953,8 @@ body.ng [data-pjdel],body.ng [data-pjrm],body.ng [data-delpl],body.ng #g-del,bod
 .tmp-lbl{font-size:11px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.05em;margin-bottom:6px}
 .tmp-nums{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
 .tmp-n{height:34px;border:1px solid var(--line);border-radius:8px;background:#fff;font-weight:700;cursor:pointer;padding:0;min-height:0}
-.tmp-n.on{background:var(--red);border-color:var(--red);color:#fff}.tmp-n.np{border-style:dashed}.tmp-n.mk{outline:3px solid #ffd166}
+.tmp-n.on{background:var(--red);border-color:var(--red);color:#fff}.tmp-n.on.fix{background:#8a8a88;border-color:#8a8a88;cursor:default}.tmp-ord{margin:4px 0 0;padding-left:22px;font-size:13px;line-height:1.55}
+.col-ord{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink2,#555)}.col-ord svg{width:16px;height:16px}.col-ord select{width:auto;min-height:30px;padding:3px 26px 3px 8px;font-size:12.5px}.tmp-n.np{border-style:dashed}.tmp-n.mk{outline:3px solid #ffd166}
 .tmp-sel{font-size:13px}
 @media (max-width:700px){.tmp{grid-template-columns:1fr}.tmp-nums{grid-template-columns:repeat(8,1fr)}}
 .mprev img{max-width:calc(var(--esc,1) * 100%)!important;max-height:calc(var(--esc,1) * 72vh)!important}
@@ -961,7 +964,7 @@ body.ng [data-pjdel],body.ng [data-pjrm],body.ng [data-delpl],body.ng #g-del,bod
 .tmp-map{position:relative}.tmp-svg{position:absolute;inset:0;width:100%;height:100%}
 .tmp-svg polygon{fill:rgba(225,37,27,0);stroke:rgba(255,255,255,0);stroke-width:.003;cursor:pointer;transition:fill .12s}
 .tmp-svg polygon:hover{fill:rgba(255,255,255,.28);stroke:#fff}
-.tmp-svg polygon.on{fill:rgba(225,37,27,.42);stroke:#e1251b;stroke-width:.004}
+.tmp-svg polygon.on{fill:rgba(225,37,27,.42);stroke:#e1251b;stroke-width:.004}.tmp-svg polygon.on.fix{fill:rgba(60,60,58,.38);stroke:#555;cursor:default}
 .tmp-svg polygon.on:hover{fill:rgba(225,37,27,.55)}
 #view-social{margin:0 -24px}
 .soc{display:grid;grid-template-columns:340px minmax(0,1fr);height:calc(100vh - 70px);border-top:1px solid var(--line);background:#fff}
@@ -1551,7 +1554,7 @@ body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
 <body class="ui">
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#"><i class="tl-sym-w" role="img" aria-label="Tenda"></i><i class="brand-sep" aria-hidden="true"></i><b>FVs da Obra</b><span>Qualidade, fichas de verificação</span></a>
+    <a class="brand" href="#"><i class="tl-sym-w" role="img" aria-label="Tenda"></i><i class="brand-sep" aria-hidden="true"></i><b>FVs da Obra</b><span>Qualidade, fichas de verificação</span></a><span class="env-tag" id="env-tag" hidden title="Este é o servidor de teste: os dados daqui não são os da obra">Teste</span>
     <button class="side-tg" id="side-tg" type="button" aria-label="Abrir menu da equipe"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     <nav class="ctxnav" id="ctxnav" aria-label="Onde você está"></nav>
     <nav class="main hidden" aria-hidden="true">
@@ -1620,6 +1623,8 @@ body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
 </main>
 <div class="gate ui" id="gate"><div class="gate-card"><div class="tl-full gate-logo" role="img" aria-label="Tenda"></div><h1>FVs da Obra</h1><div id="gate-body"><p>Carregando…</p></div></div></div>
 <script src="firebase-config.js"></script>
+<script>/* servidor de teste: a mesma página servida em /teste/ usa o firebase-config.js da pasta teste (outro projeto, outro banco) e ganha a faixa zebrada */
+if (/\/teste\//.test(location.pathname)) { document.documentElement.classList.add("env-teste"); document.title = "TESTE · " + document.title; document.getElementById("env-tag").hidden = false; }</script>
 <script>window.__fbReady = new Promise(r => { window.__fbResolve = r; }); window.claude = { use: name => window.__fbReady.then(api => (api && api[name]) || null) };</script>
 <script type="module" src="fb-adapter.js"></script>
 
@@ -1628,6 +1633,7 @@ body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
 "use strict";
 /* ícones de traço no lugar dos emojis (repaginação 30/11) */
 const UI_IC = {
+  sort: '<path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M14 6h7M14 11h5M14 16h3"/>',
   cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
   bell: '<path d="M6 16V11a6 6 0 1112 0v5l1.5 2h-15z"/><path d="M10 20.5h4"/>',
@@ -1950,6 +1956,11 @@ function colPages(fv) {
 }
 const fvFolhas = fv => Math.max(1, parseInt(fv.folhas, 10) || 1, ...colPages(fv).map(x => x[2] + 1));
 /* grava a folha das colunas antigas, para elas não mudarem de folha quando outra coluna entra ou sai */
+/* ordem de exibição dos locais dentro de cada folha: de adição (padrão), crescente ou decrescente (Trecho 2 antes de Trecho 10) */
+const COL_ORD = {add: "Ordem de adição", asc: "Crescente", desc: "Decrescente"};
+const fvColOrd = fv => (cur && cur.id === fv.id && cur.ord) || (COL_ORD[fv.colOrd] ? fv.colOrd : "add");
+const colCmp = new Intl.Collator("pt-BR", {numeric: true, sensitivity: "base"});
+const sortColsOrd = (L, ord) => ord === "add" ? L : [...L].sort((a, b) => colCmp.compare(a[1].name, b[1].name) * (ord === "desc" ? -1 : 1) || (a[1].o || 0) - (b[1].o || 0));
 const colNorm = fv => { const out = {}; colPages(fv).forEach(([cid, c, p]) => { if (!Number.isInteger(c.p)) out[cid] = {p}; }); return out; };
 function stats(fv) {
   const s = {A:0, R:0, AR:0, NA:0, E:0, total:0}, cols = activeCols(fv), cells = fv.cells || {};
@@ -2013,8 +2024,10 @@ async function deleteFolder(id) {
   try {
     for (const sf of subs) patch(`folders/${sf.id}`, stamp({parent: par}));
     for (const [fid] of inside) { patch(`fvs/${fid}`, stamp({folder: par})); logAct(fid, `Movida para ${parName} (pasta ${f.name} excluída)`); }
+    // sai da pasta antes de apagar: senão a lista, ao perceber que ela sumiu, joga para a página da equipe antes da navegação acontecer
+    curFolder = par; location.hash = par ? "pasta-" + par : eqFv();
     await remove(`folders/${id}`);
-    toast("Pasta excluída."); location.hash = par ? "pasta-" + par : "";
+    toast("Pasta excluída.");
   } catch {}
 }
 function folderStats(id, fr = curFrente) {
@@ -2199,7 +2212,7 @@ async function newFvDialog(preTpl) {
     <label class="fld">Data de abertura<input type="date" id="n-ab" value="${today()}"></label>
     <label class="fld">Conferente (quem cria a FV)<input type="text" id="n-conf" value="${esc(myName())}" readonly class="ro-fld" title="O conferente é quem cria a FV: vem do seu perfil e não pode ser trocado"></label>
     <label class="fld">Gestor(a)<select id="n-gest">${gestOpts(GESTORES_FV[0])}</select></label>
-    <div class="fld" style="grid-column:1/-1"><span id="n-loclbl">Locais inspecionados</span>${chipHtml("n-cols", "Digite ou escolha da lista (ex.: Trecho 1) e aperte Enter")}<button type="button" class="btn sm tmap-pickbtn hidden" id="n-tmap">${ui("map")} Escolher os trechos no mapa de trechos</button></div>
+    <div class="fld" style="grid-column:1/-1"><span id="n-loclbl">Locais inspecionados</span>${chipHtml("n-cols", "Digite ou escolha da lista (ex.: Trecho 1) e aperte Enter")}<button type="button" class="btn sm tmap-pickbtn" id="n-tmap">${ui("map")} Escolher os trechos no mapa de trechos</button></div>
   </div><datalist id="dl-obras">${obras.map(o => `<option value="${esc(o)}">`).join("")}</datalist>`;
   const res = await modal({title:"Nova FV", body, actions:[{label:"Cancelar", value:null},{label:"Criar FV", cls:"primary", value: bg => ({
     tpl: $("#n-tpl", bg).value, folder: $("#n-folder", bg).value, frente: eqFv(), obra: $("#n-obra", bg).value.trim(), local: $("#n-local", bg).value.trim(), abertura: $("#n-ab", bg).value,
@@ -2208,8 +2221,7 @@ async function newFvDialog(preTpl) {
     const upd = () => { const t = templates.get($("#n-tpl", bg).value); $("#n-loclbl", bg).textContent = `Locais inspecionados · ${t?.localLabel || "Local"} · ${tplMaxCols(t)} por folha (o que passar vai para uma nova folha)`; };
     $("#n-tpl", bg).onchange = upd; upd(); localPicker($("#n-local", bg), () => setTimeout(() => bg._cf.focus(), 30));
     bg._cf = chipField($("#n-cols", bg), (inp, onPick, used) => colsPicker(inp, () => $("#n-local", bg).value, used, {onPick}));
-    const tbtn = $("#n-tmap", bg), tsync = () => { const g = locGrupo($("#n-local", bg).value); tbtn.classList.toggle("hidden", !(g && g.k === "trechos")); };
-    $("#n-local", bg).addEventListener("input", tsync); $("#n-local", bg).addEventListener("change", tsync); tsync();
+    const tbtn = $("#n-tmap", bg);
     tbtn.onclick = async () => { const L = bg._cf.get(), r = await trechoMapPick(L.filter(v => /^trecho\s*\d+$/i.test(v))); if (r) bg._cf.set([...L.filter(v => !/^trecho\s*\d+$/i.test(v)), ...r]); };
     $("#n-filter", bg).addEventListener("input", e => { const sel = $("#n-tpl", bg), v = sel.value; sel.innerHTML = tplOptions(list, v, e.target.value); if (!sel.value && sel.options.length) sel.selectedIndex = 0; upd(); });
     if (preTpl) bg._cf.focus(); else $("#n-filter", bg).focus();
@@ -2396,6 +2408,7 @@ function renderSheet(fv) {
     wireHeaderFields(sh);
     sh.addEventListener("click", e => {
       const b = e.target.closest("td.cell button"); if (b && !b.disabled) showPop(b, b.dataset.it, b.dataset.col);
+      if (e.target.closest("[data-tmapadd]")) { tmapAddFv(); return; }
       const fb = e.target.closest("[data-folha],[data-newfolha],[data-delfolha]"); if (!fb || !cur) return;
       const f = fvs.get(cur.id); if (!f) return;
       if (fb.dataset.folha !== undefined) { cur.folha = +fb.dataset.folha; renderChk(f); return; }
@@ -2406,6 +2419,10 @@ function renderSheet(fv) {
       else if (nF > 1) { cur.folha = nF - 2; patch(`fvs/${cur.id}`, stamp({folhas: nF - 1})); logAct(cur.id, `Removeu a folha ${nF} (vazia)`); }
     });
     sh.addEventListener("change", e => {
+      const os = e.target.closest("[data-colord]");
+      if (os && cur) { const f = fvs.get(cur.id); if (!f) return; cur.ord = os.value; cur.chkKey = null; renderChk(f);
+        if (!locked(f) && f.colOrd !== os.value) { patch(`fvs/${cur.id}`, stamp({colOrd: os.value})); logAct(cur.id, `Ordenou os locais: ${COL_ORD[os.value]}`); }
+        return; }
       const inp = e.target.closest("input[data-col], input[data-newcol]"); if (!inp) return;
       colChange(inp);
     });
@@ -2428,9 +2445,9 @@ function renderChk(fv) {
   const box = $("#fv-chk"); if (!box || !cur) return;
   const lk = locked(fv), cells = fv.cells || {}, items = fv.items || [];
   const max = fvMaxCols(fv), nF = fvFolhas(fv), cp = colPages(fv), pg = Math.min(Math.max(0, cur.folha || 0), nF - 1); cur.folha = pg;
-  const cols = cp.filter(x => x[2] === pg).map(([cid, c]) => [cid, c]), full = cols.length >= max, perF = Array.from({length: nF}, (_, i) => cp.filter(x => x[2] === i).length), allFull = perF.every(n => n >= max);
+  const ord = fvColOrd(fv), cols = sortColsOrd(cp.filter(x => x[2] === pg).map(([cid, c]) => [cid, c]), ord), full = cols.length >= max, perF = Array.from({length: nF}, (_, i) => cp.filter(x => x[2] === i).length), allFull = perF.every(n => n >= max);
   const pic = {}; (cur.photos || []).forEach(p => { if (p.item) pic[p.item] = (pic[p.item] || 0) + 1; });
-  const key = [items.map(i => i.id).join(","), cols.map(([c]) => c).join(","), lk, JSON.stringify(pic), pg, perF.join("."), max].join("|");
+  const key = [items.map(i => i.id).join(","), cols.map(([c]) => c).join(","), ord, mapa && mapa.img ? 1 : 0, lk, JSON.stringify(pic), pg, perF.join("."), max].join("|");
   if (cur.chkKey !== key) {
     cur.chkKey = key;
     const span = {}; for (let i = 0; i < items.length; i++) { const g = items[i].g; if (i && items[i - 1].g === g && g) { span[i] = 0; } else { let k = 1; while (g && items[i + k] && items[i + k].g === g) k++; span[i] = k; } }
@@ -2439,6 +2456,8 @@ function renderChk(fv) {
     const emptyLast = nF > 1 && pg === nF - 1 && !cols.length;
     const bar = `<div class="folha-bar noprint">${nF > 1 ? `<span class="folha-tabs">${perF.map((n, i) => `<button type="button" class="chip ${i === pg ? "on" : ""}" data-folha="${i}">Folha ${i + 1} <small>${n}/${max}</small></button>`).join("")}</span>` : ""}
       <span class="sub">${nF > 1 ? `Folha ${pg + 1}: ` : ""}<b>${cols.length} de ${max}</b> locais${full ? " · folha cheia, como no arquivo original" : ""}</span>
+      ${cols.length > 1 ? `<label class="col-ord" title="Só muda a ordem em que os locais aparecem (na tela e no PDF); as marcações continuam em cada local">${ui("sort")}<span>Ordenar</span><select data-colord aria-label="Ordenar os locais">${Object.entries(COL_ORD).map(([k, t]) => `<option value="${k}" ${k === ord ? "selected" : ""}>${t}</option>`).join("")}</select></label>` : ""}
+      ${!lk && mapa && mapa.img ? `<button type="button" class="btn sm" data-tmapadd>${ui("map")} Adicionar pelo mapa de trechos</button>` : ""}
       ${lk ? "" : allFull ? `<button type="button" class="btn sm primary" data-newfolha>Nova folha</button>` : full ? `<span class="sub">Ainda há espaço em outra folha.</span>` : ""}${!lk && emptyLast ? `<button type="button" class="btn sm ghost danger" data-delfolha>Remover folha vazia</button>` : ""}</div>`;
     const head2 = `<tr>${cols.map(([cid, c]) => `<th class="colh fill"><input type="text" data-col="${esc(cid)}" value="${esc(c.name)}" ${lk ? "disabled" : ""} aria-label="Nome do local" title="Apague o nome para remover o local"></th>`).join("")}${full ? "" : `<th class="colh fill"><input type="text" data-newcol placeholder="+ local" ${lk ? "disabled" : ""} aria-label="Adicionar local"></th>`}</tr>`;
     const rows = items.map((it, i) => {
@@ -2472,10 +2491,7 @@ async function colChange(inp) {
       if (!(await confirmBox("Folha cheia", `A folha ${pg + 1} comporta <b>${max} locais</b>, como no arquivo original, e só ${space === 1 ? "cabe mais 1" : "cabem mais " + space}.<br><br>Colocar ${extra === 1 ? "o outro local" : "os outros " + extra + " locais"} em uma <b>nova folha</b> desta FV?`, "Usar nova folha"))) names = names.slice(0, space);
     }
     inp.value = ""; if (!names.length) return;
-    let o = Math.max(0, ...activeCols(fv).map(([, c]) => c.o || 0)), p = pg, nF = fvFolhas(fv);
-    const cols = colNorm(fv); names.forEach((n, i) => { while ((cnt[p] || 0) >= max) p++; cnt[p] = (cnt[p] || 0) + 1; cols[uid("c") + i] = {name: n, o: ++o, p}; });
-    const up = {cols}; if (p + 1 > nF) up.folhas = p + 1;
-    patch(`fvs/${id}`, stamp(up)); logAct(id, `Adicionou local(is): ${names.join(", ")}${p > pg ? ` (até a folha ${p + 1})` : ""}`);
+    colsAppend(id, fv, names, pg, cnt, max);
     return;
   }
   const cid = inp.dataset.col, c = (fv.cols || {})[cid]; if (!c) return;
@@ -2485,6 +2501,30 @@ async function colChange(inp) {
     return;
   }
   if (v !== c.name) { patch(`fvs/${id}`, stamp({cols: {[cid]: {name: v}}})); logAct(id, `Renomeou o local ${c.name} para ${v}`); }
+}
+function colsAppend(id, fv, names, pg, cnt, max, via = "") { // grava os locais novos a partir da folha pg, abrindo folhas novas se precisar
+  let o = Math.max(0, ...activeCols(fv).map(([, c]) => c.o || 0)), p = pg, nF = fvFolhas(fv);
+  const cols = colNorm(fv); names.forEach((n, i) => { while ((cnt[p] || 0) >= max) p++; cnt[p] = (cnt[p] || 0) + 1; cols[uid("c") + i] = {name: n, o: ++o, p}; });
+  const up = {cols}; if (p + 1 > nF) up.folhas = p + 1;
+  patch(`fvs/${id}`, stamp(up)); logAct(id, `Adicionou local(is)${via}: ${names.join(", ")}${p > pg ? ` (até a folha ${p + 1})` : ""}`);
+  return p;
+}
+/* FV já criada: abre o mapa de trechos com os trechos da FV marcados e acrescenta só os novos, na ordem do toque */
+async function tmapAddFv() {
+  if (!cur) return; const id = cur.id, fv0 = fvs.get(id); if (!fv0 || locked(fv0)) return;
+  const tem = activeCols(fv0).map(([, c]) => c.name).filter(n => /^trecho\s*0*\d+$/i.test(String(n).trim()));
+  const r = await trechoMapPick([], tem); if (!r || !r.length) return;
+  const fv = fvs.get(id); if (!fv || locked(fv)) return;
+  const ja = new Set(activeCols(fv).map(([, c]) => norm(c.name).replace(/\s+/g, " ").replace(/trecho 0*/, "trecho ")));
+  const names = r.filter(n => !ja.has(norm(n))); if (!names.length) return toast("Esses trechos já estão na FV.");
+  const max = fvMaxCols(fv), cnt = {}; colPages(fv).forEach(x => { cnt[x[2]] = (cnt[x[2]] || 0) + 1; });
+  let pg = cur.folha || 0; const livre = k => Math.max(0, max - (cnt[k] || 0));
+  if (!livre(pg)) { pg = 0; while (!livre(pg) && pg < fvFolhas(fv)) pg++; }
+  const cabe = Array.from({length: fvFolhas(fv)}, (_, k) => k >= pg ? livre(k) : 0).reduce((a, b) => a + b, 0);
+  if (names.length > cabe && !(await confirmBox("Folha cheia", `Não ${cabe === 1 ? "cabe mais 1 local" : cabe ? `cabem só mais ${cabe} locais` : "cabe mais nenhum local"} nas folhas desta FV (${max} por folha, como no arquivo original).<br><br>Colocar ${names.length - cabe === 1 ? "o outro trecho" : `os outros ${names.length - cabe} trechos`} em uma <b>nova folha</b>?`, "Usar nova folha"))) { names.splice(cabe); if (!names.length) return; }
+  const p = colsAppend(id, fv, names, pg, cnt, max, " pelo mapa de trechos");
+  if (p !== (cur.folha || 0)) { cur.folha = p; }
+  toast(`${names.length === 1 ? "1 trecho adicionado" : names.length + " trechos adicionados"} à FV.`);
 }
 let popEl = null;
 function hidePop() { if (popEl) { popEl.remove(); popEl = null; document.removeEventListener("mousedown", popOutside, true); } }
@@ -2590,26 +2630,29 @@ window.addEventListener("beforeunload", e => { if (ncPend().length) { e.preventD
    O gestor marca uma vez onde fica cada trecho no mapa (fica guardado em library/mapa.pts); depois qualquer pessoa
    escolhe os trechos tocando nos números. Sem marcação, a escolha é pelos botões numerados ao lado do mapa. */
 const TRECHO_POLY = {"1":[[0.1266,0.0825],[0.1107,0.2113],[0.2859,0.233],[0.3006,0.0651],[0.1638,0.0463]],"2":[[0.1085,0.2142],[0.096,0.3488],[0.2734,0.3705],[0.2836,0.2359]],"3":[[0.0938,0.3517],[0.0791,0.5253],[0.2576,0.5456],[0.2723,0.3734]],"4":[[0.0757,0.5268],[0.0644,0.6686],[0.2452,0.6903],[0.2565,0.5499]],"5":[[0.061,0.67],[0.0418,0.8871],[0.0802,0.8987],[0.226,0.9161],[0.2441,0.6932]],"6":[[0.3028,0.068],[0.2881,0.2446],[0.4362,0.2663],[0.452,0.0912]],"7":[[0.2881,0.2489],[0.2768,0.3864],[0.4237,0.4081],[0.435,0.2692]],"8":[[0.2757,0.3907],[0.261,0.5615],[0.409,0.5803],[0.4226,0.411]],"9":[[0.2599,0.5644],[0.2452,0.7279],[0.3955,0.7453],[0.4079,0.5847]],"10":[[0.4554,0.0941],[0.4328,0.343],[0.5763,0.3632],[0.5966,0.1158]],"11":[[0.4328,0.3473],[0.3977,0.7453],[0.5469,0.7641],[0.5763,0.369]],"12":[[0.2429,0.7366],[0.2282,0.9175],[0.5288,0.9551],[0.5322,0.9493],[0.5458,0.767],[0.261,0.7323]],"13":[[0.5469,0.767],[0.5333,0.958],[0.7718,0.987],[0.7763,0.9812],[0.7898,0.7974]],"14":[[0.9073,0.1751],[0.8734,0.631],[0.9266,0.6397],[0.9401,0.5123],[0.9593,0.2272],[0.9288,0.178]],"15":[[0.7288,0.6151],[0.7164,0.7829],[0.9096,0.8061],[0.9243,0.6469],[0.8746,0.6324]],"16":[[0.7932,0.7974],[0.7774,0.9899],[0.8893,0.9986],[0.9073,0.8104]],"17":[[0.5989,0.1172],[0.5864,0.288],[0.7492,0.3097],[0.7605,0.1433]],"18":[[0.7627,0.1447],[0.7514,0.3111],[0.8927,0.3271],[0.9051,0.1722]],"19":[[0.5864,0.2923],[0.5774,0.3632],[0.574,0.4631],[0.7367,0.4834],[0.748,0.3126]],"20":[[0.7503,0.3126],[0.7379,0.4848],[0.8791,0.5022],[0.8927,0.3314]],"21":[[0.5729,0.466],[0.5627,0.6078],[0.7243,0.6252],[0.7356,0.4863]],"22":[[0.7379,0.4877],[0.7299,0.6122],[0.8712,0.6295],[0.878,0.5051]],"23":[[0.5616,0.6107],[0.548,0.7656],[0.7141,0.7815],[0.7232,0.6281]]};
-async function trechoMapPick(selected) {
+async function trechoMapPick(selected, fixed = []) { // devolve os trechos na ordem em que foram tocados; "fixed" já estão na FV e não saem
   if (!mapa || !mapa.img) { toast("O mapa de trechos ainda não foi carregado (Gestão › Mapa de trechos)."); return null; }
-  const sel = new Set(selected.map(v => +String(v).replace(/\D/g, "")).filter(n => n >= 1 && n <= 23));
-  return modal({title: "Escolher trechos no mapa", wide: true, body: `<p class="sub" style="margin:0 0 8px">Toque em qualquer parte do trecho no mapa (ou nos números ao lado) para incluir ou tirar da FV.</p>
+  const num = v => +String(v).replace(/\D/g, ""), fx = new Set(fixed.map(num).filter(n => n >= 1 && n <= 23));
+  const sel = new Set([...fixed, ...selected].map(num).filter(n => n >= 1 && n <= 23));
+  return modal({title: "Escolher trechos no mapa", wide: true, body: `<p class="sub" style="margin:0 0 8px">Toque em qualquer parte do trecho no mapa (ou nos números ao lado) para incluir ou tirar da FV. Os trechos entram na FV na ordem em que você tocar.${fx.size ? " Os que já estão na FV aparecem marcados e não saem por aqui." : ""}</p>
       <div class="tmp"><div class="tmp-map"><img src="${mapa.img}" alt="Mapa de trechos" draggable="false"><svg class="tmp-svg" viewBox="0 0 1 1" preserveAspectRatio="none" aria-hidden="true">${Object.entries(TRECHO_POLY).map(([n, P]) => `<polygon data-tp="${n}" points="${P.map(q => q.join(",")).join(" ")}"><title>Trecho ${n}</title></polygon>`).join("")}</svg></div>
       <div class="tmp-side"><div class="tmp-lbl">Trechos</div><div class="tmp-nums" data-nums></div><div class="tmp-sel" data-sel></div><button type="button" class="btn sm ghost" data-clr style="margin-top:8px">Limpar seleção</button></div></div>`,
     onOpen: bg => {
       const draw = () => {
-        $$("[data-tp]", bg).forEach(p => p.classList.toggle("on", sel.has(+p.dataset.tp)));
-        $("[data-nums]", bg).innerHTML = Array.from({length: 23}, (_, i) => i + 1).map(n => `<button type="button" class="tmp-n ${sel.has(n) ? "on" : ""}" data-n="${n}" aria-pressed="${sel.has(n)}">${n}</button>`).join("");
-        const L = [...sel].sort((a, b) => a - b); $("[data-sel]", bg).innerHTML = L.length ? `<div class="tmp-lbl" style="margin-top:12px">${L.length} selecionado(s)</div>${L.map(n => `Trecho ${n}`).join(", ")}` : `<div class="sub" style="margin-top:12px">Nenhum trecho selecionado.</div>`;
+        $$("[data-tp]", bg).forEach(p => { p.classList.toggle("on", sel.has(+p.dataset.tp)); p.classList.toggle("fix", fx.has(+p.dataset.tp)); });
+        $("[data-nums]", bg).innerHTML = Array.from({length: 23}, (_, i) => i + 1).map(n => `<button type="button" class="tmp-n ${sel.has(n) ? "on" : ""}${fx.has(n) ? " fix" : ""}" data-n="${n}" aria-pressed="${sel.has(n)}"${fx.has(n) ? ' title="Já está na FV"' : ""}>${n}</button>`).join("");
+        const L = [...sel], nv = L.filter(n => !fx.has(n));
+        $("[data-sel]", bg).innerHTML = L.length ? `<div class="tmp-lbl" style="margin-top:12px">${fx.size ? `${nv.length} novo(s), na ordem do toque` : `${L.length} selecionado(s), na ordem do toque`}</div><ol class="tmp-ord">${(fx.size ? nv : L).map(n => `<li>Trecho ${n}</li>`).join("")}</ol>${fx.size ? `<div class="sub" style="margin-top:6px">Já na FV: ${[...fx].sort((a, b) => a - b).join(", ")}</div>` : ""}` : `<div class="sub" style="margin-top:12px">Nenhum trecho selecionado.</div>`;
       };
       bg.addEventListener("click", e => {
-        if (e.target.closest("[data-clr]")) { sel.clear(); draw(); return; }
+        if (e.target.closest("[data-clr]")) { [...sel].forEach(n => { if (!fx.has(n)) sel.delete(n); }); draw(); return; }
         const t = e.target.closest("[data-tp],[data-n]"); if (!t) return; const n = +(t.dataset.tp || t.dataset.n);
+        if (fx.has(n)) { toast(`O Trecho ${n} já está na FV.`); return; }
         sel.has(n) ? sel.delete(n) : sel.add(n); draw();
       });
       draw();
     },
-    actions: [{label: "Cancelar", value: null}, {label: "Usar estes trechos", cls: "primary", value: () => [...sel].sort((a, b) => a - b).map(n => `Trecho ${n}`)}]});
+    actions: [{label: "Cancelar", value: null}, {label: "Usar estes trechos", cls: "primary", value: () => [...sel].filter(n => !fx.has(n)).map(n => `Trecho ${n}`)}]});
 }
 /* ---------- escolha de cor (estilo Paint): quadro de cores, faixa de matiz, HEX/RGB, cores básicas e personalizadas ---------- */
 const CORES_BASICAS = ["#f08080","#e8382c","#7a4040","#8b3a3a","#3d0000","#a0ffff","#7fffff","#3a86ef","#0026ff","#001a99","#1a3f80","#001473",
@@ -5774,7 +5817,11 @@ async function renderTeam() {
     const n = json && json.docs ? Object.keys(json.docs).length : 0;
     if (!n) return toast("Esse arquivo não tem registros para importar.");
     if (!(await confirmBox("Importar backup?", `${n} registros serão gravados. Registros com o mesmo código serão <b>substituídos</b> pela versão do arquivo (o histórico das FVs não é alterado).`, "Importar", true))) return;
-    try { await window.__fb.importAll(json, m => st.textContent = m); st.textContent = `Importação concluída: ${n} registros.`; toast("Importação concluída."); banner("team", ""); }
+    try { const r = await window.__fb.importAll(json, m => st.textContent = m) || {}, F = r.fails || [];
+      if (F.length) { const grp = {}; F.forEach(p => { const k = p.split("/")[0] + (p.split("/").length > 2 ? "/…/" + p.split("/")[2] : ""); grp[k] = (grp[k] || 0) + 1; });
+        st.innerHTML = `Importação concluída: ${n - F.length} de ${n} registros. <b>${F.length} não foram gravados</b> (o servidor recusou): ${esc(Object.entries(grp).map(([k, q]) => `${k} (${q})`).join(", "))}.`; toast("Importação concluída, com alguns registros recusados."); }
+      else { st.textContent = `Importação concluída: ${n} registros.`; toast("Importação concluída."); }
+      banner("team", ""); }
     catch { st.textContent = "A importação parou no meio. Rode de novo: os registros já gravados são apenas substituídos."; }
   };
 }
@@ -11275,7 +11322,7 @@ async function init() {
   }, () => {});
   db.collection("projetos").onSnapshot(s => { const all = s.docs.map(d => [d.id, {id: d.id, ...d.data()}]); trashed.projeto = new Map(all.filter(([, v]) => v.trashAt)); projLib = new Map(all.filter(([, v]) => !v.trashAt)); if (cur) renderSub("projs"); lixNav(); }, () => {});
   db.doc("library/docs").onSnapshot(s => { docLib = (s.exists && s.data().list) || []; if (cur) renderSub("docs"); }, () => {});
-  db.doc("library/mapa").onSnapshot(s => { mapa = (s.exists && s.data()) || null; if (cur) { const f = fvs.get(cur.id); if (f) renderMap(f); } if (location.hash === "#equipe") renderMapPanel(); }, () => {});
+  db.doc("library/mapa").onSnapshot(s => { mapa = (s.exists && s.data()) || null; if (cur) { const f = fvs.get(cur.id); if (f) { renderMap(f); renderChk(f); } } if (location.hash === "#equipe") renderMapPanel(); }, () => {});
   db.doc("config/dict").onSnapshot(s => { SP.extra = new Set((s.exists && s.data().words) || []); renderSpellChip(); spSoon(); if (location.hash === "#equipe") renderDictPanel(); }, () => {});
   setTimeout(spLoadDict, 1500);
   db.collection("templates").onSnapshot(s => { dbTemplates = new Map(); s.docs.forEach(d => dbTemplates.set(d.id, d.data())); mergeTemplates(); }, () => {});

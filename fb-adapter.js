@@ -184,13 +184,24 @@ async function importAll(json, onProgress = () => {}) {
   const all = Object.entries(json.docs || {}).filter(([p]) => p.split("/").length % 2 === 0);
   // Histórico das FVs e registros da lixeira são só de acréscimo: o que já existe no banco fica como está.
   const isAppend = p => /^(fvs|planic)\/[^/]+\/log\//.test(p) || p.startsWith("lixeira/");
-  const entries = all.filter(([p]) => !isAppend(p)), extra = all.filter(([p]) => isAppend(p));
-  let batch = writeBatch(fs), n = 0, bytes = 0, done = 0;
-  const flush = async () => { if (!n) return; await batch.commit(); done += n; onProgress(`Importando… ${done}/${all.length}`); batch = writeBatch(fs); n = 0; bytes = 0; };
+  // primeiro os registros principais (FVs, pastas, modelos…), depois o que fica dentro deles (fotos, problemas, PDA…)
+  const depth = p => p.split("/").length;
+  const entries = all.filter(([p]) => !isAppend(p)).sort((a, b) => depth(a[0]) - depth(b[0])), extra = all.filter(([p]) => isAppend(p));
+  const fails = [];
+  let batch = writeBatch(fs), lote = [], bytes = 0, done = 0;
+  const flush = async () => {
+    if (!lote.length) return;
+    try { await batch.commit(); }
+    catch (e) { // um único registro recusado derruba o lote inteiro: grava um por um e anota só o que falhar
+      for (const [p, d] of lote) { try { await setDoc(doc(fs, p), d); } catch (er) { fails.push(p); console.warn("Importação: não gravou", p, er && er.code); } }
+    }
+    done += lote.length; onProgress(`Importando… ${done}/${all.length}${fails.length ? ` · ${fails.length} não gravado(s)` : ""}`);
+    batch = writeBatch(fs); lote = []; bytes = 0;
+  };
   for (const [p, d] of entries) {
     const size = JSON.stringify(d).length;
-    if (n >= 400 || bytes + size > 8 * 1024 * 1024) await flush();
-    batch.set(doc(fs, p), d); n++; bytes += size;
+    if (lote.length >= 300 || bytes + size > 6 * 1024 * 1024) await flush();
+    batch.set(doc(fs, p), d); lote.push([p, d]); bytes += size;
   }
   await flush();
   for (let i = 0; i < extra.length; i += 40) {
@@ -198,6 +209,7 @@ async function importAll(json, onProgress = () => {}) {
     await Promise.all(part.map(([p, d]) => setDoc(doc(fs, p), d).catch(() => {})));
     done += part.length; onProgress(`Importando… ${done}/${all.length}`);
   }
+  return {total: all.length, fails};
 }
 
 /* ---------- login e permissões ---------- */
