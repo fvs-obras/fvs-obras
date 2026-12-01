@@ -5817,7 +5817,11 @@ async function renderTeam() {
     const n = json && json.docs ? Object.keys(json.docs).length : 0;
     if (!n) return toast("Esse arquivo não tem registros para importar.");
     if (!(await confirmBox("Importar backup?", `${n} registros serão gravados. Registros com o mesmo código serão <b>substituídos</b> pela versão do arquivo (o histórico das FVs não é alterado).`, "Importar", true))) return;
-    try { await window.__fb.importAll(json, m => st.textContent = m); st.textContent = `Importação concluída: ${n} registros.`; toast("Importação concluída."); banner("team", ""); }
+    try { const r = await window.__fb.importAll(json, m => st.textContent = m) || {}, F = r.fails || [];
+      if (F.length) { const grp = {}; F.forEach(p => { const k = p.split("/")[0] + (p.split("/").length > 2 ? "/…/" + p.split("/")[2] : ""); grp[k] = (grp[k] || 0) + 1; });
+        st.innerHTML = `Importação concluída: ${n - F.length} de ${n} registros. <b>${F.length} não foram gravados</b> (o servidor recusou): ${esc(Object.entries(grp).map(([k, q]) => `${k} (${q})`).join(", "))}.`; toast("Importação concluída, com alguns registros recusados."); }
+      else { st.textContent = `Importação concluída: ${n} registros.`; toast("Importação concluída."); }
+      banner("team", ""); }
     catch { st.textContent = "A importação parou no meio. Rode de novo: os registros já gravados são apenas substituídos."; }
   };
 }
