@@ -1812,6 +1812,11 @@ function patch(path, data) {
   pend.set(path, deepMerge(pend.get(path) || {}, data));
   flush(path);
 }
+/* gravação extra (dados do painel): vai separada da principal e, se o servidor recusar, não mostra aviso nem trava o trabalho */
+function softPatch(path, data) {
+  if (!db || !canWrite) return;
+  try { db.doc(path).update(cleanData(JSON.parse(JSON.stringify(data))), {quiet: true}); } catch {}
+}
 async function flush(path) {
   if (busy.has(path) || !pend.has(path)) return;
   const data = pend.get(path); pend.delete(path); busy.add(path);
@@ -1828,10 +1833,13 @@ async function remove(path) { try { await db.doc(path).delete(); } catch (e) { w
 function writeErr(e, path = "") {
   const c = e && e.code, fp = /^fvs\/([^/]+)/.exec(path), fvx = fp && fvs.get(fp[1]);
   if (c === "invalid_argument" && fvx && fvx.status === "fechada") { toast("Esta FV está fechada: a alteração não foi salva. Só o gestor pode reabrir a FV para editar."); return; }
+  if (/^(acessos|presenca|painelHist)\//.test(path)) return; // gravações de fundo: nunca avisam
   if (c === "invalid_argument") {
-    if (path.startsWith("acessos/")) return;
     const ro = () => setReadOnly("Você não tem permissão para editar. Peça ao administrador para liberar seu e-mail como editor em <b>Gestão</b>.");
-    if (window.__fb && window.__fb.canEdit) window.__fb.canEdit().then(ok => ok ? toast("O servidor recusou esta alteração (conteúdo grande demais ou ação não permitida para o seu acesso).") : ro(), ro);
+    const msg = String((e && e.message) || ""), grande = /size|exceed|too large|maximum/i.test(msg);
+    const onde = fvx ? `na ${fvx.code || "FV"}` : /^folders\//.test(path) ? "na pasta" : /^plpastas\//.test(path) ? "na pasta da Planicidade" : /^planic/.test(path) ? "na planilha de Planicidade" : /^solos/.test(path) ? "em Solos" : /^gape/.test(path) ? "no relatório do GAPE" : /^(convs|social|msgs)/.test(path) ? "no Social" : /^(config|templates)/.test(path) ? "nas configurações" : "";
+    const txtE = `Não foi possível salvar${onde ? " " + onde : ""}: ${grande ? "o conteúdo ficou grande demais para uma vez só. Divida o texto ou use menos itens" : "o servidor não permitiu essa ação para o seu acesso. Se continuar, avise o administrador"}.`;
+    if (window.__fb && window.__fb.canEdit) window.__fb.canEdit().then(ok => ok ? toast(txtE) : ro(), ro);
     else ro();
   }
   else if (c === "quota_exceeded") toast("Limite de armazenamento atingido. Exclua FVs ou fotos antigas.");
@@ -1991,7 +1999,8 @@ async function folderDialog(id, parentDefault) {
   if (id) { patch(`folders/${id}`, stamp({name: r.name, parent: r.parent})); toast("Pasta atualizada."); return; }
   const nid = uid("d"), at = nowIso();
   const fr = r.parent && folders.get(r.parent) && folderEq(folders.get(r.parent)) ? folderEq(folders.get(r.parent)) : eqFv();
-  try { await create(`folders/${nid}`, {name: r.name, parent: r.parent, equipe: fr, createdBy: me, createdAt: at, updatedBy: me, updatedAt: at}); location.hash = "pasta-" + nid; } catch {}
+  const fdoc = {name: r.name, parent: r.parent, equipe: fr, createdBy: me, createdAt: at, updatedBy: me, updatedAt: at};
+  try { await create(`folders/${nid}`, fdoc); if (!folders.has(nid)) folders.set(nid, fdoc); folderNova = {id: nid, t: Date.now()}; location.hash = "pasta-" + nid; } catch {}
 }
 async function deleteFolder(id) {
   const f = folders.get(id); if (!f) return;
@@ -2031,9 +2040,14 @@ function frenteOfFolder(id) {
 }
 
 /* ---------- lista ---------- */
+let folderNova = null;
 function renderList() {
   const box = $("#fv-list"); if (!fvsLoaded) return;
-  if (curFolder && foldersLoaded && !folders.has(curFolder)) curFolder = "";
+  if (curFolder && foldersLoaded && !folders.has(curFolder)) {
+    // pasta recém-criada ainda chegando do servidor: espera em vez de desistir
+    if (folderNova && folderNova.id === curFolder && Date.now() - folderNova.t < 15000) { setTimeout(() => { if (curFolder === folderNova?.id) renderList(); }, 600); return; }
+    else { curFolder = ""; if (/^#pasta-/.test(location.hash)) history.replaceState(null, "", "#" + eqFv()); }
+  }
   const q = norm(filt.q).trim(), fold = curFolder, path = folderPath(fold);
   const FR = FRENTES[eqFv()];
   $("#crumbs").innerHTML = fold ? backBtn(path.length > 1 ? "#pasta-" + path[path.length - 2].id : "#" + eqFv(), path.length > 1 ? path[path.length - 2].name : "Fichas de verificação") + `<a href="#${eqFv()}">${esc(FR.nome)}</a>` + path.map((p, i) => `<span class="sep">/</span>${i < path.length - 1 ? `<a href="#pasta-${esc(p.id)}">${esc(p.name)}</a>` : `<span>${esc(p.name)}</span>`}`).join("") : "";
@@ -2499,7 +2513,8 @@ function showPop(btn, itId, cid) {
     const v = b.dataset.v; if (v === curV) return;
     const ck = itId + "_" + cid;
     if (v === "AR") return reinspFoto(id, it, col, ck);
-    patch(`fvs/${id}`, stamp({cells: {[ck]: v}, ...(v ? {cellT: {[ck]: {by: me, at: nowIso(), ...(v === "R" ? {r: nowIso()} : {})}}} : {})}));
+    patch(`fvs/${id}`, stamp({cells: {[ck]: v}}));
+    if (v) softPatch(`fvs/${id}`, {cellT: {[ck]: {by: me, at: nowIso(), ...(v === "R" ? {r: nowIso()} : {})}}});
     if (v === "R") ncTrack(id, ck, {itId, n: it.n, local: col.name}); else if (ncSess.get(id)) ncSess.get(id).delete(ck);
     logAct(id, `${it.n} em ${col.name}: ${ST[v].name}`);
     if (v === "R") setTimeout(() => {
@@ -2861,7 +2876,8 @@ function renderPda(fv) {
       const tr = b.closest("tr"), curV = normPdca(b.dataset.v || ""), next = PDCA[(PDCA.indexOf(curV) + 1) % PDCA.length];
       b.dataset.v = next; b.innerHTML = pdcaSvg(next); b.title = PDCA_NAME[next];
       if (!tr.dataset.id) { tr._ensure("status", next); return; }
-      await tr._ready; patch(`fvs/${id}/pda/${tr.dataset.id}`, stamp({status: next, fim: next === PDA_DONE ? today() : ""})); touchFv(id, `PDA: status ${PDCA_NAME[next]}`);
+      await tr._ready; patch(`fvs/${id}/pda/${tr.dataset.id}`, stamp({status: next}));
+    softPatch(`fvs/${id}/pda/${tr.dataset.id}`, {fim: next === PDA_DONE ? today() : ""}); touchFv(id, `PDA: status ${PDCA_NAME[next]}`);
     });
   }
   const tb = $("#pda-tbl tbody", box);
@@ -3556,9 +3572,10 @@ function syncPdaSum(fv) {
     .map(d => { const r = String(d.responsavel || "").trim().slice(0, 60), sp = String(d.suporte || "").trim().slice(0, 60); return {id: d.id, p: d.prazo || "", r, sp, ru: personOf(r), su: personOf(sp), t: String(d.problema || d.acao || "").trim().slice(0, 90), s: normPdca(d.status)}; });
   // ações concluídas, com a data, para o % de cumprimento de prazo no Painel
   const arrF = cur.pda.filter(d => normPdca(d.status) === PDA_DONE && d.fim).map(d => { const r = String(d.responsavel || "").trim().slice(0, 60); return {id: d.id, p: d.prazo || "", f: d.fim, r, ru: personOf(r)}; }).sort((a, b) => a.f.localeCompare(b.f)).slice(-80);
-  if (JSON.stringify(arr) === JSON.stringify(fv.pdaP || []) && JSON.stringify(arrF) === JSON.stringify(fv.pdaF || [])) return;
+  const mP = JSON.stringify(arr) !== JSON.stringify(fv.pdaP || []), mF = JSON.stringify(arrF) !== JSON.stringify(fv.pdaF || []);
+  if (!mP && !mF) return;
   const id = cur.id;
-  cur.pdaT = setTimeout(() => { if (cur && cur.id === id) patch(`fvs/${id}`, {pdaP: arr, pdaF: arrF}); }, 1200);
+  cur.pdaT = setTimeout(() => { if (!cur || cur.id !== id) return; if (mP) patch(`fvs/${id}`, {pdaP: arr}); if (mF) softPatch(`fvs/${id}`, {pdaF: arrF}); }, 1200);
 }
 function pdaAlert(fv) {
   const L = cur.pda.filter(d => normPdca(d.status) !== PDA_DONE && String(d.problema || d.acao || "").trim());
@@ -5195,8 +5212,8 @@ function pnSnap() {
   const val = pnNums(pnScope(eq));
   if (pnHistEq === eq) pnHist[day] = val;
   const keys = Object.keys(pnHist).sort();
-  if (pnHistEq === eq && keys.length > 400) { const keep = {}; keys.slice(-365).forEach(k => keep[k] = pnHist[k]); db.doc(`painelHist/${eq}`).set({d: keep, at: nowIso()}).catch(() => {}); }
-  else db.doc(`painelHist/${eq}`).merge({d: {[day]: val}, at: nowIso()}).catch(() => {});
+  if (pnHistEq === eq && keys.length > 400) { const keep = {}; keys.slice(-365).forEach(k => keep[k] = pnHist[k]); db.doc(`painelHist/${eq}`).set({d: keep, at: nowIso()}, {quiet: true}); }
+  else db.doc(`painelHist/${eq}`).merge({d: {[day]: val}, at: nowIso()}, {quiet: true});
 }
 /* foto mais próxima (até 10 dias antes) do fim do período anterior */
 function pnAt(day) { const ks = Object.keys(pnHist).filter(k => k <= day && ymdDiff(k, day) <= 10).sort(); return ks.length ? {day: ks[ks.length - 1], v: pnHist[ks[ks.length - 1]]} : null; }
@@ -6813,9 +6830,9 @@ function presBeat(force) {
   if (!force && now - presLastWrite < 20000) { presBeat.t = setTimeout(() => presBeat(true), 20000 - (now - presLastWrite)); return; }
   presLastWrite = now;
   if (!presDesde) presDesde = nowIso();
-  db.doc(`presenca/${me}`).set({name: myName() || names.get(me) || "", em: presEm(), eq: curFrente || "", tela: presTela().slice(0, 120), at: nowIso(), desde: presDesde, off: false}).catch(() => {});
+  db.doc(`presenca/${me}`).set({name: myName() || names.get(me) || "", em: presEm(), eq: curFrente || "", tela: presTela().slice(0, 120), at: nowIso(), desde: presDesde, off: false}, {quiet: true});
 }
-function presOff() { if (!db || !me || !presDesde) return; presDesde = ""; db.doc(`presenca/${me}`).merge({off: true, at: nowIso()}).catch(() => {}); }
+function presOff() { if (!db || !me || !presDesde) return; presDesde = ""; db.doc(`presenca/${me}`).merge({off: true, at: nowIso()}, {quiet: true}); }
 const presOn = uid => { const p = pres.get(uid); return !!p && !p.off && Date.now() - new Date(p.at) < PRES_ON; };
 const presLista = () => [...pres.entries()].filter(([u]) => presOn(u)).map(([uid, p]) => ({uid, ...p, ...(uid === me ? {eq: curFrente || p.eq, tela: presTela()} : {})})).sort((a, b) => (a.uid === me ? -1 : b.uid === me ? 1 : String(a.name).localeCompare(String(b.name), "pt-BR")));
 async function presLoad(all) {
@@ -10070,7 +10087,8 @@ async function reinspFoto(id, it, col, ck) {
   if (!r || !file || !cur || cur.id !== id) return;
   const ids = await uploadPhotos([file], {item: it.id, local: col.name, cell: ck, fase: "depois", cam, ...(rows[0] ? {links: {["obs:" + rows[0].id]: true}} : {})});
   if (!ids || !ids.length) { toast("A foto não foi enviada: o item continua reprovado."); return; }
-  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}, cellT: {[ck]: {ar: nowIso(), by: me, at: nowIso()}}}));
+  patch(`fvs/${id}`, stamp({cells: {[ck]: "AR"}}));
+  softPatch(`fvs/${id}`, {cellT: {[ck]: {ar: nowIso(), by: me, at: nowIso()}}});
   if (ncSess.get(id)) ncSess.get(id).delete(ck);
   logAct(id, `${it.n} em ${col.name}: ${ST.AR.name} (com foto do depois)`);
   toast("Aprovado após reinspeção, com a foto do depois.");
@@ -11163,6 +11181,8 @@ function route() {
 function showOnly(k) { ["sel", "eqhome", "team", "list", "lix", "solos", "planic", "painel", "gape", "tpl", "fv", "social", "config", "pend"].forEach(v => { const el = $("#view-" + v); if (el) el.classList.toggle("hidden", v !== k); }); }
 function renderFbar() {}
 window.addEventListener("hashchange", route);
+// tocar num link para a tela em que o endereço já está (ex.: pasta que não abriu) refaz a navegação
+document.addEventListener("click", e => { const a = e.target.closest && e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === location.hash && !e.defaultPrevented) setTimeout(route, 0); });
 $("#side-tg").onclick = () => document.body.classList.toggle("side-open");
 document.addEventListener("click", e => { if (document.body.classList.contains("side-open") && !e.target.closest("#side,#side-tg")) document.body.classList.remove("side-open"); });
 $("#q").addEventListener("input", e => { filt.q = e.target.value; renderList(); });

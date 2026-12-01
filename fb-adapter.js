@@ -41,7 +41,7 @@ const report = (e, path = "") => { const m = mapErr(e); if (m.code === "not_foun
 /* alterações gravadas no aparelho que o servidor ainda não confirmou (sem internet ou sinal fraco) */
 let pendingN = 0, carry = true;
 const emitPending = () => window.dispatchEvent(new CustomEvent("fb-pending", { detail: { n: pendingN, carry } }));
-const track = (p, path) => { pendingN++; emitPending(); p.catch(e => report(e, path)).finally(() => { pendingN = Math.max(0, pendingN - 1); emitPending(); }); return Promise.resolve(); };
+const track = (p, path, quiet) => { pendingN++; emitPending(); p.catch(e => quiet ? console.warn("Firestore (sem aviso):", path, e && e.code) : report(e, path)).finally(() => { pendingN = Math.max(0, pendingN - 1); emitPending(); }); return Promise.resolve(); };
 
 /* ---------- banco (Firestore) ---------- */
 const isPlain = v => v && typeof v === "object" && !Array.isArray(v) && Object.getPrototypeOf(v) === Object.prototype;
@@ -62,13 +62,14 @@ function wrapDoc(path) {
     id: ref.id, path,
     get: async () => snapDoc(await getDoc(ref)),
     // Escritas não esperam o servidor: funcionam offline e sincronizam quando o sinal voltar.
-    set: data => track(setDoc(ref, data), path),
-    update: data => {
+    // { quiet: true }: gravações de fundo (presença, números do painel) que nunca mostram aviso se forem recusadas
+    set: (data, o) => track(setDoc(ref, data), path, o && o.quiet),
+    update: (data, o) => {
       const pairs = flatten(data); if (!pairs.length) return Promise.resolve();
-      return track(updateDoc(ref, ...pairs.flat()), path);
+      return track(updateDoc(ref, ...pairs.flat()), path, o && o.quiet);
     },
     // cria o documento se ainda não existir e junta os campos (mapas aninhados são mesclados)
-    merge: data => track(setDoc(ref, data, { merge: true }), path),
+    merge: (data, o) => track(setDoc(ref, data, { merge: true }), path, o && o.quiet),
     delete: () => track(deleteDoc(ref), path),
     onSnapshot: (next, err) => onSnapshot(ref, s => next(snapDoc(s)), e => { err && err(mapErr(e)); }),
     collection: sub => wrapQuery(`${path}/${sub}`)
