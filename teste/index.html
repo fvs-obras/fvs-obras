@@ -99,6 +99,43 @@ label.fld > input,label.fld > select,label.fld > textarea{font-size:14px;font-we
 .btn.locked{opacity:.75}
 .folha-bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:7px 0 0;font-family:var(--f)}.folha-tabs{display:flex;gap:6px;flex-wrap:wrap}
 .folha-bar .chip{cursor:pointer;padding:5px 12px}.folha-bar .chip small{font-weight:500;opacity:.75;margin-left:4px}.folha-bar .sub{font-size:12px}
+/* concreto (F.058): cores da planilha original — cinza-azulado (dados), vermelho Tenda (controle e parecer), amarelo (idades) */
+.cn-tabs{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0 12px;border-bottom:1px solid var(--line)}.cn-tabs a{padding:9px 12px;font-weight:600;color:var(--ink2,#555);text-decoration:none;border-bottom:3px solid transparent}.cn-tabs a.on{color:var(--ink);border-color:var(--red)}.cn-tabs .n{font-size:11px;background:var(--fill);padding:1px 6px;border-radius:2px;margin-left:3px}
+.cn-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin:0 0 10px}.cn-chip.bad{border-color:#e9a6a1;color:#a3140d}.cn-chip.warn{border-color:#ecd28a;color:#7a5a00}.cn-chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}.cn-q{max-width:260px;min-height:34px}.cn-hint{margin-left:auto}
+.cn-grid-wrap{overflow:auto;max-height:calc(100vh - 220px);border:1px solid #9aa3ad;background:#fff}.cn-grid{border-collapse:separate;border-spacing:0;font:12px var(--f2,inherit);min-width:max-content}
+.cn-grid th{position:sticky;z-index:2;color:#fff;font-weight:700;font-size:11px;line-height:1.2;padding:5px 4px;text-align:center;border-right:1px solid rgba(255,255,255,.35);border-bottom:1px solid rgba(255,255,255,.35)}
+.cn-grid tr.h0 th{top:0;height:24px}.cn-grid tr.h1 th{top:24px}.cn-grid tr.h2 th{top:58px}.cn-res .cn-grid tr.h1 th{top:0}
+.cn-grid .g0,.cn-grid .g0h{background:#44546a}.cn-grid .g1,.cn-grid .g2h{background:#eb0029}.cn-grid .g1r{background:#f2a900;color:#fff}.cn-grid th.cn-act{background:#44546a}
+.cn-grid td{border-right:1px solid #d5d9de;border-bottom:1px solid #d5d9de;padding:0;height:30px;background:#fff;vertical-align:middle}.cn-grid td.calc{background:#f2f2f2;text-align:center;font-weight:600;padding:0 6px}
+.cn-grid td input{width:100%;height:30px;border:0;background:transparent;padding:0 6px;font:inherit;min-height:0;border-radius:0;box-shadow:none}.cn-grid td input:focus{outline:2px solid #1565c0;outline-offset:-2px;background:#fff}.cn-grid td input[type=date]{padding:0 2px}
+.cn-grid td.late,.cn-grid td.late input{background:#f8d2cf}.cn-grid td.late input::placeholder{color:#a3140d}.cn-grid td.na input,.cn-grid td.na{color:#7f7f7f}.cn-grid td.nok{color:#c4170f;background:#fde7e5}.cn-grid td.getec{background:#eb0029;color:#fff}.cn-grid td.arq{background:#dff0d8;color:#1e5d22}
+.cn-grid tr.cn-hl td{box-shadow:inset 0 0 0 9999px rgba(242,169,0,.18)}.cn-grid tr.sel td{box-shadow:inset 0 0 0 9999px rgba(21,101,192,.08)}.cn-grid td.c{text-align:center}.cn-res tbody tr{cursor:pointer}.cn-res td{padding:0 6px}.cn-loc{max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cn-grid .cn-err{background:#f8d2cf!important}.cn-grid td.cn-act{padding:0 4px;white-space:nowrap;background:#fafafa}
+.cn-nfc,.cn-mapc{position:relative}.cn-nfc input,.cn-mapc input{padding-right:28px}.cn-clip,.cn-mapb{display:inline-flex;align-items:center;gap:3px;border:0;background:none;padding:0 4px;cursor:pointer;color:#2e7d32;min-height:0}.cn-nfc .cn-clip,.cn-mapc .cn-mapb{position:absolute;right:2px;top:50%;transform:translateY(-50%)}.cn-clip.off{color:#9a9a9a}.cn-clip.bad{color:#c4170f}.cn-mapb{color:#44546a}.cn-clip svg,.cn-mapb svg{width:16px;height:16px}
+.cn-n{display:inline-block;min-width:22px}.cn-imp{border:0;background:#f2a900;color:#fff;font-weight:800;border-radius:2px;width:18px;height:18px;line-height:18px;padding:0;margin-left:4px;cursor:pointer;min-height:0}.cn-warn{color:#b07600}
+.cn-split{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(300px,1fr);gap:14px;align-items:start}.cn-side{position:sticky;top:76px;max-height:calc(100vh - 96px);overflow:auto;background:#fff;border:1px solid var(--line);padding:14px}
+.cn-cards{display:grid;gap:10px}.cn-cards.two{grid-template-columns:1fr 1fr}.cn-card{display:flex;flex-direction:column;gap:3px;text-align:left;background:#fff;border:1px solid var(--line);border-left:4px solid #c9ced4;padding:10px 12px;cursor:pointer;font:inherit;color:inherit;border-radius:var(--r2,4px)}.cn-card.late{border-left-color:#eb0029}
+.cn-c1{display:flex;justify-content:space-between;gap:8px;font-size:12px;color:var(--ink2,#666)}.cn-c2{font-size:15px}.cn-c3{font-size:12px;color:var(--ink2,#666)}.cn-c4{font-size:12px;margin-top:4px;display:flex;gap:5px;align-items:center}.cn-c4.ok{color:#2e7d32}.cn-c4.bad{color:#c4170f}.cn-c4 svg{width:14px;height:14px}
+.cn-ag{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin-top:6px}.cn-ag>span{border:1px solid var(--line);text-align:center;padding:3px 0;font-size:11px;color:var(--ink2,#666)}.cn-ag b{display:block;font-size:13px;color:var(--ink)}.cn-ag .late{background:#fde7e5;border-color:#f0b3ae}.cn-ag .late b{color:#c4170f}.cn-ag .ok b{color:#2e7d32}
+.cn-pan .cn-pt{font-size:20px;margin:4px 0 2px}.cn-lan{margin:14px 0;padding:12px;background:var(--fill,#f4f4f2);border:1px solid var(--line)}.cn-lt{font-weight:700;font-size:13px;margin:0 0 6px}.cn-ages{display:flex;gap:6px;flex-wrap:wrap}.cn-ages .chip{cursor:pointer;display:inline-flex;flex-direction:column;align-items:center;line-height:1.1;padding:5px 10px}.cn-ages .chip small{font-size:10px;opacity:.8}.cn-ages .chip.late{border-color:#e9a6a1;color:#a3140d}.cn-ages .chip.on{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cn-val{display:flex;align-items:baseline;gap:8px;margin-top:10px}.cn-val b{font-size:38px;font-family:var(--fd,inherit);line-height:1}.cn-vs{font-size:13px;min-height:18px;color:var(--ink2,#666);display:flex;gap:5px;align-items:center}.cn-vs.ok{color:#2e7d32}.cn-vs.bad{color:#c4170f}.cn-vs svg{width:15px;height:15px}
+.cn-kp{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px;max-width:340px}.cn-kp button{height:46px;font-size:18px;font-weight:600;background:#fff;border:1px solid var(--line);cursor:pointer;border-radius:var(--r,2px)}.cn-kp button:active{background:var(--fill)}.cn-kpa{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+.cn-det{margin:10px 0;border:1px solid var(--line);background:#fff}.cn-det summary{cursor:pointer;padding:10px 12px;font-weight:700}.cn-form{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:8px;padding:0 12px 12px}.cn-row-act{display:flex;gap:8px;flex-wrap:wrap;padding:0 12px 12px}
+.cn-sec{margin:14px 0;border-top:1px solid var(--line);padding-top:10px}.cn-fv{display:block;padding:4px 0}.cn-log{font-size:12px;padding:3px 0;border-bottom:1px dashed var(--line)}.cn-dia-i{font-size:13px;padding:3px 0}
+.cn-sheet{background:#fff;border:1px solid var(--line);padding:12px}.cn-undo{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:90;background:#1b1b1a;color:#fff;padding:8px 10px 8px 14px;display:flex;gap:12px;align-items:center;border-radius:var(--r2,4px);box-shadow:0 4px 18px rgba(0,0,0,.25)}.cn-undo .btn{background:#fff;color:#1b1b1a}
+.cn-cad{display:grid;gap:14px}.cn-tt{width:100%;border-collapse:collapse;margin:6px 0}.cn-tt th{text-align:left;font-size:12px;background:#44546a;color:#fff;padding:5px 6px}.cn-tt td{padding:3px 4px;border-bottom:1px solid var(--line)}.cn-tt input{min-height:32px;width:100%}
+.cn-two{display:grid;grid-template-columns:1fr 1fr;gap:18px}.cn-tags{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.cn-tags .tag{display:inline-flex;gap:6px;align-items:center;background:var(--fill);border:1px solid var(--line);padding:4px 8px;font-size:13px}.cn-tags .tag button{border:0;background:none;cursor:pointer;padding:0;min-height:0;color:#a3140d}.cn-addl{display:flex;gap:6px}.cn-addl input{min-height:34px}
+.cn-carta{border:1px solid var(--line);padding:10px;margin:0 0 10px}.cn-ch{display:flex;gap:10px;align-items:flex-end}.cn-ch .fld{flex:1}.cn-qt{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin:8px 0}
+.cn-dial{display:grid;gap:10px;margin-top:12px}.cn-diai{background:#fff;border:1px solid var(--line);padding:10px 12px}.cn-diad{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}.cn-diat{margin:4px 0;white-space:pre-wrap}.cn-diaa{display:flex;gap:6px;margin-top:6px}
+.cn-fotos{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.cn-foto{position:relative;width:74px;height:74px;border:1px solid var(--line);padding:0;background:#eee;cursor:pointer;overflow:hidden}.cn-foto img{width:100%;height:100%;object-fit:cover}.cn-foto button{position:absolute;top:2px;right:2px;min-height:0;padding:0 5px;background:rgba(0,0,0,.6);color:#fff;border:0}
+.cn-pg{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:14px;margin-top:14px;align-items:start}.cn-pg .cn-wide{grid-column:1/-1}.cn-cvs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:6px 18px}.cn-bars{display:grid;gap:6px}.cn-bar{display:grid;grid-template-columns:minmax(70px,150px) 1fr auto;gap:8px;align-items:center;font-size:12px}.cn-bar .t{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cn-bar .b{position:relative;height:14px;background:var(--fill)}.cn-bar .b i{position:absolute;inset:0 auto 0 0;background:#003e62}.cn-bar .b em{position:absolute;top:-3px;bottom:-3px;width:2px;background:#eb0029}.cn-bar .v{font-weight:600;white-space:nowrap}
+.cn-svg{width:100%;max-width:420px;height:auto}.cn-svg .ln{fill:none;stroke:#003e62;stroke-width:2}.cn-svg .pt{fill:#003e62}.cn-svg .fckl{stroke:#eb0029;stroke-dasharray:4 3}.cn-svg .fckt{fill:#eb0029;font-size:10px;font-weight:700}.cn-svg .vt{font-size:10px;fill:#1b1b1a;font-weight:600}.cn-svg .at{font-size:10px;fill:#666}.cn-cv{margin:4px 0 10px}
+.cn-pl{margin:4px 0;padding-left:18px;line-height:1.7}.cn-impl{margin:0;padding-left:18px;line-height:1.6}.cn-impbox{max-height:220px;overflow:auto;background:#fff8e1;border:1px solid #ecd28a;padding:8px 10px;font-size:12px;line-height:1.5}.cn-fvl{max-height:50vh;overflow:auto;display:grid;gap:4px}
+.cn-fvbox{margin-top:8px;padding:8px 10px;border:1px solid var(--line);border-left:4px solid #44546a;background:#fff;font-size:13px}.cn-fvbox b{display:flex;gap:6px;align-items:center;margin-bottom:2px}.cn-fvbox a{display:block}.cn-fvbox .ok{color:#2e7d32}.cn-fvbox .bad{color:#c4170f}.cn-fvbox svg{width:15px;height:15px}
+.linkbtn{border:0;background:none;padding:0;color:#1565c0;text-decoration:underline;cursor:pointer;font:inherit;min-height:0}
+@media (max-width:760px){.cn-two{grid-template-columns:1fr}.cn-cards.two{grid-template-columns:1fr}.cn-split{grid-template-columns:1fr}}
+body.dark .cn-grid-wrap,body.dark .cn-grid td,body.dark .cn-card,body.dark .cn-side,body.dark .cn-sheet,body.dark .cn-det,body.dark .cn-diai,body.dark .cn-kp button,body.dark .cn-fvbox{background:var(--panel);color:var(--ink)}body.dark .cn-grid td.calc{background:#2a2a2a}
+
 .pill.open{background:var(--red-soft);color:var(--red)} .pill.closed{background:var(--graphite);color:#fff}
 .empty{background:var(--panel);border:1px dashed #c9c9c9;border-radius:var(--r);padding:28px;text-align:center;color:var(--muted)}
 .empty b{display:block;color:var(--ink);font-size:15px;margin-bottom:4px}
@@ -1619,6 +1656,7 @@ body.dark .eh-ic,body.dark .sel-ic{background:rgba(225,37,27,.18);color:#ff8a80}
   <section id="view-social" class="hidden"></section>
   <section id="view-config" class="hidden"></section>
   <section id="view-pend" class="hidden"></section>
+  <section id="view-concreto" class="hidden"></section>
   <section id="view-planic" class="hidden"></section>
 </main>
 <div class="gate ui" id="gate"><div class="gate-card"><div class="tl-full gate-logo" role="img" aria-label="Tenda"></div><h1>FVs da Obra</h1><div id="gate-body"><p>Carregando…</p></div></div></div>
@@ -1633,6 +1671,7 @@ if (/\/teste\//.test(location.pathname)) { document.documentElement.classList.ad
 "use strict";
 /* ícones de traço no lugar dos emojis (repaginação 30/11) */
 const UI_IC = {
+  plus: '<path d="M12 5v14M5 12h14"/>', table: '<rect x="3" y="4" width="18" height="16" rx="1"/><path d="M3 10h18M3 15h18M9 4v16M15 4v16"/>',
   sort: '<path d="M7 4v16M3.5 16.5L7 20l3.5-3.5M14 6h7M14 11h5M14 16h3"/>',
   cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
   img: '<rect x="3" y="4" width="18" height="16" rx="1"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 9"/>',
@@ -1711,8 +1750,8 @@ const CAT_ORDER = ["INFR","ESTR","ACAB","LOG","OUTRO"];
 /* equipes: depois de escolher regional, fábrica e obra, cada equipe tem a sua página inicial e a sua barra lateral */
 const FRENTES = {
   quali: {nome: "Qualidade", curto: "Qualidade", desc: "FVs gerais, painel e modelos (planicidade e esquadro só para consulta).", cats: ["LOG", "OUTRO"], fv: true, mec: ["pend", "fvs", "planic", "painel", "social", "config"]},
-  infra: {nome: "Infraestrutura", curto: "Infra", desc: "FVs de infra, solos (F.045), painel e modelos.", cats: ["INFR"], fv: true, mec: ["pend", "fvs", "solos", "painel", "social", "config"]},
-  estr: {nome: "Estrutura", curto: "Estrutura", desc: "FVs de estrutura, planicidade e esquadro, painel e modelos.", cats: ["ESTR"], fv: true, mec: ["pend", "fvs", "planic", "painel", "social", "config"]},
+  infra: {nome: "Infraestrutura", curto: "Infra", desc: "FVs de infra, solos (F.045), concreto (F.058), painel e modelos.", cats: ["INFR"], fv: true, mec: ["pend", "fvs", "solos", "concreto", "painel", "social", "config"]},
+  estr: {nome: "Estrutura", curto: "Estrutura", desc: "FVs de estrutura, planicidade e esquadro, concreto (F.058), painel e modelos.", cats: ["ESTR"], fv: true, mec: ["pend", "fvs", "planic", "concreto", "painel", "social", "config"]},
   acab: {nome: "Acabamento", curto: "Acabamento", desc: "FVs de acabamento, painel e modelos.", cats: ["ACAB"], fv: true, mec: ["pend", "fvs", "painel", "social", "config"]},
   gape: {nome: "GAPE", curto: "GAPE", desc: "Relatórios do GAPE com fotos e fichas.", cats: [], fv: false, mec: ["gape", "social", "config"]}
 };
@@ -2316,7 +2355,7 @@ function renderBar(fv) {
     h.innerHTML = `<div class="r1"><div><div class="c" id="b-code"></div><div class="t" id="b-title"></div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="pill" id="b-pill"></span><button class="btn dark" id="b-pdf" type="button">Baixar PDF</button><button class="btn" id="b-maps" type="button" title="PDF só com os mapeamentos desta FV">Baixar mapeamentos</button><button class="btn" id="b-close" type="button"></button><button class="btn ghost danger" id="b-del" type="button">Excluir</button></div></div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><label for="b-folder" class="fl">Pasta</label><select id="b-folder" style="width:auto;min-width:200px;min-height:34px;padding:4px 8px"></select><span class="fl" style="margin-left:6px">Equipe</span><span class="eq-tag" id="b-eq" title="A FV fica sempre na equipe em que foi criada"></span></div>
-      <div id="b-stats"></div><div id="b-rev"></div><button class="btn sm sp-chip hidden" id="b-spell" type="button"></button><div class="lastedit" id="b-last"></div>`;
+      <div id="b-stats"></div><div id="b-rev"></div><div id="b-conc"></div><button class="btn sm sp-chip hidden" id="b-spell" type="button"></button><div class="lastedit" id="b-last"></div>`;
     $("#b-spell").onclick = spellReview;
     $("#b-close").onclick = toggleClose; $("#b-del").onclick = deleteFv; $("#b-maps").onclick = async () => {
       if (!cur) return; const L = cur.maps.filter(m => m.img);
@@ -2338,6 +2377,7 @@ function renderBar(fv) {
   const back = $("#view-fv .back"); if (back) { const fp = folderOf(fv); back.href = fp ? "#pasta-" + fp : "#" + fvFrente(fv); back.innerHTML = ui("back") + "<b>Voltar</b><span>" + esc(fp ? folders.get(fp).name : "Todas as FVs") + "</span>"; }
   $("#b-stats").innerHTML = barHtml(s) + `<div style="margin-top:8px">${countsHtml(s)}</div>`;
   $("#b-rev").innerHTML = tplRevBar(fv); const tb = $("#b-tplrev"); if (tb) tb.onclick = tplRevUpdate;
+  try { cnFvBox(fv); } catch {}
   renderSpellChip();
   $("#b-last").innerHTML = `Criada por ${who(fv.createdBy)} em ${fmtFull(fv.createdAt)}. Última edição por ${who(fv.updatedBy)} em ${fmtFull(fv.updatedAt)}.`;
   fillNames();
@@ -3667,7 +3707,7 @@ function bellRender() {
   if (!b) { b = document.createElement("button"); b.type = "button"; b.id = "bell"; b.className = "bell-btn"; b.onclick = notifPanel; $("header.top .wrap").insertBefore(b, $("#hc-btn") || $("#userbox")); }
   const ob = $("#on-btn"); if (ob && ob.nextElementSibling !== b) b.before(ob);
   const L = myPda(), late = L.filter(x => x.d !== null && x.d < 0).length, soon = L.filter(x => x.d !== null && x.d >= 0 && x.d <= 3).length;
-  const NL = notifList(), nM = typeof socUnreadN === "function" ? socUnreadN() : 0, nUn = NL.filter(n => !n.lida).length + nM, crit = NL.some(n => !n.lida && (n.urg === "critica" || n.urg === "alta"));
+  const NL = notifList(), nM = typeof socUnreadN === "function" ? socUnreadN() : 0, nCn = (() => { try { return cnMine().length; } catch { return 0; } })(), nUn = NL.filter(n => !n.lida).length + nM + nCn, crit = NL.some(n => !n.lida && (n.urg === "critica" || n.urg === "alta"));
   b.innerHTML = `<span aria-hidden="true">${ui("bell")}</span>${nUn ? `<span class="bell-n ${crit ? "bad" : ""}">${nUn}</span>` : ""}`;
   b.title = nUn ? `${nUn} aviso(s) novo(s)${nM ? ` · ${nM} conversa(s) com mensagem nova` : ""}` : "Notificações e mensagens";
   b.setAttribute("aria-label", b.title);
@@ -3719,7 +3759,7 @@ function notifPanel() {
     const MU = [...convs.entries()].filter(([, c]) => convUnread(c)).sort((a, b) => b[1].ult.at.localeCompare(a[1].ult.at));
     const msgHtml = MU.length ? `<div class="ntf-sec">Mensagens</div>${MU.map(([cid, c]) => `<div class="ntf-i nova"><span class="ntf-u" style="--c:#003e62">${ui("chat")}</span><a class="ntf-b" href="#social-${esc(convOther(c))}" data-nmsg><b>${esc(names.get(c.ult.by) || "Alguém")}</b> mandou mensagem<span class="ntf-t">${esc(String(c.ult.txt || TIPO_PREV[c.ult.tipo] || "").slice(0, 100))}</span><span class="ntf-w">${fmtFull(c.ult.at)}</span></a><span></span></div>`).join("")}${L.length ? `<div class="ntf-sec">Notificações</div>` : ""}` : "";
     npanel.innerHTML = `<div class="ntf-h"><b>Notificações e mensagens</b>${nUn ? `<span class="ntf-c">${nUn} nova${nUn > 1 ? "s" : ""}</span>` : ""}<span style="flex:1"></span>${nUn ? `<button type="button" class="btn sm ghost" data-nall>Marcar como lidas</button>` : ""}${L.some(n => n.lida) ? `<button type="button" class="btn sm ghost" data-nclr>Limpar lidas</button>` : ""}</div>
-      <div class="ntf-l">${msgHtml}${L.length ? L.map(n => { const u = URG[n.urg] || URG.media; return `<div class="ntf-i ${n.lida ? "" : "nova"}" data-nid="${esc(n.id)}"><span class="ntf-u" style="--c:${u.c}">${u.t}</span>
+      <div class="ntf-l">${(() => { try { return cnNtfHtml(); } catch { return ""; } })()}${msgHtml}${L.length ? L.map(n => { const u = URG[n.urg] || URG.media; return `<div class="ntf-i ${n.lida ? "" : "nova"}" data-nid="${esc(n.id)}"><span class="ntf-u" style="--c:${u.c}">${u.t}</span>
         <button type="button" class="ntf-b" data-nopen><b>${esc(n.fromName || names.get(n.from) || "Alguém")}</b> ${n.kind === "chamado" ? (n.fvLocal === "Resposta ao seu chamado" ? "respondeu o seu chamado" : "abriu um chamado") : `notificou ${n.kind === "pda" ? "uma ação do PDA" : "um problema"}${n.item ? ` do item ${esc(n.item)}` : ""}`}<span class="ntf-fv">${esc(n.fvCode)} · ${esc(n.fvLocal)}</span>${n.texto ? `<span class="ntf-t">${esc(n.texto)}</span>` : ""}${n.msg ? `<span class="ntf-m">“${esc(n.msg)}”</span>` : ""}<span class="ntf-w">${fmtFull(n.at)}</span></button>
         <button type="button" class="ntf-x" data-ndel title="Excluir" aria-label="Excluir notificação">✕</button></div>`; }).join("") : MU.length ? "" : `<div class="ntf-e">Nenhuma notificação.<small>Quando alguém marcar você num problema ou ação, o aviso aparece aqui.</small></div>`}</div>`;
     const bb = $("#bell").getBoundingClientRect(); npanel.style.top = bb.bottom + 8 + "px"; npanel.style.right = Math.max(8, innerWidth - bb.right - 40) + "px";
@@ -7375,7 +7415,7 @@ let lixo = new Map(), lixTab = "itens", lixSwept = false, lixBusy = false;
 const trashed = {fv: new Map(), gape: new Map(), solo: new Map(), planta: new Map(), projeto: new Map(), planic: new Map()}, LX_COLL = {fv: "fvs", gape: "gape", solo: "solos", planta: "plantas", projeto: "projetos", planic: "planic"};
 /* registros da lixeira + itens marcados como excluídos que ficaram sem registro (ex.: falha de conexão no meio da exclusão) */
 /* cada equipe tem a sua lixeira: o item fica com a equipe de onde saiu */
-function lxEqOf(path) { const m = /^fvs\/([^/]+)/.exec(path || ""); if (m) { const f = fvs.get(m[1]) || trashed.fv.get(m[1]); return f ? fvFrente(f) : ""; } if (/^solos\//.test(path)) return "infra"; if (/^planic\//.test(path)) return "estr"; if (/^gape\//.test(path)) return "gape"; return ""; }
+function lxEqOf(path) { const m = /^fvs\/([^/]+)/.exec(path || ""); if (m) { const f = fvs.get(m[1]) || trashed.fv.get(m[1]); return f ? fvFrente(f) : ""; } if (/^solos\//.test(path)) return "infra"; if (/^planic\//.test(path)) return "estr"; if (/^gape\//.test(path)) return "gape"; const cq = /^concreto\/([^/]+)/.exec(path || ""); if (cq) return cq[1]; return ""; }
 const lixEq = e => e.eq || lxEqOf(e.path) || "";
 const lixMine = () => lixAll().filter(e => { const q = lixEq(e); return !q || q === curFrente; });
 function lixAll() {
@@ -7402,7 +7442,7 @@ const lixFilt = {q: "", kind: "", by: "", act: ""};
 const LX = {
   fv: {nome: "FV", gestor: true}, map: {nome: "Mapeamento"}, foto: {nome: "Foto"}, doc: {nome: "Documento"},
   gape: {nome: "GAPE"}, solo: {nome: "Trecho de solos", tag: "Solos"}, smap: {nome: "Demarcação de solos", tag: "Demarc."},
-  sdoc: {nome: "Documento de solos", tag: "Doc. solos"}, planta: {nome: "Planta"}, planic: {nome: "Planilha de planicidade", tag: "Planicidade"}, proj: {nome: "Projeto"}, projeto: {nome: "Projeto da biblioteca", tag: "Bibl. proj.", gestor: true}
+  sdoc: {nome: "Documento de solos", tag: "Doc. solos"}, planta: {nome: "Planta"}, planic: {nome: "Planilha de planicidade", tag: "Planicidade"}, conc: {nome: "Concretagem", tag: "Concreto"}, proj: {nome: "Projeto"}, projeto: {nome: "Projeto da biblioteca", tag: "Bibl. proj.", gestor: true}
 };
 const LX_ACT = {exc: "Excluiu (enviou para a lixeira)", rest: "Restaurou", apag: "Excluiu de vez", exp: `Prazo de ${TRASH_DAYS} dias venceu: apagado automaticamente`};
 const lxMark = (e, data) => String(e.id).startsWith("v_") ? Promise.resolve() : db.doc(`lixeira/${e.id}`).update(data);
@@ -7452,6 +7492,7 @@ async function purgePath(kind, path) {
   } else if (kind === "map" || kind === "smap") img(d);
   else if (kind === "foto" || kind === "doc") file(d);
   else if (kind === "sdoc") pages(d);
+  else if (kind === "conc") delBlob(d.nfDoc && d.nfDoc.id);
   else if (kind === "projeto" || (kind === "proj" && !d.ref)) (d.chunks || []).forEach(delBlob);   // projeto anexado da biblioteca usa o arquivo da biblioteca
   else if (kind === "planta") [...((d.tiles && d.tiles.ids) || []), d.ov && d.ov.id].forEach(delBlob);
   await db.doc(path).delete();
@@ -9568,6 +9609,7 @@ const IC = {
   social: SVG('<path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/>'),
   home: SVG('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/>'), fvs: SVG('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/>'),
   planic: SVG('<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/>'), solos: SVG('<path d="M3 17l5-6 4 4 3-3 6 5"/><path d="M3 21h18"/>'),
+  concreto: SVG('<path d="M3 9l9-5 9 5-9 5z"/><path d="M3 9v6l9 5 9-5V9"/><path d="M12 14v6"/>'),
   painel: SVG('<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>'), modelos: SVG('<path d="M4 4h10l6 6v10H4z"/><path d="M14 4v6h6"/>'), gape: SVG('<path d="M5 3h10l4 4v14H5z"/><path d="M9 13l2 2 4-4"/>'),
   lixeira: SVG('<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>'), gestao: SVG('<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3 3-5 6-5s6 2 6 5"/><path d="M16 4a3 3 0 010 6M18 15c2 .5 3 2 3 5"/>'),
   troca: SVG('<path d="M7 7h11l-3-3M17 17H6l3 3"/>'), reg: SVG('<circle cx="12" cy="10" r="3"/><path d="M12 21s7-6 7-11a7 7 0 00-14 0c0 5 7 11 7 11z"/>'),
@@ -9579,6 +9621,7 @@ const MEC = {
   inicio: {t: "Início", ic: "home", d: "Visão geral da equipe e acesso às ferramentas."},
   fvs: {t: "Fichas de verificação", ic: "fvs", d: "Criar, preencher e acompanhar as FVs, com PDA, F.007, fotos, mapeamentos, projetos e IT/ET."},
   planic: {t: "Planicidade e esquadro", ic: "planic", d: "F.009-QUALI: planilha no jeito do Excel ligada ao mapeamento, com avaliação automática."},
+  concreto: {t: "Concreto", ic: "concreto", d: "F.058-QUALI: planilha de controle tecnológico do concreto, cadastro dos traços, diário de bordo e painel, com cobrança do laboratório e Excel."},
   solos: {t: "Solos", ic: "solos", d: "Mapeamento de compactação da faixa de terraplenagem (F.045-QUALI), ensaios e validação do projetista."},
   painel: {t: "Painel", ic: "painel", d: "Aprovações, reprovações pendentes, prazos do PDA e FVs paradas da equipe."},
   modelos: {t: "Modelos de FV", ic: "modelos", d: "Os modelos oficiais da Tenda, com controle de revisão."},
@@ -9589,7 +9632,7 @@ const MEC = {
   social: {t: "Social", ic: "social", d: "Conversas com a equipe: mensagens, áudios, fotos, documentos, FVs encaminhadas, cobranças de pendências e relatórios."},
   gestao: {t: "Gestão", ic: "gestao", d: "Equipe, acessos por obra e equipe, registro de acessos, dicionário e backup."}
 };
-const mecHref = (k, eq = curFrente) => ({inicio: "#eq-" + eq, fvs: "#" + eq, planic: "#planic", solos: "#solos", painel: "#painel", modelos: "#modelos", gape: "#gape", lixeira: "#lixeira", gestao: "#equipe", social: "#social", pend: "#pend", config: "#config"}[k]);
+const mecHref = (k, eq = curFrente) => ({inicio: "#eq-" + eq, fvs: "#" + eq, planic: "#planic", solos: "#solos", concreto: "#concreto", painel: "#painel", modelos: "#modelos", gape: "#gape", lixeira: "#lixeira", gestao: "#equipe", social: "#social", pend: "#pend", config: "#config"}[k]);
 /* permissões: administrador e gestores veem tudo; quem não tem regra definida também (tudo liberado por padrão) */
 function myScope() {
   const mail = String((window.__fb && window.__fb.email && window.__fb.email()) || "").toLowerCase();
@@ -11088,7 +11131,7 @@ const nPref = k => { try { return localStorage.getItem("fvs-n-" + k) !== "0"; } 
 function beep() { if (!nPref("som")) return; try { const a = new (window.AudioContext || window.webkitAudioContext)(), o = a.createOscillator(), g = a.createGain(); o.frequency.value = 880; g.gain.value = .05; o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + .12); } catch {} }
 
 /* ---------- PENDÊNCIAS: tudo que está em aberto na equipe, primeiro o que envolve você ---------- */
-const PD_TIPO = {rep: {t: "Reprovação sem reinspeção", ic: ui("x")}, prob: {t: "Problema sem solução", ic: ui("warn")}, pda: {t: "Ação do PDA", ic: ui("clock")}, ver: {t: "Itens a verificar", ic: ui("box")}, parada: {t: "FV parada", ic: ui("pause")}, assin: {t: "Assinatura pendente", ic: ui("sign")}, notif: {t: "Notificação", ic: ui("bell")}};
+const PD_TIPO = {conc_lab: {t: "Laboratório deve resultado", ic: ui("clock")}, conc_getec: {t: "Concreto: acionar GETEC", ic: ui("warn")}, conc_nf: {t: "Concreto: NF sem anexo", ic: ui("clip")}, rep: {t: "Reprovação sem reinspeção", ic: ui("x")}, prob: {t: "Problema sem solução", ic: ui("warn")}, pda: {t: "Ação do PDA", ic: ui("clock")}, ver: {t: "Itens a verificar", ic: ui("box")}, parada: {t: "FV parada", ic: ui("pause")}, assin: {t: "Assinatura pendente", ic: ui("sign")}, notif: {t: "Notificação", ic: ui("bell")}};
 const PD_URG = ["critica", "alta", "media", "baixa"];
 let pdF = {q: "", tipo: "", urg: "", env: "", folder: "", cat: "", item: "", local: "", sort: "prio"}, pdObs = new Map(), pdObsAt = 0, pdLoading = false;
 async function pdLoadObs(L) {
@@ -11124,6 +11167,7 @@ function pdList() {
   // notificações que eu recebi e ainda não viraram outra pendência
   myN.filter(n => !n.lida && !out.some(x => x.row && x.row === n.row)).forEach(n => { const f = fvs.get(n.fv); if (!f || fvFrente(f) !== eqFv()) return;
     out.push({fv: n.fv, code: n.fvCode, local: n.fvLocal, titulo: "", folder: f.folder || "", cat: f.cat || "OUTRO", k: `notif:${n.id}`, tipo: "notif", item: n.item, txt: `${names.get(n.from) || n.fromName || "Alguém"} notificou você: ${n.texto || ""}${n.msg ? " — “" + n.msg + "”" : ""}`, quando: n.at, urg: n.urg || "media", env: "notificado", nn: [n], row: n.row, tab: n.kind === "pda" ? "pda" : n.sheet === "f007" ? "f007" : "fv", nid: n.id}); });
+  try { out.push(...cnPendItems(curFrente)); } catch {}
   out.forEach(x => { x.prio = (x.env ? 0 : 10) + PD_URG.indexOf(x.urg) * 2 + (x.env === "notificado" ? -1 : 0); });
   return out;
 }
@@ -11139,7 +11183,7 @@ function renderPend() {
   const cnt = k => all.filter(x => x.tipo === k).length, mineN = all.filter(x => x.env).length;
   const items = [...new Set(all.map(x => x.itemLbl).filter(Boolean))].sort(), locais = [...new Set(all.map(x => x.lcl).filter(Boolean))].sort((a, b) => a.localeCompare(b, "pt-BR", {numeric: true}));
   const fOpts = [...folders.keys()].map(id => ({id, p: pathText(id)})).sort((a, b) => a.p.localeCompare(b.p, "pt-BR"));
-  const envTxt = {notificado: "Você foi notificado", responsavel: "Você é o responsável", suporte: "Você é o suporte", conferente: "Você é o conferente", gestor: "Aguardando sua assinatura"};
+  const envTxt = {notificado: "Você foi notificado", responsavel: "Você é o responsável", suporte: "Você é o suporte", conferente: "Você é o conferente", gestor: "Aguardando sua assinatura", lancou: "Você lançou a concretagem", gestor_c: "Você é gestor"};
   const sel = (id, lbl, opts, val) => `<label class="fld">${lbl}<select data-pf="${id}"><option value="">Todos</option>${opts.map(([k, t]) => `<option value="${esc(k)}" ${k === val ? "selected" : ""}>${esc(t)}</option>`).join("")}</select></label>`;
   v.innerHTML = `<div class="page-title"><div><h1>Pendências</h1><div class="sub">Tudo que está em aberto na equipe ${esc((FRENTES[curFrente] || {}).nome || "")}. Primeiro o que envolve você; o que for resolvido sai daqui sozinho.${pdLoading ? " · carregando os problemas das fichas…" : ""}</div></div></div>
     <div class="pd-kpis"><button type="button" class="pd-k ${f.env === "eu" ? "on" : ""}" data-pk="eu"><b>${mineN}</b><span>Comigo</span></button>${Object.entries(PD_TIPO).filter(([k]) => cnt(k)).map(([k, x]) => `<button type="button" class="pd-k ${f.tipo === k ? "on" : ""}" data-pt="${k}"><b>${cnt(k)}</b><span>${x.ic} ${esc(x.t)}</span></button>`).join("")}</div>
@@ -11157,7 +11201,7 @@ function renderPend() {
     </div>
     <div class="pd-n sub">${V.length} pendência(s)${V.length !== all.length ? ` de ${all.length}` : ""}</div>
     <div class="pd-list">${V.slice(0, 400).map(x => `<div class="pd-it u-${x.urg} ${x.env ? "mine" : ""}"><div class="pd-l"><span class="pd-u">${{critica: "Crítica", alta: "Alta", media: "Média", baixa: "Baixa"}[x.urg]}</span><span class="pd-tp">${PD_TIPO[x.tipo].ic} ${esc(PD_TIPO[x.tipo].t)}</span></div>
-      <div class="pd-c"><b>${esc(x.txt).slice(0, 260)}</b><small><a href="#fv-${esc(x.fv)}">${esc(x.code)}</a> · ${esc(x.local)}${x.item ? " · item " + esc(x.item) : ""}${x.lcl && x.tipo !== "rep" ? " · " + esc(x.lcl) : ""}${x.sheet === "f007" ? " · F.007" : x.folha ? " · folha " + (x.folha + 1) : ""}${x.resp ? " · resp.: " + esc(x.resp) : ""}${x.prazo ? ` · prazo <b class="${x.dd < 0 ? "late" : ""}">${esc(fmtDate(x.prazo))}${x.dd < 0 ? ` (${-x.dd}d atrasado)` : ""}</b>` : ""}${x.quando && !x.prazo ? " · " + esc(fmtDate(String(x.quando).slice(0, 10))) : ""}</small>${x.env ? `<span class="pd-env">${esc(envTxt[x.env] || "")}</span>` : ""}${(x.nn || []).map(n => `<span class="pd-nt">${ui("bell")} ${esc(names.get(n.from) || n.fromName || "")}${n.msg ? ": “" + esc(n.msg) + "”" : ""}</span>`).join("")}</div>
+      <div class="pd-c"><b>${esc(x.txt).slice(0, 260)}</b><small><a href="${x.href ? esc(x.href) : "#fv-" + esc(x.fv)}">${esc(x.code)}</a> · ${esc(x.local)}${x.item ? " · item " + esc(x.item) : ""}${x.lcl && x.tipo !== "rep" ? " · " + esc(x.lcl) : ""}${x.sheet === "f007" ? " · F.007" : x.folha ? " · folha " + (x.folha + 1) : ""}${x.resp ? " · resp.: " + esc(x.resp) : ""}${x.prazo ? ` · prazo <b class="${x.dd < 0 ? "late" : ""}">${esc(fmtDate(x.prazo))}${x.dd < 0 ? ` (${-x.dd}d atrasado)` : ""}</b>` : ""}${x.quando && !x.prazo ? " · " + esc(fmtDate(String(x.quando).slice(0, 10))) : ""}</small>${x.env ? `<span class="pd-env">${esc(envTxt[x.env] || "")}</span>` : ""}${(x.nn || []).map(n => `<span class="pd-nt">${ui("bell")} ${esc(names.get(n.from) || n.fromName || "")}${n.msg ? ": “" + esc(n.msg) + "”" : ""}</span>`).join("")}</div>
       <div class="pd-a"><button type="button" class="btn sm primary" data-pgo="${esc(x.k)}">Abrir</button>${x.row && (x.tipo === "prob" || x.tipo === "pda") ? `<button type="button" class="btn sm" data-pfw="${esc(x.k)}" title="Encaminhar pelo Social">↗</button>` : ""}${x.nid ? `<button type="button" class="btn sm ghost" data-pok="${esc(x.nid)}" title="Marcar como vista">✓</button>` : ""}</div></div>`).join("") || `<div class="empty"><b>Nenhuma pendência ${all.length ? "com esses filtros" : "na equipe"}</b>${all.length ? "Mude ou limpe os filtros." : "Quando houver reprovação, problema sem solução, ação do PDA ou notificação, aparece aqui."}</div>`}</div>`;
   $$("[data-pf]", v).forEach(el => { const ev = el.tagName === "INPUT" ? "input" : "change"; el.addEventListener(ev, () => { pdF[el.dataset.pf] = el.value; if (ev === "input") { clearTimeout(v._t); v._t = setTimeout(() => { const pos = el.selectionStart; renderPend(); const n = $(`[data-pf="${el.dataset.pf}"]`, v); n.focus(); try { n.setSelectionRange(pos, pos); } catch {} }, 250); } else renderPend(); }); });
   v.onclick = async e => {
@@ -11167,6 +11211,7 @@ function renderPend() {
     const ok = e.target.closest("[data-pok]"); if (ok) { patch(`notifs/${ok.dataset.pok}`, {lida: true}); return; }
     const go = e.target.closest("[data-pgo],[data-pfw]"); if (!go) return;
     const x = pdList().find(y => y.k === (go.dataset.pgo || go.dataset.pfw)); if (!x) return;
+    if (x.href) { location.hash = x.href.slice(1); return; }
     (x.nn || []).forEach(n => { if (!n.lida) patch(`notifs/${n.id}`, {lida: true}); });
     location.hash = "fv-" + x.fv;
     setTimeout(() => { if (!cur || cur.id !== x.fv) return; const fv0 = fvs.get(x.fv);
@@ -11181,6 +11226,645 @@ function renderPend() {
   };
 }
 function pendBadge() { const b = $("#sd-pend"); if (!b) return; let n = 0; try { n = pdList().filter(x => x.env && ["critica", "alta"].includes(x.urg)).length; } catch {} b.textContent = n || ""; b.className = "sd-b" + (n ? " bad" : ""); b.title = n ? `${n} pendência(s) urgente(s) com você` : ""; }
+
+/* ========== CONCRETO · F.058-QUALI Controle tecnológico do concreto ==========
+   Cada equipe (Infra e Estrutura) tem o seu: concreto/{eq} guarda o cadastro (obra, traços, carta traço, concreteiras e
+   laboratórios); concreto/{eq}/lin as concretagens (uma linha da planilha cada); concreto/{eq}/dia o diário de bordo;
+   concreto/{eq}/log o histórico (só de acréscimo). Satisfatório, status e prazos são calculados aqui, iguais às
+   fórmulas da planilha (sem as fórmulas quebradas). */
+const CN_EQ = ["infra", "estr"];
+const CN_RES = [["r1", "1 d (14 h)", 2, "14 h"], ["r5", "5 dias", 7, "5 d"], ["r7", "7 dias", 8, "7 d"], ["r28", "28 dias", 28, "28 d"], ["r63", "63 dias", 0, "63 d"]];
+const CN_TIPOS = ["INFRA", "TORRE", "TORRE/INFRA"], CN_SN = ["Sim", "Não"];
+const CN_CONC0 = ["Polimix", "Realmix"], CN_LAB0 = ["Contech"];
+const CN_COLS = [
+  {k: "n", h: "Relatório", w: 74, ro: 1, g: 0}, {k: "tipo", h: "Torre ou Infra?", w: 104, list: "tipo", g: 0}, {k: "data", h: "Data concretagem", w: 124, t: "d", g: 0},
+  {k: "conc", h: "Concreteira", w: 104, list: "conc", g: 0}, {k: "traco", h: "Traço", w: 236, list: "traco", g: 0}, {k: "desc", h: "Descrição | Pavimento", w: 170, g: 0},
+  {k: "torre", h: "Torre", w: 76, g: 0}, {k: "local", h: "Local | Lado", w: 230, map: 1, g: 0}, {k: "vol", h: "Volume BT (m³)", w: 76, t: "n", g: 0},
+  {k: "nf", h: "Nota Fiscal (NF)", w: 128, nf: 1, g: 0}, {k: "lab", h: "Laboratório", w: 100, list: "lab", g: 0}, {k: "fck", h: "Resistência Projeto (FCK)", w: 86, t: "n", g: 0},
+  ...CN_RES.map(([k, h]) => ({k, h, w: 66, res: 1, g: 1})),
+  {k: "_sat", h: "Satisfatório?", w: 92, calc: 1, g: 1}, {k: "_st", h: "Status", w: 124, calc: 1, g: 1},
+  {k: "lib", h: "Liberado? (Sim/Não)", w: 86, list: "sn", g: 2}, {k: "val", h: "Data Validação (via e-mail) + Orientação Projetista", w: 220, g: 2},
+  {k: "e1d", h: "Data Extração", w: 124, t: "d", g: 2, ex: 1}, {k: "_e1i", h: "Idade CP", w: 60, calc: 1, g: 2, ex: 1}, {k: "e1r", h: "Resultado", w: 70, t: "n", g: 2, ex: 1},
+  {k: "e2d", h: "Data Extração", w: 124, t: "d", g: 2, ex: 1}, {k: "_e2i", h: "Idade CP", w: 60, calc: 1, g: 2, ex: 1}, {k: "e2r", h: "Resultado", w: 70, t: "n", g: 2, ex: 1},
+  {k: "escl", h: "Esclerometria", w: 100, g: 2}
+];
+const CN_LBL = Object.fromEntries(CN_COLS.map(c => [c.k, c.h.replace(/\s*\(.*\)$/, "")]));
+const cnS = {}; CN_EQ.forEach(e => cnS[e] = {cad: null, lin: new Map(), dia: new Map(), log: [], got: {}, logOn: false});
+const cnV = {tab: "plan", sel: "", full: null, f: {q: "", chip: ""}, k: "", val: null, undo: []};
+const cnEq = () => CN_EQ.includes(curFrente) ? curFrente : (canEq("infra") ? "infra" : "estr");
+const cnNum = v => { if (typeof v === "number") return v; const n = sNum(v); return isNaN(n) ? null : n; };
+const cnIsNA = v => /^n\s*\/?\s*a$/i.test(String(v ?? "").trim());
+const cnBlank = v => String(v ?? "").trim() === "";
+const cnDays = iso => Math.floor((Date.parse(today()) - Date.parse(String(iso).slice(0, 10))) / 864e5);
+const cnFmtN = v => { if (cnBlank(v)) return ""; if (cnIsNA(v)) return "NA"; const n = cnNum(v); return n === null ? String(v) : String(Math.round(n * 100) / 100).replace(".", ","); };
+const cnCad = (eq = cnEq()) => { const c = (cnS[eq] && cnS[eq].cad) || {}; return {obra: "", regional: "", fabrica: "", ggo: "", gestor: "", tracos: [], cartas: [], ...c, concreteiras: c.concreteiras || CN_CONC0, labs: c.labs || CN_LAB0}; };
+const cnRows = (eq = cnEq()) => [...cnS[eq].lin.values()].filter(r => !r.trashAt).sort((a, b) => (a.n || 0) - (b.n || 0));
+const cnLists = (eq = cnEq()) => { const c = cnCad(eq); return {tipo: CN_TIPOS, sn: CN_SN, conc: c.concreteiras, lab: c.labs, traco: c.tracos.map(t => t.t).filter(Boolean)}; };
+function cnLate(r, k) { const x = CN_RES.find(y => y[0] === k); if (!x || !x[2] || !r.data) return false; return cnBlank(r[k]) && cnDays(r.data) >= x[2]; }
+function cnDue(r, k) { const x = CN_RES.find(y => y[0] === k); if (!x || !x[2] || !r.data) return ""; const d = new Date(Date.parse(String(r.data).slice(0, 10)) + x[2] * 864e5); return d.toISOString().slice(0, 10); }
+function cnSat(r) {
+  if (!r.traco || cnBlank(r.r28) || cnIsNA(r.r28)) return "";
+  const fck = cnNum(r.fck); if (fck === null) return "";
+  const v = ["r1", "r5", "r28", "r63"].map(k => cnIsNA(r[k]) ? null : cnNum(r[k])).filter(x => x !== null);
+  return (v.length ? Math.max(...v) : 0) >= fck ? "OK" : "NOK";
+}
+function cnStatus(r) { const s = cnSat(r); if (!s) return ""; if (s === "OK") return "ARQUIVAR"; return r.lib === "Sim" && !cnBlank(r.val) ? "ARQUIVAR" : "ACIONAR GETEC"; }
+const cnNfLate = r => !r.nfDoc && !!r.createdAt && Date.now() - Date.parse(r.createdAt) > 2 * 864e5;
+const cnLateKs = r => CN_RES.filter(([k]) => cnLate(r, k)).map(x => x[0]);
+const cnIdade = (r, k) => r[k] && r.data ? Math.round((Date.parse(r[k]) - Date.parse(String(r.data).slice(0, 10))) / 864e5) : "";
+const cnLocalTxt = r => [r.desc, r.local].filter(x => !cnBlank(x)).join(" · ") || "Sem local";
+
+/* ---------- dados: escuta as duas equipes (para pendências, sino e o quadro dentro da FV) ---------- */
+function cnBoot() {
+  if (!db || cnBoot.on) return; cnBoot.on = 1;
+  CN_EQ.forEach(eq => {
+    if (!canEq(eq)) return;
+    db.doc(`concreto/${eq}`).onSnapshot(s => { cnS[eq].cad = s.exists ? (s.data().cad || {}) : null; cnS[eq].got.cad = 1; cnRefresh(eq); }, () => {});
+    db.collection(`concreto/${eq}/lin`).onSnapshot(s => { cnS[eq].lin = new Map(s.docs.map(d => [d.id, {id: d.id, ...d.data()}])); cnS[eq].got.lin = 1; cnRefresh(eq); }, () => {});
+    db.collection(`concreto/${eq}/dia`).onSnapshot(s => { cnS[eq].dia = new Map(s.docs.map(d => [d.id, {id: d.id, ...d.data()}])); cnRefresh(eq); }, () => {});
+  });
+}
+function cnLogOn(eq) {
+  if (!db || cnS[eq].logOn) return; cnS[eq].logOn = true;
+  db.collection(`concreto/${eq}/log`).orderBy("at", "desc").limit(3000).onSnapshot(s => { cnS[eq].log = s.docs.map(d => ({id: d.id, ...d.data()})); if (location.hash.startsWith("#concreto") && cnEq() === eq) { if (cnV.tab === "painel") cnRender(); else cnPanelRefresh(); } }, () => {});
+}
+let cnRefT = 0;
+function cnRefresh(eq) {
+  clearTimeout(cnRefT); cnRefT = setTimeout(() => {
+    if (location.hash.startsWith("#concreto") && !cnEditing()) cnRender();
+    try { bellRender(); pendBadge(); } catch {}
+    if (cur) { const f = fvs.get(cur.id); if (f) cnFvBox(f); }
+    if (location.hash === "#pend") renderPend();
+  }, 120);
+}
+const cnEditing = () => { const a = document.activeElement; return !!(a && a.closest && a.closest("#view-concreto") && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName)); };
+async function cnEnsureDoc(eq) {
+  if (cnS[eq].cad) return true;
+  try { await db.doc(`concreto/${eq}`).merge({cad: {concreteiras: CN_CONC0, labs: CN_LAB0, tracos: [], cartas: []}, eq, createdBy: me, createdAt: nowIso(), updatedBy: me, updatedAt: nowIso()}); cnS[eq].cad = cnS[eq].cad || {concreteiras: CN_CONC0, labs: CN_LAB0, tracos: [], cartas: []}; return true; } catch (e) { writeErr(e, `concreto/${eq}`); return false; }
+}
+function cnLog(eq, x) { if (!db || !canWrite) return; db.doc(`concreto/${eq}/log/${uid("l")}`).set({by: me, at: nowIso(), ...x}).catch(() => {}); }
+
+/* ---------- gravar uma célula (com histórico e desfazer) ---------- */
+function cnNorm(k, v, eq) {
+  const c = CN_COLS.find(x => x.k === k) || {}; v = String(v ?? "").replace(/\s+/g, " ").trim();
+  if (c.res || k === "e1r" || k === "e2r" || k === "vol") { if (!v) return {v: ""}; if (cnIsNA(v)) return {v: "NA"}; const n = cnNum(v); if (n === null) return {err: "Digite um número (ex.: 26,4) ou NA."}; if (c.res && n > 120) return {err: `${cnFmtN(n)} MPa parece alto demais. Confira o valor (ex.: 33,5).`}; return {v: n}; }
+  if (k === "fck") { if (!v) return {v: ""}; const n = cnNum(v); return n === null ? {err: "Digite o FCK em MPa (ex.: 25)."} : {v: n}; }
+  if (c.list) { if (!v) return {v: ""}; const L = cnLists(eq)[c.list] || [], hit = L.find(x => norm(x).replace(/\s+/g, "") === norm(v).replace(/\s+/g, "")); return hit ? {v: hit} : {err: c.list === "traco" ? "Escolha um traço da lista. Para um traço novo, cadastre em Cadastro." : c.list === "conc" || c.list === "lab" ? `Escolha da lista. Para ${c.list === "conc" ? "uma concreteira nova" : "um laboratório novo"}, acrescente em Cadastro.` : "Escolha uma opção da lista."}; }
+  return {v};
+}
+function cnSet(eq, id, k, raw, opt = {}) {
+  const r = cnS[eq].lin.get(id); if (!r || !canWrite) return false;
+  const nv = opt.raw ? {v: raw} : cnNorm(k, raw, eq); if (nv.err) { toast(nv.err); return false; }
+  const de = r[k] ?? "", para = nv.v; if (String(de) === String(para)) return true;
+  const up = {[k]: para};
+  if (k === "traco" && para) { const t = cnCad(eq).tracos.find(x => x.t === para), old = cnCad(eq).tracos.find(x => x.t === de); if (t && t.fck !== "" && t.fck != null && (cnBlank(r.fck) || (old && cnNum(old.fck) === cnNum(r.fck)))) up.fck = cnNum(t.fck); }
+  if ((r.imp || []).length && !opt.keepImp) { up.imp = r.imp.filter(w => !String(w).startsWith(k + ":")); r.imp = up.imp; }
+  r[k] = para; if (up.fck !== undefined) r.fck = up.fck;
+  patch(`concreto/${eq}/lin/${id}`, stamp(up));
+  cnLog(eq, {lin: id, n: r.n, col: k, de: String(de), para: String(para), txt: opt.txt || ""});
+  if (up.fck !== undefined) cnLog(eq, {lin: id, n: r.n, col: "fck", de: "", para: String(up.fck), txt: "FCK do traço"});
+  if (!opt.noUndo) { cnV.undo.push({eq, id, k, de, para, t: Date.now()}); if (cnV.undo.length > 60) cnV.undo.shift(); }
+  return true;
+}
+function cnUndo() {
+  const u = cnV.undo.pop(); if (!u) return toast("Nada para desfazer.");
+  const r = cnS[u.eq].lin.get(u.id); if (!r) return toast("Essa concretagem não existe mais.");
+  if (u.del) { patch(`concreto/${u.eq}/lin/${u.id}`, stamp({trashAt: "", trashBy: ""})); r.trashAt = ""; cnLog(u.eq, {lin: u.id, n: r.n, col: "_del", de: "excluída", para: "restaurada", txt: "Desfez a exclusão"}); if (u.lx && isGestor) db.doc(`lixeira/${u.lx}`).update({st: "rest", endAt: nowIso(), endBy: me}).catch(() => {}); toast(`Concretagem nº ${r.n} voltou.`); cnRender(); return; }
+  if (u.add) { cnDel(u.eq, u.id, true); return; }
+  if (String(r[u.k] ?? "") !== String(u.para)) return toast("Esse valor já foi mudado de novo por alguém. Nada foi desfeito.");
+  cnSet(u.eq, u.id, u.k, u.de, {raw: true, noUndo: true, txt: "Desfez"}); toast(`Desfeito: ${CN_LBL[u.k] || u.k} da nº ${r.n}.`); cnRender();
+}
+let cnUndoEl = null;
+function cnUndoBar(msg) {
+  if (!cnUndoEl) { cnUndoEl = document.createElement("div"); cnUndoEl.className = "cn-undo"; document.body.appendChild(cnUndoEl); }
+  cnUndoEl.innerHTML = `<span>${esc(msg)}</span><button type="button" class="btn sm">Desfazer</button>`; cnUndoEl.classList.remove("hidden");
+  $("button", cnUndoEl).onclick = () => { cnUndoEl.classList.add("hidden"); cnUndo(); };
+  clearTimeout(cnUndoEl._t); cnUndoEl._t = setTimeout(() => cnUndoEl.classList.add("hidden"), 8000);
+}
+async function cnNew(eq, extra = {}) {
+  if (!canWrite) return; if (!(await cnEnsureDoc(eq))) return;
+  const all = [...cnS[eq].lin.values()], n = Math.max(0, ...all.map(r => +r.n || 0)) + 1, id = uid("c"), at = nowIso();
+  const last = cnRows(eq).slice(-1)[0] || {}, c = cnCad(eq);
+  const doc = {n, tipo: eq === "estr" ? "TORRE" : "INFRA", data: today(), conc: last.conc || c.concreteiras[0] || "", traco: "", desc: "", torre: "", local: "", vol: "", nf: "", lab: last.lab || c.labs[0] || "", fck: "",
+    r1: "", r5: "", r7: "", r28: "", r63: "", lib: "", val: "", e1d: "", e1r: "", e2d: "", e2r: "", escl: "", fvs: [], ...extra, createdBy: me, createdAt: at, updatedBy: me, updatedAt: at};
+  try { await create(`concreto/${eq}/lin/${id}`, doc); cnS[eq].lin.set(id, {id, ...doc}); cnLog(eq, {lin: id, n, col: "_new", de: "", para: "criada", txt: "Lançou a concretagem"}); cnV.undo.push({eq, id, add: true}); return id; } catch { return ""; }
+}
+async function cnDel(eq, id, silent) {
+  const r = cnS[eq].lin.get(id); if (!r || !canWrite) return;
+  const at = nowIso(), lx = uid("x");
+  patch(`concreto/${eq}/lin/${id}`, stamp({trashAt: at, trashBy: me})); r.trashAt = at;
+  db.doc(`lixeira/${lx}`).set({eq, kind: "conc", path: `concreto/${eq}/lin/${id}`, label: `Concretagem nº ${r.n} · ${cnLocalTxt(r)}`.slice(0, 200), ctx: `Concreto · ${FRENTES[eq].curto}`, pai: "", at, by: me, exp: new Date(Date.now() + TRASH_DAYS * 864e5).toISOString(), st: "lix"}).catch(() => {});
+  cnLog(eq, {lin: id, n: r.n, col: "_del", de: "", para: "excluída", txt: "Excluiu (foi para a Lixeira)"});
+  if (!silent) { cnV.undo.push({eq, id, del: true, lx}); cnUndoBar(`Concretagem nº ${r.n} excluída (está na Lixeira).`); }
+  if (cnV.sel === id) cnV.sel = "";
+  cnRender();
+}
+
+/* ---------- tela ---------- */
+function cnMode() { if (cnV.full === true) return "full"; const w = innerWidth; if (w < 760) return "cards"; if (w < 1180) return cnV.full === false || cnV.full === null ? (innerHeight > w ? "cards2" : "resumo") : "full"; return cnV.full === false ? "resumo" : "full"; }
+function renderConcreto(sub) {
+  cnBoot(); const eq = cnEq(); cnLogOn(eq);
+  if (["plan", "cad", "dia", "painel"].includes(sub)) { cnV.tab = sub; cnV.sel = cnV.tab === "plan" ? cnV.sel : ""; }
+  else if (sub) { cnV.tab = "plan"; cnV.sel = sub; }
+  else cnV.tab = "plan";
+  cnRender();
+  if (sub && !["plan", "cad", "dia", "painel"].includes(sub)) setTimeout(() => { const tr = $(`#view-concreto [data-row="${sub}"]`); if (tr) { tr.classList.add("cn-hl"); tr.scrollIntoView({block: "center"}); setTimeout(() => tr.classList.remove("cn-hl"), 3500); } }, 120);
+}
+function cnRender() {
+  const v = $("#view-concreto"); if (!v || v.classList.contains("hidden")) return;
+  const eq = cnEq(), F = FRENTES[eq], rows = cnRows(eq), sx = window.scrollX, sy = window.scrollY, gs = $(".cn-grid-wrap", v), gl = gs ? gs.scrollLeft : 0, gt = gs ? gs.scrollTop : 0;
+  const late = rows.filter(r => cnLateKs(r).length).length, getec = rows.filter(r => cnStatus(r) === "ACIONAR GETEC").length, semNf = rows.filter(cnNfLate).length;
+  const tabs = [["plan", "Planilha de controle"], ["cad", "Cadastro"], ["dia", "Diário de bordo"], ["painel", "Painel do concreto"]];
+  v.innerHTML = `${backBtn(`#eq-${eq}`, F.nome)}<div class="page-title"><div><h1>Concreto</h1><div class="sub">F.058-QUALI · Controle tecnológico do concreto · ${esc(F.nome)}${cnCad(eq).obra ? " · " + esc(cnCad(eq).obra) : ""}</div></div>
+      <div class="title-actions">${canWrite ? `<button class="btn" type="button" data-cn="imp">Importar Excel</button>` : ""}<button class="btn" type="button" data-cn="exp">Exportar Excel</button>${canWrite && cnV.tab === "plan" ? `<button class="btn primary" type="button" data-cn="new">${ui("plus")} Concretagem</button>` : ""}</div></div>
+    <div class="tabs cn-tabs" role="tablist">${tabs.map(([k, t]) => `<a role="tab" href="#concreto${k === "plan" ? "" : "-" + k}" class="${cnV.tab === k ? "on" : ""}">${t}${k === "plan" ? ` <span class="n">${rows.length}</span>` : k === "dia" ? ` <span class="n">${[...cnS[eq].dia.values()].length}</span>` : ""}</a>`).join("")}</div>
+    <div id="cn-body"></div>`;
+  v.onclick = cnClick;
+  const body = $("#cn-body", v);
+  if (!cnS[eq].got.lin && db) { body.innerHTML = `<div class="empty"><b>Carregando…</b></div>`; return; }
+  if (cnV.tab === "cad") body.innerHTML = cnCadHtml(eq);
+  else if (cnV.tab === "dia") body.innerHTML = cnDiaHtml(eq);
+  else if (cnV.tab === "painel") body.innerHTML = cnPainelHtml(eq);
+  else {
+    const m = cnMode(), f = cnV.f, q = norm(f.q).trim();
+    const V = rows.filter(r => (!f.chip || (f.chip === "lab" ? cnLateKs(r).length : f.chip === "nf" ? cnNfLate(r) : f.chip === "getec" ? cnStatus(r) === "ACIONAR GETEC" : f.chip === "imp" ? (r.imp || []).length : true))
+      && (!q || norm(`${r.n} ${r.desc} ${r.local} ${r.torre} ${r.traco} ${r.nf} ${r.conc} ${r.tipo}`).includes(q)));
+    const chips = `<div class="cn-chips">${[["lab", `${late} laboratório deve`, late, "bad"], ["nf", `${semNf} sem NF`, semNf, "warn"], ["getec", `${getec} acionar GETEC`, getec, "bad"], ["imp", `${rows.filter(r => (r.imp || []).length).length} para conferir`, rows.filter(r => (r.imp || []).length).length, "warn"]].filter(x => x[2] || f.chip === x[0]).map(([k, t, n, c]) => `<button type="button" class="chip cn-chip ${c} ${f.chip === k ? "on" : ""}" data-cnchip="${k}">${esc(t)}</button>`).join("")}${f.chip ? `<button type="button" class="chip" data-cnchip="">Todas</button>` : ""}
+      <input type="search" class="cn-q" placeholder="Buscar nº, local, traço, NF…" value="${esc(f.q)}" aria-label="Buscar concretagem">
+      ${m === "full" ? `<button type="button" class="btn sm ghost" data-cn="resumo">Planilha resumida</button>` : m === "resumo" ? `<button type="button" class="btn sm ghost" data-cn="full">${ui("table")} Ver as 30 colunas</button>` : ""}
+      ${m === "full" ? `<span class="sub cn-hint">Ctrl+Z desfaz · Enter desce</span>` : ""}</div>`;
+    const dl = `<datalist id="cn-dl-tipo">${CN_TIPOS.map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="cn-dl-sn">${CN_SN.map(x => `<option value="${x}">`).join("")}</datalist><datalist id="cn-dl-conc">${cnCad(eq).concreteiras.map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="cn-dl-lab">${cnCad(eq).labs.map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="cn-dl-traco">${cnLists(eq).traco.map(x => `<option value="${esc(x)}">`).join("")}</datalist><datalist id="cn-dl-res"><option value="NA"></datalist>`;
+    const empty = !rows.length ? `<div class="empty"><b>Nenhuma concretagem lançada</b>${canWrite ? `Toque em <b>+ Concretagem</b> para lançar a primeira, ou importe a planilha F.058 que a obra já usa.${cnCad(eq).tracos.length ? "" : " Antes, cadastre os traços em <b>Cadastro</b>, para o FCK entrar sozinho."}` : "Ainda não há concretagens nesta equipe."}</div>` : !V.length ? `<div class="empty"><b>Nada encontrado</b>Mude a busca ou o filtro.</div>` : "";
+    if (m === "full") body.innerHTML = chips + dl + (empty || cnGridHtml(eq, V));
+    else if (m === "resumo") body.innerHTML = chips + dl + `<div class="cn-split"><div>${empty || cnResumoHtml(eq, V)}</div><aside class="cn-side" id="cn-side">${cnV.sel && cnS[eq].lin.get(cnV.sel) ? cnPanelHtml(eq, cnV.sel) : `<div class="empty"><b>Escolha uma concretagem</b>Toque numa linha para lançar resultado, anexar a NF e ver o histórico.</div>`}</aside></div>`;
+    else body.innerHTML = cnV.sel && cnS[eq].lin.get(cnV.sel) ? `<div class="cn-sheet">${cnPanelHtml(eq, cnV.sel, true)}</div>` : chips + dl + (empty || `<div class="cn-cards ${m === "cards2" ? "two" : ""}">${V.slice().reverse().map(r => cnCardHtml(eq, r)).join("")}</div>`);
+    cnWire(body, eq);
+  }
+  if (cnV.tab === "cad") cnCadWire(body, eq); if (cnV.tab === "dia") cnDiaWire(body, eq);
+  const g2 = $(".cn-grid-wrap", v); if (g2) { g2.scrollLeft = gl; g2.scrollTop = gt; }
+  window.scrollTo(sx, sy); fillNames();
+}
+function cnCellTxt(eq, r, c) {
+  if (c.k === "_sat") return cnSat(r); if (c.k === "_st") return cnStatus(r);
+  if (c.k === "_e1i") return cnIdade(r, "e1d"); if (c.k === "_e2i") return cnIdade(r, "e2d");
+  if (c.res || c.k === "e1r" || c.k === "e2r" || c.k === "vol" || c.k === "fck") return cnFmtN(r[c.k]);
+  return r[c.k] ?? "";
+}
+function cnGridHtml(eq, V) {
+  const ro = !canWrite, g0 = CN_COLS.filter(c => c.g === 0).length, g1 = CN_COLS.filter(c => c.g === 1).length, g2 = CN_COLS.filter(c => c.g === 2).length;
+  const head = `<tr class="h0"><th colspan="${g0}" class="g0">NF, especificação, Volume e Observações</th><th colspan="${g1}" class="g1">Controle Tecnológico</th><th colspan="${g2}" class="g1">Parecer Técnico</th><th class="g1 cn-act" rowspan="3"></th></tr>
+    <tr class="h1">${CN_COLS.map((c, i) => c.ex ? (c.k === "e1d" ? `<th colspan="6" class="g2h">Extração</th>` : "") : `<th rowspan="2" class="${c.g === 0 ? "g0h" : c.res ? "g1r" : "g2h"}" style="min-width:${c.w}px;width:${c.w}px">${esc(c.h)}</th>`).join("")}</tr>
+    <tr class="h2">${CN_COLS.filter(c => c.ex).map(c => `<th class="g2h" style="min-width:${c.w}px;width:${c.w}px">${esc(c.h)}</th>`).join("")}</tr>`;
+  const body = V.map(r => `<tr data-row="${esc(r.id)}">${CN_COLS.map(c => {
+      const txt = cnCellTxt(eq, r, c), late = c.res && cnLate(r, c.k), na = c.res && cnIsNA(r[c.k]);
+      let cls = c.calc || c.ro ? "calc" : ""; if (late) cls += " late"; if (na) cls += " na";
+      if (c.k === "_sat" && txt === "NOK") cls += " nok"; if (c.k === "_st") cls += txt === "ACIONAR GETEC" ? " getec" : txt === "ARQUIVAR" ? " arq" : "";
+      if (c.k === "lib" && r.lib === "Não") cls += " nok";
+      if (c.k === "n") return `<td class="${cls}"><span class="cn-n">${esc(r.n)}</span>${(r.imp || []).length ? `<button type="button" class="cn-imp" data-cnimp="${esc(r.id)}" title="Conferir: veio da planilha com problema">!</button>` : ""}</td>`;
+      if (c.calc) return `<td class="${cls}">${esc(txt)}</td>`;
+      const inp = `<input ${ro ? "readonly" : ""} data-k="${c.k}" value="${esc(c.t === "d" ? String(r[c.k] || "").slice(0, 10) : txt)}" ${c.t === "d" ? 'type="date"' : c.list ? `list="cn-dl-${c.list}" autocomplete="off"` : c.res ? 'list="cn-dl-res" inputmode="decimal" autocomplete="off"' : c.t === "n" ? 'inputmode="decimal"' : ""} aria-label="${esc(c.h)} da nº ${esc(r.n)}" title="${late ? "Prazo vencido em " + fmtDate(cnDue(r, c.k)) + ": cobrar o laboratório" : ""}">`;
+      if (c.nf) return `<td class="${cls} cn-nfc">${inp}<button type="button" class="cn-clip ${r.nfDoc ? "" : cnNfLate(r) ? "bad" : "off"}" data-cnnf="${esc(r.id)}" title="${r.nfDoc ? "Ver a nota fiscal anexada" : "Anexar a nota fiscal (foto ou PDF)"}" aria-label="Nota fiscal">${ui("clip")}</button></td>`;
+      if (c.map) return `<td class="${cls} cn-mapc">${inp}${ro ? "" : `<button type="button" class="cn-mapb" data-cnmap="${esc(r.id)}" title="Escolher no mapa de trechos" aria-label="Escolher no mapa de trechos">${ui("map")}</button>`}</td>`;
+      return `<td class="${cls}">${inp}</td>`;
+    }).join("")}<td class="cn-act"><button type="button" class="btn sm ghost" data-cnopen="${esc(r.id)}" title="Detalhes, FVs ligadas, diário e histórico">${(r.fvs || []).length ? `FV ${(r.fvs || []).length} · ` : ""}Abrir</button></td></tr>`).join("");
+  return `<div class="cn-grid-wrap"><table class="cn-grid"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
+}
+function cnResumoHtml(eq, V) {
+  return `<div class="cn-grid-wrap cn-res"><table class="cn-grid"><thead><tr class="h1"><th class="g0h">Nº</th><th class="g0h">Data</th><th class="g0h">Local</th><th class="g0h">FCK</th>${CN_RES.map(x => `<th class="g1r">${x[3]}</th>`).join("")}<th class="g2h">Status</th><th class="g2h">NF</th></tr></thead><tbody>
+    ${V.slice().reverse().map(r => { const st = cnStatus(r); return `<tr data-row="${esc(r.id)}" data-cnsel="${esc(r.id)}" class="${cnV.sel === r.id ? "sel" : ""}"><td class="calc">${esc(r.n)}${(r.imp || []).length ? " <b class='cn-warn'>!</b>" : ""}</td><td>${fmtDate(r.data).slice(0, 5)}</td><td class="cn-loc">${esc(cnLocalTxt(r))}</td><td>${esc(cnFmtN(r.fck))}</td>
+      ${CN_RES.map(([k]) => `<td class="c ${cnLate(r, k) ? "late" : cnIsNA(r[k]) ? "na" : ""}">${cnLate(r, k) ? "vence" : esc(cnFmtN(r[k]) || "–")}</td>`).join("")}
+      <td class="c ${st === "ACIONAR GETEC" ? "getec" : st ? "arq" : ""}">${st === "ACIONAR GETEC" ? "GETEC" : st === "ARQUIVAR" ? "OK" : "–"}</td><td class="c"><span class="cn-clip ${r.nfDoc ? "" : cnNfLate(r) ? "bad" : "off"}">${ui("clip")}</span></td></tr>`; }).join("")}</tbody></table></div>`;
+}
+function cnCardHtml(eq, r) {
+  const ks = cnLateKs(r), st = cnStatus(r);
+  return `<button type="button" class="cn-card ${ks.length ? "late" : ""}" data-cnsel="${esc(r.id)}" data-row="${esc(r.id)}">
+    <span class="cn-c1"><span>Nº ${esc(r.n)} · ${fmtDate(r.data).slice(0, 5)} · ${esc(r.conc || "")}</span><span class="cn-clip ${r.nfDoc ? "" : cnNfLate(r) ? "bad" : "off"}">${ui("clip")} ${r.nfDoc ? "NF" : "sem NF"}</span></span>
+    <b class="cn-c2">${esc(cnLocalTxt(r))}</b><span class="cn-c3">${esc(r.traco ? "FCK " + cnFmtN(r.fck) : "Sem traço")} · ${esc(cnFmtN(r.vol) || "–")} m³ · ${esc(r.lab || "")}</span>
+    <span class="cn-ag">${CN_RES.map(([k, , , t]) => `<span class="${cnLate(r, k) ? "late" : !cnBlank(r[k]) && !cnIsNA(r[k]) ? "ok" : ""}">${t}<b>${cnLate(r, k) ? "vence" : esc(cnFmtN(r[k]) || "–")}</b></span>`).join("")}</span>
+    ${st ? `<span class="cn-c4 ${st === "ARQUIVAR" ? "ok" : "bad"}">${st === "ARQUIVAR" ? ui("check") + " Satisfatório · arquivar" : ui("warn") + " 28 d abaixo do FCK · acionar GETEC"}</span>` : ""}${(r.imp || []).length ? `<span class="cn-c4 bad">${ui("warn")} Veio da planilha com problema: conferir</span>` : ""}</button>`;
+}
+/* painel da concretagem: lançar resultado (teclado grande), NF, FVs ligadas, diário e histórico */
+function cnPanelHtml(eq, id, sheet) {
+  const r = cnS[eq].lin.get(id); if (!r) return "";
+  if (cnV.k && !CN_RES.some(x => x[0] === cnV.k)) cnV.k = "";
+  const k = cnV.k || (CN_RES.find(([x]) => cnLate(r, x)) || CN_RES.find(([x, , d]) => d && cnBlank(r[x])) || CN_RES[3])[0];
+  cnV.k = k; const val = cnV.val != null ? cnV.val : cnFmtN(r[k]), fck = cnNum(r.fck), vn = cnNum(val), ro = !canWrite;
+  const H = cnS[eq].log.filter(x => x.lin === id).slice(0, 40), D = [...cnS[eq].dia.values()].filter(d => d.lin === id).sort((a, b) => String(b.data).localeCompare(String(a.data)));
+  const fvL = (r.fvs || []).filter(fid => fvs.get(fid)).map(fid => ({id: fid, ...fvs.get(fid)}));
+  return `<div class="cn-pan" data-pan="${esc(id)}">${sheet ? `<button type="button" class="back" data-cnback>${ui("back")}<b>Voltar</b><span>Concretagens</span></button>` : ""}
+    <div class="sub">Concretagem nº ${esc(r.n)}${(r.imp || []).length ? ` · <button type="button" class="linkbtn" data-cnimp="${esc(id)}">conferir o que veio da planilha</button>` : ""}</div>
+    <h2 class="cn-pt">${esc(cnLocalTxt(r))}</h2><div class="sub">${fmtDate(r.data)} · ${esc(r.traco || "sem traço")} · FCK ${esc(cnFmtN(r.fck) || "–")} · ${esc(cnFmtN(r.vol) || "–")} m³ · ${esc(r.conc || "")} · ${esc(r.lab || "")}</div>
+    <div class="cn-lan"><div class="cn-lt">Lançar resultado</div>
+      <div class="cn-ages">${CN_RES.map(([x, , , t]) => `<button type="button" class="chip ${x === k ? "on" : ""} ${cnLate(r, x) ? "late" : ""}" data-cnk="${x}">${t}${!cnBlank(r[x]) ? `<small>${esc(cnFmtN(r[x]))}</small>` : cnLate(r, x) ? "<small>vence</small>" : ""}</button>`).join("")}</div>
+      <div class="cn-val"><b>${esc(val || "—")}</b>${val && !cnIsNA(val) ? "<span>MPa</span>" : ""}</div>
+      <div class="cn-vs ${vn !== null && fck !== null ? (vn >= fck ? "ok" : k === "r28" ? "bad" : "") : ""}">${vn !== null && fck !== null ? (vn >= fck ? `${ui("check")} Acima do FCK ${cnFmtN(fck)}` : `${k === "r28" ? ui("warn") + " Abaixo do FCK " + cnFmtN(fck) + ": vai pedir GETEC" : "Abaixo do FCK " + cnFmtN(fck) + " (normal antes dos 28 dias)"}`) : cnLate(r, k) ? `Prazo venceu em ${fmtDate(cnDue(r, k))}: cobrar o laboratório` : cnDue(r, k) ? `Prazo: ${fmtDate(cnDue(r, k))}` : ""}</div>
+      ${ro ? "" : `<div class="cn-kp">${["1", "2", "3", "4", "5", "6", "7", "8", "9", "NA", "0", ","].map(d => `<button type="button" data-cnkey="${d}">${d}</button>`).join("")}</div>
+      <div class="cn-kpa"><button type="button" class="btn" data-cnkey="⌫">Apagar</button><button type="button" class="btn" data-cnnf="${esc(id)}">${ui("cam")} ${r.nfDoc ? "Ver NF" : "Anexar NF"}</button><button type="button" class="btn primary" data-cnsave>Salvar</button></div>`}
+    </div>
+    ${ro ? "" : `<details class="cn-det"><summary>Dados da concretagem</summary><div class="cn-form">${CN_COLS.filter(c => !c.calc && !c.ro && !c.res).map(c => `<label class="fld">${esc(c.h)}<input data-pk="${c.k}" value="${esc(c.t === "d" ? String(r[c.k] || "").slice(0, 10) : cnCellTxt(eq, r, c))}" ${c.t === "d" ? 'type="date"' : c.list ? `list="cn-dl-${c.list}" autocomplete="off"` : c.t === "n" ? 'inputmode="decimal"' : ""}></label>`).join("")}</div>
+      <div class="cn-row-act"><button type="button" class="btn sm" data-cnmap="${esc(id)}">${ui("map")} Local pelo mapa de trechos</button><button type="button" class="btn sm ghost danger" data-cndel="${esc(id)}">Excluir concretagem</button></div></details>`}
+    <div class="cn-sec"><div class="cn-lt">FVs ligadas</div>${fvL.length ? fvL.map(f => `<a class="cn-fv" href="#fv-${esc(f.id)}">${esc(f.code)} · ${esc(f.local || f.title || "")}</a>`).join("") : `<div class="sub">Nenhuma FV ligada.</div>`}${ro ? "" : `<button type="button" class="btn sm" data-cnfv="${esc(id)}">Escolher FV</button>`}</div>
+    <div class="cn-sec"><div class="cn-lt">Diário de bordo</div>${D.length ? D.map(d => `<div class="cn-dia-i"><b>${fmtDate(d.data)}</b> ${esc(d.desc || "")} <span class="sub">· ${esc(d.resp || "")}</span>${(d.fotos || []).length ? ` <span class="sub">· ${(d.fotos || []).length} foto(s)</span>` : ""}</div>`).join("") : `<div class="sub">Nenhuma ocorrência.</div>`}${ro ? "" : `<button type="button" class="btn sm" data-cndianew="${esc(id)}">Registrar ocorrência</button>`}</div>
+    <div class="cn-sec"><div class="cn-lt">Histórico</div>${H.length ? H.map(cnLogLine).join("") : `<div class="sub">${cnS[eq].logOn ? "Sem registros ainda." : "Carregando…"}</div>`}</div></div>`;
+}
+function cnLogLine(x) {
+  const lbl = x.col === "_new" ? "lançou a concretagem" : x.col === "_del" ? (x.para === "restaurada" ? "desfez a exclusão" : "excluiu a concretagem") : x.col === "_imp" ? (x.txt || "importou da planilha") : x.col === "_nf" ? (x.para ? "anexou a NF" : "tirou a NF") : x.col === "_fvs" ? "mudou as FVs ligadas" : x.col === "_conf" ? "marcou como conferida" : (() => { const c = CN_COLS.find(y => y.k === x.col) || {}, f = v => cnBlank(v) ? "vazio" : c.t === "d" ? fmtDate(v) : (c.res || c.t === "n") ? cnFmtN(v) : String(v); return `${esc(CN_LBL[x.col] || x.col)}: ${esc(f(x.de))} → ${esc(f(x.para))}`; })();
+  return `<div class="cn-log">${who(x.by)} · ${x.col && !x.col.startsWith("_") ? lbl : esc(lbl)}${x.txt && !x.col.startsWith("_") ? ` <i>(${esc(x.txt)})</i>` : ""} <span class="sub">· ${fmtFull(x.at)}</span></div>`;
+}
+function cnPanelRefresh() { const eq = cnEq(), s = $("#cn-side"); if (s && cnV.sel) { s.innerHTML = cnPanelHtml(eq, cnV.sel); fillNames(); } const sh = $(".cn-sheet"); if (sh && cnV.sel) { sh.innerHTML = cnPanelHtml(eq, cnV.sel, true); fillNames(); } const md = $(".modal .cn-pan"); if (md) { md.outerHTML = cnPanelHtml(eq, md.dataset.pan); fillNames(); } }
+function cnWire(body, eq) {
+  const q = $(".cn-q", body); if (q) q.oninput = () => { cnV.f.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; cnRender(); const n = $(".cn-q"); if (n) { n.focus(); n.setSelectionRange(pos, pos); } }, 200); };
+  body.addEventListener("change", e => {
+    const inp = e.target.closest("input[data-k],input[data-pk]"); if (!inp) return;
+    const tr = inp.closest("[data-row]"), pan = inp.closest("[data-pan]"), id = tr ? tr.dataset.row : pan ? pan.dataset.pan : ""; if (!id) return;
+    const k = inp.dataset.k || inp.dataset.pk, r = cnS[eq].lin.get(id);
+    if (!cnSet(eq, id, k, inp.value)) { const c = CN_COLS.find(x => x.k === k) || {}; inp.value = c.t === "d" ? String(r[k] || "").slice(0, 10) : cnCellTxt(eq, r, c); inp.classList.add("cn-err"); setTimeout(() => inp.classList.remove("cn-err"), 1500); return; }
+    const c = CN_COLS.find(x => x.k === k) || {}; if (c.list || c.res || c.t === "n") inp.value = c.t === "d" ? inp.value : cnCellTxt(eq, cnS[eq].lin.get(id), c);
+    if (tr && tr.tagName === "TR") cnRowPaint(tr, eq, id);
+  });
+  body.addEventListener("keydown", e => {
+    const inp = e.target.closest(".cn-grid input"); if (!inp) return;
+    const td = inp.closest("td"), tr = td.parentElement, i = [...tr.children].indexOf(td);
+    const go = row => { if (!row) return; const t = row.children[i], n = t && $("input", t); if (n) { n.focus(); n.select && n.select(); } };
+    if (e.key === "Enter" || (e.key === "ArrowDown" && !inp.list)) { e.preventDefault(); inp.blur(); go(tr.nextElementSibling); }
+    else if (e.key === "ArrowUp" && !inp.list) { e.preventDefault(); inp.blur(); go(tr.previousElementSibling); }
+    else if (e.key === "Escape") { const r = cnS[eq].lin.get(tr.dataset.row), c = CN_COLS.find(x => x.k === inp.dataset.k) || {}; inp.value = c.t === "d" ? String(r[c.k] || "").slice(0, 10) : cnCellTxt(eq, r, c); inp.blur(); }
+  });
+}
+function cnRowPaint(tr, eq, id) { // recalcula as células calculadas e as cores de uma linha sem redesenhar a planilha
+  const r = cnS[eq].lin.get(id); if (!r) return; const tmp = document.createElement("tbody"); tmp.innerHTML = cnGridHtml(eq, [r]).replace(/^[\s\S]*<tbody>|<\/tbody>[\s\S]*$/g, "");
+  const nr = tmp.firstElementChild; if (!nr) return;
+  [...tr.children].forEach((td, i) => { const n = nr.children[i]; if (!n) return; td.className = n.className; const a = $("input", td); if (!a || a !== document.activeElement) { if (!a) td.innerHTML = n.innerHTML; else { const b = $("input", n); if (b && a.value !== b.value) a.value = b.value; a.title = b ? b.title : ""; const cb = $(".cn-clip", td), nb = $(".cn-clip", n); if (cb && nb) cb.className = nb.className; } } });
+}
+async function cnClick(e) {
+  const eq = cnEq(), t = e.target;
+  const b = t.closest("[data-cn]");
+  if (b) { const a = b.dataset.cn;
+    if (a === "new") { const id = await cnNew(eq); if (id) { if (cnMode() === "full") { cnRender(); setTimeout(() => { const tr = $(`#view-concreto tr[data-row="${id}"]`); if (tr) { tr.scrollIntoView({block: "center"}); const i = $('input[data-k="traco"]', tr); if (i) i.focus(); } }, 60); } else { cnV.sel = id; cnV.k = ""; cnV.val = null; cnRender(); } toast("Concretagem lançada. Preencha os dados."); } return; }
+    if (a === "full") { cnV.full = true; return cnRender(); } if (a === "resumo") { cnV.full = false; return cnRender(); }
+    if (a === "exp") return cnExport(eq); if (a === "imp") return cnImportPick(eq);
+    return; }
+  const ch = t.closest("[data-cnchip]"); if (ch) { cnV.f.chip = cnV.f.chip === ch.dataset.cnchip ? "" : ch.dataset.cnchip; return cnRender(); }
+  const se = t.closest("[data-cnsel]"); if (se && !t.closest("input,button:not([data-cnsel])")) { cnV.sel = se.dataset.cnsel; cnV.k = ""; cnV.val = null; cnRender(); if (cnMode() !== "resumo") window.scrollTo(0, 0); return; }
+  if (t.closest("[data-cnback]")) { cnV.sel = ""; cnV.val = null; return cnRender(); }
+  const op = t.closest("[data-cnopen]"); if (op) return cnModal(eq, op.dataset.cnopen);
+  const nf = t.closest("[data-cnnf]"); if (nf) return cnNf(eq, nf.dataset.cnnf);
+  const mp = t.closest("[data-cnmap]"); if (mp) return cnMap(eq, mp.dataset.cnmap);
+  const im = t.closest("[data-cnimp]"); if (im) return cnImpShow(eq, im.dataset.cnimp);
+  cnPanClick(e, eq);
+}
+function cnPanClick(e, eq) {
+  const t = e.target, pan = t.closest("[data-pan]"); if (!pan) return; const id = pan.dataset.pan, r = cnS[eq].lin.get(id); if (!r) return;
+  const kk = t.closest("[data-cnk]"); if (kk) { cnV.k = kk.dataset.cnk; cnV.val = null; return cnPanelRefresh(); }
+  const key = t.closest("[data-cnkey]"); if (key) { const d = key.dataset.cnkey, base = cnV.val != null ? cnV.val : cnFmtN(r[cnV.k]); let v = cnV.val != null ? cnV.val : "";
+    if (d === "⌫") v = cnIsNA(base) ? "" : String(base).slice(0, -1); else if (d === "NA") v = "NA"; else if (d === ",") v = cnIsNA(v) || !v ? "0," : v.includes(",") ? v : v + ","; else v = cnIsNA(v) ? d : (v + d).replace(/^0(\d)/, "$1");
+    cnV.val = v; return cnPanelRefresh(); }
+  if (t.closest("[data-cnsave]")) { const k = cnV.k, v = cnV.val != null ? cnV.val : cnFmtN(r[k]); if (cnSet(eq, id, k, v)) { const lbl = CN_RES.find(x => x[0] === k)[3]; cnV.val = null; cnV.k = ""; toast(`${lbl}: ${cnFmtN(cnS[eq].lin.get(id)[k]) || "apagado"} salvo.`); cnRender(); if ($(".modal .cn-pan")) cnPanelRefresh(); } return; }
+  const dl = t.closest("[data-cndel]"); if (dl) { const close = $(".modal-bg"); if (close && close.contains(dl)) close.remove(); cnV.sel = ""; return cnDel(eq, id); }
+  const fv = t.closest("[data-cnfv]"); if (fv) return cnFvPick(eq, id);
+  const dn = t.closest("[data-cndianew]"); if (dn) return cnDiaDialog(eq, null, id);
+  const nf = t.closest("[data-cnnf]"); if (nf) return cnNf(eq, id);
+  const mp = t.closest("[data-cnmap]"); if (mp) return cnMap(eq, id);
+  const im = t.closest("[data-cnimp]"); if (im) return cnImpShow(eq, id);
+}
+function cnModal(eq, id) {
+  modal({title: "Concretagem", wide: true, body: cnPanelHtml(eq, id), actions: [{label: "Fechar", cls: "primary", value: null}], onOpen: bg => {
+    cnV.sel = id; cnV.k = ""; cnV.val = null; $(".cn-pan", bg).outerHTML = cnPanelHtml(eq, id); fillNames();
+    bg.addEventListener("click", ev => cnPanClick(ev, eq));
+    bg.addEventListener("change", ev => { const inp = ev.target.closest("input[data-pk]"); if (!inp) return; if (!cnSet(eq, id, inp.dataset.pk, inp.value)) { const c = CN_COLS.find(x => x.k === inp.dataset.pk); inp.value = cnCellTxt(eq, cnS[eq].lin.get(id), c); } else cnRender(); });
+  }}).then(() => { cnV.sel = ""; cnV.val = null; cnRender(); });
+}
+async function cnNf(eq, id) {
+  const r = cnS[eq].lin.get(id); if (!r) return;
+  if (r.nfDoc) {
+    const a = await modal({title: `Nota fiscal · nº ${r.n}`, body: `<p style="margin:0">${esc(r.nfDoc.name || "Arquivo")} · anexada por ${who(r.nfDoc.by)} em ${fmtFull(r.nfDoc.at)}</p>`, actions: [{label: "Fechar", value: null}, ...(canWrite ? [{label: "Tirar", cls: "danger", value: "del"}, {label: "Trocar", value: "up"}] : []), {label: "Abrir", cls: "primary", value: "open"}]});
+    fillNames();
+    if (a === "open") return openBlob(r.nfDoc.id, r.nfDoc.name);
+    if (a === "del") { patch(`concreto/${eq}/lin/${id}`, stamp({nfDoc: null})); cnLog(eq, {lin: id, n: r.n, col: "_nf", de: r.nfDoc.name || "", para: ""}); r.nfDoc = null; return cnRender(); }
+    if (a !== "up") return;
+  }
+  if (!canWrite) return;
+  const inp = document.createElement("input"); inp.type = "file"; inp.accept = "image/*,application/pdf";
+  inp.onchange = async () => {
+    const f = inp.files[0]; if (!f || !assets) return;
+    if (!/^image\//.test(f.type) && f.size > 900000) return toast("PDF grande demais (máx. ~900 KB). Tire uma foto da nota.");
+    toast("Enviando a nota fiscal…");
+    try { const blob = /^image\//.test(f.type) ? await compress(f) : f, a = await assets.upload(blob), d = {id: a.id, name: f.name || "nota-fiscal", type: f.type || "", by: me, at: nowIso()};
+      patch(`concreto/${eq}/lin/${id}`, stamp({nfDoc: d})); cnLog(eq, {lin: id, n: r.n, col: "_nf", de: "", para: d.name}); r.nfDoc = d; toast("Nota fiscal anexada."); cnRender(); cnPanelRefresh();
+    } catch { toast("Não foi possível enviar a nota. Tente de novo."); }
+  };
+  inp.click();
+}
+async function cnMap(eq, id) {
+  const r = cnS[eq].lin.get(id); if (!r || !canWrite) return;
+  const parts = String(r.local || "").split(/\s*[,;+]\s*/).filter(Boolean), tr = parts.filter(p => /^trecho\s*0*\d+$/i.test(p)), outros = parts.filter(p => !/^trecho\s*0*\d+$/i.test(p));
+  const res = await trechoMapPick(tr); if (!res) return;
+  cnSet(eq, id, "local", [...outros, ...res].join(", "), {txt: "pelo mapa de trechos"}); cnRender(); cnPanelRefresh();
+}
+async function cnFvPick(eq, id) {
+  const r = cnS[eq].lin.get(id); if (!r) return; const sel = new Set(r.fvs || []);
+  const L = [...fvs.entries()].map(([fid, f]) => ({fid, ...f})).filter(f => !f.trashAt && !f.deleted && fvFrente(f) === eq).sort((a, b) => String(b.createdAt).localeCompare(String(a.createdAt)));
+  const res = await modal({title: `FVs ligadas · nº ${r.n}`, wide: true, body: `<input type="search" id="cnfv-q" placeholder="Buscar FV pelo código ou local…" style="margin-bottom:8px"><div class="cn-fvl">${L.map(f => `<label class="ck"><input type="checkbox" value="${esc(f.fid)}" ${sel.has(f.fid) ? "checked" : ""}> <b>${esc(f.code)}</b> ${esc(f.title || "")} · ${esc(f.local || "")} <span class="sub">· ${f.status === "fechada" ? "fechada" : "aberta"}</span></label>`).join("") || `<div class="sub">Nenhuma FV nesta equipe.</div>`}</div>`,
+    onOpen: bg => { $("#cnfv-q", bg).oninput = ev => { const q = norm(ev.target.value); $$(".cn-fvl label", bg).forEach(l => l.classList.toggle("hidden", !!q && !norm(l.textContent).includes(q))); }; },
+    actions: [{label: "Cancelar", value: null}, {label: "Salvar", cls: "primary", value: bg => $$(".cn-fvl input:checked", bg).map(c => c.value)}]});
+  if (!res) return;
+  patch(`concreto/${eq}/lin/${id}`, stamp({fvs: res})); cnLog(eq, {lin: id, n: r.n, col: "_fvs", de: (r.fvs || []).length + " FV", para: res.length + " FV"}); r.fvs = res; cnRender(); cnPanelRefresh();
+}
+function cnImpShow(eq, id) {
+  const r = cnS[eq].lin.get(id); if (!r) return;
+  modal({title: `Conferir · nº ${r.n}`, body: `<p class="sub" style="margin:0 0 8px">Esta linha veio da planilha com o que está abaixo. Corrija na planilha do sistema (a marcação daquela coluna some quando você muda o valor) ou marque como conferida se estiver certo.</p><ul class="cn-impl">${(r.imp || []).map(w => `<li>${esc(String(w).replace(/^[a-z0-9_]+:/, ""))}</li>`).join("")}</ul>`,
+    actions: [{label: "Fechar", value: null}, ...(canWrite ? [{label: "Marcar como conferida", cls: "primary", value: "ok"}] : [])]}).then(a => { if (a !== "ok") return; patch(`concreto/${eq}/lin/${id}`, stamp({imp: []})); cnLog(eq, {lin: id, n: r.n, col: "_conf", de: "", para: ""}); r.imp = []; cnRender(); });
+}
+
+/* ---------- cadastro (aba Dados_Entrada) ---------- */
+function cnCadHtml(eq) {
+  const c = cnCad(eq), ro = !canWrite ? "readonly" : "", MAT = ["Cimento", "Agregado Miúdo 1", "Agregado Miúdo 2", "Agregado Graúdo 1", "Aditivo 1", "Aditivo 2"], QT = [["cim", "Cimento (kg/m³)"], ["af", "Areia fina (kg/m³)"], ["ai", "Areia industrial (kg/m³)"], ["b0", "Brita 0 (kg/m³)"], ["ag", "Água (kg/m³)"], ["a1", "Aditivo 1 (g/m³)"], ["a2", "Aditivo 2 (g/m³)"]];
+  const lst = (k, t) => `<div class="cn-cad-l"><div class="cn-lt">${t}</div><div class="cn-tags">${c[k].map((x, i) => `<span class="tag">${esc(x)}${ro ? "" : `<button type="button" data-cadrm="${k}:${i}" aria-label="Tirar ${esc(x)}">✕</button>`}</span>`).join("")}</div>${ro ? "" : `<div class="cn-addl"><input data-cadnew="${k}" placeholder="Acrescentar ${k === "labs" ? "laboratório" : "concreteira"}"><button type="button" class="btn sm" data-cadadd="${k}">Acrescentar</button></div>`}</div>`;
+  return `<div class="cn-cad"><section class="panel"><h2 class="sec-h">Dados do empreendimento</h2><div class="grid2">${[["obra", "Nome da obra"], ["regional", "Regional"], ["fabrica", "Fábrica"], ["ggo", "GGO"], ["gestor", "Gestor estrutura"]].map(([k, t]) => `<label class="fld">${t}<input data-cad="${k}" value="${esc(c[k] || "")}" ${ro}></label>`).join("")}</div></section>
+    <section class="panel"><h2 class="sec-h">Cadastro do concreto (torre e infra)</h2><p class="sub" style="margin:0 0 8px">Cadastre o traço como está nos insumos do SAP (ex.: CONCRETO FCK 30 22 +/- 3CM 0). O FCK entra sozinho na planilha quando o traço é escolhido.</p>
+      <table class="cn-tt"><thead><tr><th>Traço</th><th>Código</th><th>FCK 28 d (MPa)</th><th></th></tr></thead><tbody>${c.tracos.map((t, i) => `<tr><td><input data-tr="${i}:t" value="${esc(t.t || "")}" ${ro}></td><td><input data-tr="${i}:cod" value="${esc(t.cod || "")}" ${ro}></td><td><input data-tr="${i}:fck" value="${esc(cnFmtN(t.fck))}" inputmode="decimal" ${ro}></td><td>${ro ? "" : `<button type="button" class="btn sm ghost danger" data-trrm="${i}">Tirar</button>`}</td></tr>`).join("")}</tbody></table>
+      ${ro ? "" : `<button type="button" class="btn sm" data-tradd>+ Traço</button>`}${c.tracos.length > 8 ? `<p class="sub">Na exportação, a aba Dados_Entrada da F.058 tem lugar para 8 traços; os outros vão só na planilha de controle.</p>` : ""}</section>
+    <section class="panel cn-two">${lst("concreteiras", "Concreteiras")}${lst("labs", "Laboratórios")}</section>
+    <section class="panel"><h2 class="sec-h">Informações adicionais · carta traço</h2>${(c.cartas || []).map((ct, i) => `<div class="cn-carta"><div class="cn-ch"><label class="fld">Traço<input data-ca="${i}:t" list="cn-dl-traco2" value="${esc(ct.t || "")}" ${ro}></label>${ro ? "" : `<button type="button" class="btn sm ghost danger" data-carm="${i}">Tirar carta</button>`}</div>
+        <div class="cn-qt">${QT.map(([k, t]) => `<label class="fld">${t}<input data-ca="${i}:${k}" value="${esc(cnFmtN(ct[k]))}" inputmode="decimal" ${ro}></label>`).join("")}</div>
+        <table class="cn-tt"><thead><tr><th>Material</th><th>Tipo</th><th>Fornecedor</th></tr></thead><tbody>${MAT.map((m, j) => `<tr><td>${m}</td><td><input data-cm="${i}:${j}:tipo" value="${esc(((ct.mats || [])[j] || {}).tipo || "")}" ${ro}></td><td><input data-cm="${i}:${j}:forn" value="${esc(((ct.mats || [])[j] || {}).forn || "")}" ${ro}></td></tr>`).join("")}</tbody></table></div>`).join("") || `<p class="sub">Nenhuma carta traço.</p>`}
+      ${ro ? "" : `<button type="button" class="btn sm" data-caadd>+ Carta traço</button>`}<datalist id="cn-dl-traco2">${c.tracos.map(t => `<option value="${esc(t.t)}">`).join("")}</datalist></section></div>`;
+}
+function cnCadSave(eq, cad, txt) { patch(`concreto/${eq}`, stamp({cad})); cnS[eq].cad = cad; cnLog(eq, {lin: "", col: "_cad", de: "", para: "", txt}); }
+function cnCadWire(body, eq) {
+  if (!canWrite) return;
+  const get = () => JSON.parse(JSON.stringify(cnCad(eq)));
+  body.onchange = async e => {
+    const t = e.target; if (!(await cnEnsureDoc(eq))) return; const c = get();
+    if (t.dataset.cad) { c[t.dataset.cad] = t.value.trim(); return cnCadSave(eq, c, `Cadastro: ${t.dataset.cad}`); }
+    if (t.dataset.tr) { const [i, k] = t.dataset.tr.split(":"); const tr = c.tracos[+i]; if (!tr) return; tr[k] = k === "fck" ? (cnNum(t.value) ?? "") : t.value.replace(/\s+/g, " ").trim(); return cnCadSave(eq, c, "Cadastro: traços"); }
+    if (t.dataset.ca) { const [i, k] = t.dataset.ca.split(":"); const ct = c.cartas[+i]; if (!ct) return; ct[k] = k === "t" ? t.value.trim() : (cnNum(t.value) ?? ""); return cnCadSave(eq, c, "Cadastro: carta traço"); }
+    if (t.dataset.cm) { const [i, j, k] = t.dataset.cm.split(":"); const ct = c.cartas[+i]; if (!ct) return; ct.mats = ct.mats || []; ct.mats[+j] = {...(ct.mats[+j] || {}), [k]: t.value.trim()}; return cnCadSave(eq, c, "Cadastro: materiais"); }
+  };
+  body.onclick = async e => {
+    const t = e.target; let c;
+    const need = async () => { if (!(await cnEnsureDoc(eq))) return false; c = get(); return true; };
+    if (t.closest("[data-tradd]")) { if (!(await need())) return; c.tracos.push({t: "", cod: "", fck: ""}); cnCadSave(eq, c, "Cadastro: novo traço"); cnRender(); setTimeout(() => { const L = $$('[data-tr$=":t"]'); L[L.length - 1] && L[L.length - 1].focus(); }, 30); return; }
+    const trm = t.closest("[data-trrm]"); if (trm) { if (!(await need())) return; const x = c.tracos[+trm.dataset.trrm]; if (x && x.t && cnRows(eq).some(r => r.traco === x.t) && !(await confirmBox("Tirar traço?", `Há concretagens com <b>${esc(x.t)}</b>. Elas continuam com o traço escrito, mas ele sai da lista.`, "Tirar", true))) return; c.tracos.splice(+trm.dataset.trrm, 1); cnCadSave(eq, c, "Cadastro: tirou traço"); return cnRender(); }
+    const add = t.closest("[data-cadadd]"); if (add) { if (!(await need())) return; const k = add.dataset.cadadd, i = $(`[data-cadnew="${k}"]`, body), v = (i.value || "").replace(/\s+/g, " ").trim(); if (!v) return; if (c[k].some(x => norm(x) === norm(v))) return toast("Já está na lista."); c[k] = [...c[k], v]; cnCadSave(eq, c, `Cadastro: acrescentou ${v}`); return cnRender(); }
+    const rm = t.closest("[data-cadrm]"); if (rm) { if (!(await need())) return; const [k, i] = rm.dataset.cadrm.split(":"); c[k] = c[k].filter((_, j) => j !== +i); cnCadSave(eq, c, "Cadastro: tirou da lista"); return cnRender(); }
+    if (t.closest("[data-caadd]")) { if (!(await need())) return; c.cartas = [...(c.cartas || []), {t: "", mats: []}]; cnCadSave(eq, c, "Cadastro: nova carta traço"); return cnRender(); }
+    const carm = t.closest("[data-carm]"); if (carm) { if (!(await need())) return; c.cartas.splice(+carm.dataset.carm, 1); cnCadSave(eq, c, "Cadastro: tirou carta traço"); return cnRender(); }
+  };
+  body.onkeydown = e => { const i = e.target.closest("[data-cadnew]"); if (i && e.key === "Enter") { e.preventDefault(); $(`[data-cadadd="${i.dataset.cadnew}"]`, body).click(); } };
+}
+
+/* ---------- diário de bordo ---------- */
+function cnDiaHtml(eq) {
+  const D = [...cnS[eq].dia.values()].sort((a, b) => String(b.data).localeCompare(String(a.data)) || String(b.createdAt).localeCompare(String(a.createdAt)));
+  return `<div class="cn-dia">${canWrite ? `<button type="button" class="btn primary" data-dianew>Registrar ocorrência</button>` : ""}<p class="sub">Desvios e ocorrências das concretagens, de forma sucinta. Cada ocorrência pode ficar ligada a uma concretagem e levar fotos.</p>
+    ${D.length ? `<div class="cn-dial">${D.map(d => { const r = d.lin ? cnS[eq].lin.get(d.lin) : null; return `<div class="cn-diai"><div class="cn-diad"><b>${fmtDate(d.data)}</b><span class="sub">${r ? `Concretagem nº ${esc(r.n)} · ${esc(cnLocalTxt(r))}` : "Geral do dia"}</span></div><div class="cn-diat">${esc(d.desc || "")}</div>
+      <div class="sub">${esc(d.resp || "")} · registrado por ${who(d.createdBy)}</div>${(d.fotos || []).length ? `<div class="cn-fotos">${d.fotos.map(f => `<button type="button" class="cn-foto" data-diaft="${esc(f.id)}" aria-label="Abrir foto"><img data-blob="${esc(f.id)}" alt=""></button>`).join("")}</div>` : ""}
+      ${canWrite ? `<div class="cn-diaa"><button type="button" class="btn sm ghost" data-diaed="${esc(d.id)}">Editar</button><button type="button" class="btn sm ghost danger" data-diarm="${esc(d.id)}">Excluir</button></div>` : ""}</div>`; }).join("")}</div>` : `<div class="empty"><b>Nenhuma ocorrência registrada</b>Use para anotar os desvios que aconteceram nas concretagens.</div>`}</div>`;
+}
+function cnDiaWire(body, eq) {
+  $$("img[data-blob]", body).forEach(async im => { try { im.src = await getBlob(im.dataset.blob); } catch {} });
+  body.onclick = async e => {
+    const t = e.target;
+    if (t.closest("[data-dianew]")) return cnDiaDialog(eq, null, "");
+    const ed = t.closest("[data-diaed]"); if (ed) return cnDiaDialog(eq, ed.dataset.diaed);
+    const ft = t.closest("[data-diaft]"); if (ft) return openBlob(ft.dataset.diaft, "foto.jpg");
+    const rm = t.closest("[data-diarm]"); if (rm) { if (!(await confirmBox("Excluir ocorrência?", "A ocorrência sai do diário de bordo. Isso fica registrado no histórico.", "Excluir", true))) return; const d = cnS[eq].dia.get(rm.dataset.diarm); try { await remove(`concreto/${eq}/dia/${rm.dataset.diarm}`); (d.fotos || []).forEach(f => delBlob(f.id)); cnLog(eq, {lin: d.lin || "", col: "_dia", de: d.desc || "", para: "", txt: "Excluiu ocorrência do diário"}); } catch {} }
+  };
+}
+async function cnDiaDialog(eq, did, lin) {
+  if (!canWrite) return; const d = did ? cnS[eq].dia.get(did) : {data: today(), lin: lin || "", desc: "", resp: myName(), fotos: []}; if (!d) return;
+  const rows = cnRows(eq).slice().reverse(); let fotos = [...(d.fotos || [])], novas = [];
+  const res = await modal({title: did ? "Editar ocorrência" : "Registrar ocorrência", wide: true, body: `<div class="grid2"><label class="fld">Data<input type="date" id="cd-d" value="${esc(String(d.data || today()).slice(0, 10))}"></label>
+      <label class="fld">Concretagem<select id="cd-l"><option value="">Geral do dia</option>${rows.map(r => `<option value="${esc(r.id)}" ${r.id === d.lin ? "selected" : ""}>Nº ${esc(r.n)} · ${fmtDate(r.data)} · ${esc(cnLocalTxt(r))}</option>`).join("")}</select></label>
+      <label class="fld" style="grid-column:1/-1">Descrição da ocorrência (forma sucinta)<textarea id="cd-t" rows="3" maxlength="2000">${esc(d.desc || "")}</textarea></label>
+      <label class="fld">Responsável<input id="cd-r" value="${esc(d.resp || "")}"></label><div class="fld"><span>Fotos</span><button type="button" class="btn sm" id="cd-f">${ui("cam")} Acrescentar fotos</button><div class="cn-fotos" id="cd-fl"></div></div></div>`,
+    onOpen: bg => { const draw = () => { $("#cd-fl", bg).innerHTML = [...fotos.map((f, i) => `<span class="cn-foto"><img data-blob="${esc(f.id)}" alt=""><button type="button" data-fx="o${i}" aria-label="Tirar foto">✕</button></span>`), ...novas.map((f, i) => `<span class="cn-foto"><img src="${URL.createObjectURL(f)}" alt=""><button type="button" data-fx="n${i}" aria-label="Tirar foto">✕</button></span>`)].join(""); $$("img[data-blob]", bg).forEach(async im => { try { im.src = await getBlob(im.dataset.blob); } catch {} }); };
+      $("#cd-f", bg).onclick = () => { const i = document.createElement("input"); i.type = "file"; i.accept = "image/*"; i.multiple = true; i.onchange = () => { novas = [...novas, ...i.files].slice(0, 8); draw(); }; i.click(); };
+      bg.addEventListener("click", ev => { const x = ev.target.closest("[data-fx]"); if (!x) return; const k = x.dataset.fx; if (k[0] === "o") fotos.splice(+k.slice(1), 1); else novas.splice(+k.slice(1), 1); draw(); }); draw(); },
+    actions: [{label: "Cancelar", value: null}, {label: "Salvar", cls: "primary", validate: bg => { if (!$("#cd-t", bg).value.trim()) { toast("Escreva a ocorrência."); return false; } return true; }, value: bg => ({data: $("#cd-d", bg).value || today(), lin: $("#cd-l", bg).value, desc: $("#cd-t", bg).value.trim(), resp: $("#cd-r", bg).value.trim()})}]});
+  if (!res) return;
+  if (!(await cnEnsureDoc(eq))) return;
+  if (novas.length) toast("Enviando as fotos…");
+  for (const f of novas) { try { const a = await assets.upload(await compress(f)); fotos.push({id: a.id}); } catch { toast("Uma foto não foi enviada."); } }
+  const sai = (d.fotos || []).filter(f => !fotos.some(x => x.id === f.id));
+  const doc = {...res, fotos, updatedBy: me, updatedAt: nowIso()};
+  try { if (did) { patch(`concreto/${eq}/dia/${did}`, doc); sai.forEach(f => delBlob(f.id)); } else await create(`concreto/${eq}/dia/${uid("d")}`, {...doc, createdBy: me, createdAt: nowIso()});
+    const r = res.lin ? cnS[eq].lin.get(res.lin) : null; cnLog(eq, {lin: res.lin || "", n: r ? r.n : "", col: "_dia", de: "", para: res.desc.slice(0, 200), txt: did ? "Editou ocorrência do diário" : "Registrou ocorrência no diário"}); toast("Ocorrência salva.");
+  } catch {}
+}
+
+/* ---------- painel do concreto ---------- */
+function cnBars(L, opt = {}) { // barras horizontais simples: [{t, v, c?}]
+  if (!L.length) return `<div class="sub">Sem dados.</div>`; const mx = Math.max(...L.map(x => x.v), opt.ref || 0) || 1;
+  return `<div class="cn-bars">${L.map(x => `<div class="cn-bar" title="${esc(x.t)}: ${esc(x.lbl || String(x.v))}"><span class="t">${esc(x.t)}</span><span class="b"><i style="width:${(100 * x.v / mx).toFixed(1)}%;${x.c ? "background:" + x.c : ""}"></i>${opt.ref ? `<em style="left:${(100 * opt.ref / mx).toFixed(1)}%"></em>` : ""}</span><span class="v">${esc(x.lbl || String(x.v))}</span></div>`).join("")}</div>`;
+}
+function cnPainelHtml(eq) {
+  const R = cnRows(eq), vol = r => { const n = cnNum(r.vol); return n === null ? 0 : n; }, tot = R.reduce((a, r) => a + vol(r), 0);
+  const av = R.filter(r => cnSat(r)), ok = av.filter(r => cnSat(r) === "OK").length, late = R.filter(r => cnLateKs(r).length), getec = R.filter(r => cnStatus(r) === "ACIONAR GETEC"), semNf = R.filter(cnNfLate), getecV = R.filter(r => cnSat(r) === "NOK" && !(r.lib === "Sim" && !cnBlank(r.val)));
+  const fm = n => (Math.round(n * 10) / 10).toLocaleString("pt-BR");
+  const byM = {}; R.forEach(r => { if (!r.data) return; const k = String(r.data).slice(0, 7); byM[k] = (byM[k] || 0) + vol(r); });
+  const meses = Object.keys(byM).sort().slice(-12).map(k => ({t: k.slice(5) + "/" + k.slice(2, 4), v: byM[k], lbl: fm(byM[k]) + " m³"}));
+  const grp = key => { const o = {}; R.forEach(r => { const k = (r[key] || "—").trim() || "—"; o[k] = (o[k] || 0) + vol(r); }); return Object.entries(o).sort((a, b) => b[1] - a[1]).slice(0, 10).map(([t, v]) => ({t, v, lbl: fm(v) + " m³"})); };
+  const tracos = [...new Set(R.map(r => r.traco).filter(Boolean))];
+  const curva = tracos.map(t => { const L = R.filter(r => r.traco === t), fck = cnNum((cnCad(eq).tracos.find(x => x.t === t) || {}).fck) ?? cnNum((L[0] || {}).fck);
+    return {t, fck, n: L.length, m: CN_RES.map(([k]) => { const v = L.map(r => cnIsNA(r[k]) ? null : cnNum(r[k])).filter(x => x !== null && x <= 120); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; })}; }).filter(x => x.m.some(v => v !== null));
+  const lab = {}; cnS[eq].log.filter(x => /^r(1|5|7|28|63)$/.test(x.col) && cnBlank(x.de) && !cnBlank(x.para)).forEach(x => { const r = cnS[eq].lin.get(x.lin); if (!r || !r.data) return; const due = CN_RES.find(y => y[0] === x.col)[2]; if (!due) return; const d = Math.round((Date.parse(x.at) - Date.parse(r.data)) / 864e5) - due; const k = r.lab || "—"; (lab[k] = lab[k] || []).push(d); });
+  const nokC = {}; av.forEach(r => { const k = r.conc || "—"; nokC[k] = nokC[k] || {n: 0, nok: 0}; nokC[k].n++; if (cnSat(r) === "NOK") nokC[k].nok++; });
+  const tipo = {}; R.forEach(r => { const k = r.tipo || "—"; tipo[k] = (tipo[k] || 0) + 1; });
+  const ext = R.filter(r => r.e1d || r.e2d).length, escl = R.filter(r => !cnBlank(r.escl)).length, lib = R.filter(r => r.lib === "Sim").length, libN = R.filter(r => r.lib === "Não").length;
+  const kpi = (v, t, c, href) => `<${href ? `a href="${href}"` : "div"} class="pl-kpi" style="--c:${c}"><b>${v}</b><span>${t}</span></${href ? "a" : "div"}>`;
+  const svgC = c => { const W = 300, H = 120, X = i => 20 + i * 66, mx = Math.max(c.fck || 0, ...c.m.filter(v => v !== null)) * 1.15 || 1, Y = v => H - 16 - (v / mx) * (H - 30), pts = c.m.map((v, i) => v === null ? null : [X(i), Y(v)]).filter(Boolean);
+    return `<svg viewBox="0 0 ${W} ${H}" class="cn-svg" role="img" aria-label="Resistência média do traço ${esc(c.t)}">${c.fck ? `<line x1="10" x2="${W - 6}" y1="${Y(c.fck)}" y2="${Y(c.fck)}" class="fckl"/><text x="${W - 8}" y="${Y(c.fck) - 4}" text-anchor="end" class="fckt">FCK ${cnFmtN(c.fck)}</text>` : ""}<polyline points="${pts.map(p => p.join(",")).join(" ")}" class="ln"/>${c.m.map((v, i) => v === null ? "" : `<circle cx="${X(i)}" cy="${Y(v)}" r="4" class="pt"><title>${CN_RES[i][3]}: ${cnFmtN(v)} MPa</title></circle><text x="${X(i)}" y="${Y(v) - 8}" text-anchor="middle" class="vt">${cnFmtN(Math.round(v * 10) / 10)}</text>`).join("")}${CN_RES.map((x, i) => `<text x="${X(i)}" y="${H - 2}" text-anchor="middle" class="at">${x[3]}</text>`).join("")}</svg>`; };
+  return `<div class="cn-pn"><div class="pl-kpis">${kpi(R.length, "concretagens", "#44546a")}${kpi(fm(tot) + " m³", "volume concretado", "#003e62")}${kpi(av.length ? Math.round(100 * ok / av.length) + "%" : "—", `lotes OK (${ok} de ${av.length} com 28 d)`, "#2e7d32")}${kpi(late.length, "laboratório deve", "#c4170f", "#concreto")}${kpi(getec.length, "acionar GETEC", "#c4170f", "#concreto")}${kpi(semNf.length, "NF sem anexo", "#e0a800", "#concreto")}</div>
+    <div class="cn-pg">
+      <section class="panel"><h2 class="sec-h">Volume por mês</h2>${cnBars(meses)}</section>
+      <section class="panel"><h2 class="sec-h">Volume por traço</h2>${cnBars(grp("traco"))}</section>
+      <section class="panel"><h2 class="sec-h">Volume por local</h2>${cnBars(grp("desc"))}</section>
+      <section class="panel cn-wide"><h2 class="sec-h">Resistência média por idade (linha vermelha: FCK)</h2>${curva.length ? `<div class="cn-cvs">${curva.slice(0, 8).map(c => `<div class="cn-cv"><div class="sub"><b>${esc(c.t)}</b> · ${c.n} concretagem(ns)</div>${svgC(c)}</div>`).join("")}</div>` : `<div class="sub">Sem resultados ainda.</div>`}</section>
+      <section class="panel"><h2 class="sec-h">Laboratório: atraso para mandar resultado</h2>${Object.keys(lab).length ? cnBars(Object.entries(lab).map(([t, L]) => { const m = L.reduce((a, b) => a + b, 0) / L.length; return {t, v: Math.max(0, m), lbl: `${m > 0 ? fm(m) + " dia(s) depois do prazo" : "no prazo"} · ${L.length} resultado(s)`, c: m > 2 ? "#c4170f" : "#2e7d32"}; })) : `<div class="sub">Os dias de atraso aparecem conforme os resultados forem lançados no sistema.</div>`}<div class="sub" style="margin-top:6px">Agora: ${late.length} concretagem(ns) com resultado vencido.</div></section>
+      <section class="panel"><h2 class="sec-h">Concreteira: resultados abaixo do FCK (28 d)</h2>${cnBars(Object.entries(nokC).map(([t, x]) => ({t, v: x.nok, lbl: `${x.nok} de ${x.n}`, c: x.nok ? "#c4170f" : "#2e7d32"})))}</section>
+      <section class="panel"><h2 class="sec-h">Pendências</h2><ul class="cn-pl"><li><b>${late.length}</b> com resultado vencido no laboratório</li><li><b>${getecV.length}</b> abaixo do FCK sem validação do GETEC/projetista</li><li><b>${semNf.length}</b> sem a nota fiscal anexada há mais de 2 dias</li><li><b>${R.filter(r => (r.imp || []).length).length}</b> vindas da planilha para conferir</li></ul></section>
+      <section class="panel"><h2 class="sec-h">Outros dados da planilha</h2><ul class="cn-pl">${Object.entries(tipo).map(([t, n]) => `<li><b>${n}</b> ${esc(t)}</li>`).join("")}<li><b>${lib}</b> liberadas pelo projetista${libN ? ` · <b>${libN}</b> não liberadas` : ""}</li><li><b>${ext}</b> com extração · <b>${escl}</b> com esclerometria</li><li><b>${R.filter(r => !cnBlank(r.r63)).length}</b> com resultado de 63 dias</li></ul></section>
+    </div></div>`;
+}
+
+/* ---------- pendências e sino ---------- */
+function cnPendItems(eq) {
+  if (!CN_EQ.includes(eq) || !cnS[eq] || !cnS[eq].got.lin) return [];
+  const out = [];
+  cnRows(eq).forEach(r => {
+    const mine = r.createdBy === me, base = {fv: "", code: `Concreto nº ${r.n}`, local: cnLocalTxt(r), titulo: "", folder: "", cat: "", href: `#concreto-${r.id}`, quando: r.data};
+    cnLateKs(r).forEach(k => { const due = cnDue(r, k), d = cnDays(due); out.push({...base, k: `conc_lab:${eq}:${r.id}:${k}`, tipo: "conc_lab", txt: `Laboratório (${r.lab || "—"}) deve o resultado de ${CN_RES.find(x => x[0] === k)[3]}: venceu em ${fmtDate(due)}`, quando: due, urg: d > 7 ? "alta" : "media", env: mine ? "lancou" : isGestor ? "gestor_c" : ""}); });
+    if (cnStatus(r) === "ACIONAR GETEC") out.push({...base, k: `conc_getec:${eq}:${r.id}`, tipo: "conc_getec", txt: `28 dias (${cnFmtN(r.r28)} MPa) abaixo do FCK ${cnFmtN(r.fck)}: acionar o GETEC e registrar a liberação`, urg: "alta", env: mine ? "lancou" : isGestor ? "gestor_c" : ""});
+    if (cnNfLate(r)) out.push({...base, k: `conc_nf:${eq}:${r.id}`, tipo: "conc_nf", txt: `Nota fiscal${r.nf ? " " + r.nf : ""} sem anexo`, quando: r.createdAt, urg: "baixa", env: mine ? "lancou" : ""});
+  });
+  return out;
+}
+const cnMine = () => CN_EQ.flatMap(eq => cnPendItems(eq)).filter(x => x.env);
+function cnNtfHtml() {
+  const L = cnMine(); if (!L.length) return "";
+  return `<div class="ntf-sec">Concreto</div>${L.slice(0, 6).map(x => `<div class="ntf-i nova"><span class="ntf-u" style="--c:${x.urg === "alta" ? "#c4170f" : x.urg === "media" ? "#e0a800" : "#2e7d32"}">${x.tipo === "conc_nf" ? "NF" : x.tipo === "conc_getec" ? "GETEC" : "Lab."}</span><a class="ntf-b" href="${esc(x.href)}" data-nmsg><b>${esc(x.code)}</b> ${esc(x.txt)}</a></div>`).join("")}${L.length > 6 ? `<div class="ntf-i"><a class="ntf-b" href="#pend" data-nmsg>Mais ${L.length - 6} cobrança(s) do concreto em Pendências</a></div>` : ""}`;
+}
+
+/* ---------- quadro do concreto dentro da FV ---------- */
+function cnFvBox(fv) {
+  const box = $("#b-conc"); if (!box) return; const id = cur && cur.id; if (!id) return;
+  const L = CN_EQ.flatMap(eq => cnRows(eq).filter(r => (r.fvs || []).includes(id)).map(r => ({eq, r})));
+  box.innerHTML = L.length ? `<div class="cn-fvbox"><b>${ui("box")} Concreto</b>${L.map(({r}) => { const st = cnStatus(r); return `<a href="#concreto-${esc(r.id)}">Nº ${esc(r.n)} · ${fmtDate(r.data)} · ${esc(cnLocalTxt(r))} · ${CN_RES.filter(([k]) => !cnBlank(r[k])).map(([k, , , t]) => `${t} ${esc(cnFmtN(r[k]))}`).join(" · ") || "sem resultados"}${st ? ` · <span class="${st === "ARQUIVAR" ? "ok" : "bad"}">${st === "ARQUIVAR" ? "satisfatório" : "acionar GETEC"}</span>` : ""}${cnLateKs(r).length ? ` · <span class="bad">laboratório deve</span>` : ""}</a>`; }).join("")}</div>` : "";
+}
+
+/* ---------- Excel: ler e montar no modelo F.058 ---------- */
+async function cnUnzipAll(buf) {
+  const u8 = new Uint8Array(buf), dv = new DataView(buf), out = new Map(), td = new TextDecoder();
+  let eocd = -1; for (let i = u8.length - 22; i >= Math.max(0, u8.length - 70000); i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("zip");
+  const n = dv.getUint16(eocd + 10, true); let p = dv.getUint32(eocd + 16, true);
+  for (let i = 0; i < n; i++) {
+    if (dv.getUint32(p, true) !== 0x02014b50) break;
+    const meth = dv.getUint16(p + 10, true), csz = dv.getUint32(p + 20, true), nl = dv.getUint16(p + 28, true), xl = dv.getUint16(p + 30, true), cl = dv.getUint16(p + 32, true), lo = dv.getUint32(p + 42, true);
+    const name = td.decode(u8.subarray(p + 46, p + 46 + nl)); p += 46 + nl + xl + cl; if (name.endsWith("/")) continue;
+    const ln = dv.getUint16(lo + 26, true), lx = dv.getUint16(lo + 28, true), data = u8.subarray(lo + 30 + ln + lx, lo + 30 + ln + lx + csz);
+    if (meth === 0) out.set(name, data.slice());
+    else if (meth === 8) { const s = new Blob([data]).stream().pipeThrough(new DecompressionStream("deflate-raw")); out.set(name, new Uint8Array(await new Response(s).arrayBuffer())); }
+  }
+  return out;
+}
+async function cnReadBook(buf) { // {nomeDaAba: {"A8": valor, ...}} com datas como {date}, erros como {err}
+  const z = await cnUnzipAll(buf), td = new TextDecoder(), T = n => z.has(n) ? td.decode(z.get(n)) : "";
+  const wb = T("xl/workbook.xml"), rels = T("xl/_rels/workbook.xml.rels"), tgt = {};
+  [...rels.matchAll(/<Relationship\b[^>]*>/g)].forEach(m => { const id = (m[0].match(/Id="([^"]*)"/) || [])[1], t = (m[0].match(/Target="([^"]*)"/) || [])[1]; if (id) tgt[id] = t; });
+  const ss = []; for (const x of T("xl/sharedStrings.xml").matchAll(/<si>([\s\S]*?)<\/si>/g)) ss.push(plXmlTxt((x[1].match(/<t[^>]*>[\s\S]*?<\/t>/g) || []).join("")));
+  const sty = T("xl/styles.xml"), custom = {}; [...sty.matchAll(/<numFmt\b[^>]*numFmtId="(\d+)"[^>]*formatCode="([^"]*)"/g)].forEach(x => custom[x[1]] = x[2]);
+  const xfs = ((sty.match(/<cellXfs[\s\S]*?<\/cellXfs>/) || [""])[0].match(/<xf\b[^>]*>/g) || []).map(x => +((x.match(/numFmtId="(\d+)"/) || [0, 0])[1]));
+  const isDate = id => (id >= 14 && id <= 22) || (id >= 45 && id <= 47) || (custom[id] && /[dy]/i.test(custom[id].replace(/"[^"]*"/g, "").replace(/\[[^\]]*\]/g, "")));
+  const out = {};
+  for (const tag of wb.match(/<sheet\b[^>]*>/g) || []) {
+    const name = plXmlTxt((tag.match(/name="([^"]*)"/) || [])[1] || ""), rid = (tag.match(/r:id="([^"]*)"/) || [])[1], path = "xl/" + String(tgt[rid] || "").replace(/^\/?xl\//, "").replace(/^\//, "");
+    const xml = T(path); if (!xml) continue; const cells = {};
+    for (const c of xml.matchAll(/<c\b([^>]*?)(?:\/>|>([\s\S]*?)<\/c>)/g)) {
+      const a = c[1], inner = c[2] || "", ref = (a.match(/\br="([A-Z]+\d+)"/) || [])[1]; if (!ref) continue;
+      const t = (a.match(/\bt="([^"]+)"/) || [])[1] || "", s = +((a.match(/\bs="(\d+)"/) || [0, 0])[1]); let v = (inner.match(/<v>([\s\S]*?)<\/v>/) || [])[1];
+      if (t === "e") { cells[ref] = {err: v || "#ERRO"}; continue; }
+      if (t === "s") v = v != null ? ss[+v] : ""; else if (t === "inlineStr") v = plXmlTxt((inner.match(/<is>([\s\S]*?)<\/is>/) || ["", ""])[1]); else if (v != null) { v = plXmlTxt(v); if (t !== "str" && t !== "b" && v !== "" && isFinite(+v)) { v = +v; if (isDate(xfs[s]) && v > 20000 && v < 80000) v = {date: v}; } }
+      if (/#REF!/.test(inner)) cells[ref + "_f"] = 1;
+      if (v == null || v === "") continue; cells[ref] = v;
+    }
+    out[name] = cells;
+  }
+  return out;
+}
+function cnImportPick(eq) {
+  if (!canWrite) return; const inp = document.createElement("input"); inp.type = "file"; inp.accept = ".xlsx,.xlsm";
+  inp.onchange = async () => { const f = inp.files[0]; if (!f) return; if (/\.xls$/i.test(f.name)) return toast("Arquivo .xls antigo: abra no Excel e salve como .xlsx.");
+    try { const bk = await cnReadBook(await f.arrayBuffer()); cnImport(eq, bk, f.name); } catch (e) { toast("Não consegui ler essa planilha. Confira se é a F.058 em .xlsx."); } };
+  inp.click();
+}
+function cnParseF058(bk, eq) {
+  const sheetBy = re => Object.keys(bk).find(n => re.test(norm(n)));
+  const C = bk[sheetBy(/controle/)] || null, DE = bk[sheetBy(/dados/)] || {}, DB = bk[sheetBy(/diario/)] || {};
+  if (!C) return null;
+  const S = v => v == null ? "" : typeof v === "object" ? (v.date ? plSerialIso(v.date) : "") : String(v).replace(/\s+/g, " ").trim();
+  const D = v => v && typeof v === "object" && v.date ? plSerialIso(v.date) : typeof v === "number" && v > 20000 && v < 80000 ? plSerialIso(v) : /^\d{2}\/\d{2}\/\d{4}$/.test(S(v)) ? S(v).split("/").reverse().join("-") : "";
+  const cad = {obra: S(DE.C8), regional: S(DE.C10), fabrica: S(DE.F10), ggo: S(DE.C12), gestor: S(DE.C14), tracos: [], cartas: []};
+  for (let r = 9; r <= 40; r++) { const t = S(DE["I" + r]); if (!t || /^tra[cç]o$/i.test(t)) { if (r > 16) break; continue; } cad.tracos.push({t, cod: S(DE["J" + r]), fck: cnNum(DE["K" + r]) ?? ""}); }
+  for (let b = 20; b <= 200; b += 14) { const t = S(DE["C" + b]); if (!t) { if (b > 62) break; continue; } const q = ["B", "C", "D", "E", "F", "G", "H"].map(c => cnNum(DE[c + (b + 2)]) ?? ""); cad.cartas.push({t, cim: q[0], af: q[1], ai: q[2], b0: q[3], ag: q[4], a1: q[5], a2: q[6], mats: [0, 1, 2, 3, 4, 5].map(i => ({tipo: S(DE["C" + (b + 6 + i)]), forn: S(DE["F" + (b + 6 + i)])}))}); }
+  const cur0 = cnCad(eq), conc = [...cur0.concreteiras], labs = [...cur0.labs], tr = [...cur0.tracos];
+  cad.tracos.forEach(t => { if (!tr.some(x => norm(x.t) === norm(t.t))) tr.push(t); });
+  const pick = (L, v) => L.find(x => norm(x).replace(/\s+/g, "") === norm(v).replace(/\s+/g, ""));
+  const rows = [], maxR = Math.max(0, ...Object.keys(C).map(k => +(k.match(/^[A-Z]+(\d+)$/) || [0, 0])[1]));
+  // traços usados na planilha que não estão no Dados_Entrada entram no cadastro com o FCK mais comum nas linhas
+  const usados = {}; for (let i = 8; i <= maxR; i++) { const t = S(C["E" + i]); if (!t) continue; const f = cnNum(C["L" + i]); (usados[t] = usados[t] || {})[f ?? ""] = ((usados[t] || {})[f ?? ""] || 0) + 1; }
+  Object.entries(usados).forEach(([t, fs]) => { if (tr.some(x => norm(x.t).replace(/\s+/g, "") === norm(t).replace(/\s+/g, ""))) return; const f = Object.entries(fs).sort((a, b) => b[1] - a[1])[0][0]; const m = /FCK\s*(\d+)/i.exec(t); tr.push({t, cod: "", fck: m ? +m[1] : (f === "" ? "" : +f)}); });
+  for (let i = 8; i <= maxR; i++) {
+    const g = c => C[c + i]; if (!["B", "C", "E", "F", "H", "J"].some(c => !cnBlank(S(g(c))))) continue;
+    const w = [], resv = c => { const v = g(c); if (v == null || v === "") return ""; if (typeof v === "object") return ""; if (cnIsNA(v)) return "NA"; const n = cnNum(v); return n === null ? String(v) : n; };
+    const r = {n: cnNum(g("A")) ?? "", tipo: S(g("B")).toUpperCase(), data: D(g("C")), conc: S(g("D")), traco: S(g("E")), desc: S(g("F")), torre: S(g("G")), local: S(g("H")), vol: resv("I"), nf: S(g("J")), lab: S(g("K")), fck: cnNum(g("L")) ?? "",
+      r1: resv("M"), r5: resv("O"), r7: resv("Q"), r28: resv("S"), r63: resv("U"), lib: S(g("X")), val: S(g("Y")) || D(g("Y")), e1d: D(g("Z")), e1r: resv("AB"), e2d: D(g("AC")), e2r: resv("AE"), escl: S(g("AF"))};
+    if (r.val && /^\d{4}-\d{2}-\d{2}$/.test(r.val)) r.val = fmtDate(r.val);
+    if (r.tipo && !CN_TIPOS.includes(r.tipo)) w.push(`tipo:Torre ou Infra "${r.tipo}" fora da lista`);
+    if (!r.data) w.push("data:Sem data de concretagem");
+    if (r.conc) { const h = pick(conc, r.conc); if (h) r.conc = h; else w.push(`conc:Concreteira "${r.conc}" não está na lista do Cadastro`); }
+    if (r.lab) { const h = pick(labs, r.lab); if (h) r.lab = h; else w.push(`lab:Laboratório "${r.lab}" não está na lista do Cadastro`); }
+    if (r.traco) { const h = tr.find(x => norm(x.t).replace(/\s+/g, "") === norm(r.traco).replace(/\s+/g, "")); if (h) { r.traco = h.t; if (h.fck !== "" && r.fck !== "" && cnNum(h.fck) !== r.fck) w.push(`fck:FCK ${cnFmtN(r.fck)} diferente do traço (FCK ${cnFmtN(h.fck)})`); if (r.fck === "" && h.fck !== "") r.fck = cnNum(h.fck); } else w.push(`traco:Traço "${r.traco}" não está no Cadastro`); }
+    CN_RES.forEach(([k, , , t]) => { const v = r[k]; if (typeof v === "number" && v > 120) w.push(`${k}:${t} = ${cnFmtN(v)} MPa (valor estranho, ex.: ${cnFmtN(v / 10)}?)`); else if (typeof v === "string" && v && v !== "NA") w.push(`${k}:${t} com texto "${v}"`); });
+    if (["N", "P", "R", "T", "V", "W", "L", "AA", "AD"].some(c => C[c + i + "_f"] || (C[c + i] && C[c + i].err))) w.push("_f:Fórmula quebrada nesta linha da planilha (#REF!): o sistema calcula sozinho");
+    if (r.r28 === "NA") w.push("r28:28 dias como NA: sem satisfatório/status");
+    r.imp = w; r._row = i; rows.push(r);
+  }
+  const dia = []; for (let i = 5; i <= 2000; i++) { const t = S(DB["D" + i]); if (!t) { if (i > 40 && !DB["D" + (i + 1)]) break; continue; } dia.push({data: D(DB["B" + i]) || S(DB["B" + i]), desc: t, resp: S(DB["Y" + i])}); }
+  return {cad, tracos: tr, rows, dia};
+}
+async function cnImport(eq, bk, fname) {
+  const P = cnParseF058(bk, eq); if (!P) return toast("Não encontrei a aba Controle da F.058 nessa planilha.");
+  if (!P.rows.length) return toast("A aba Controle não tem concretagens.");
+  const have = new Map(cnRows(eq).map(r => [r.n, r])), upd = P.rows.filter(r => r.n !== "" && have.has(r.n)).length, warnN = P.rows.filter(r => r.imp.length).length;
+  const sample = P.rows.filter(r => r.imp.length).slice(0, 12);
+  const res = await modal({title: "Importar planilha F.058", wide: true, body: `<p style="margin:0 0 8px"><b>${esc(fname)}</b>${P.cad.obra ? " · " + esc(P.cad.obra) : ""}</p>
+      <ul class="cn-pl"><li><b>${P.rows.length}</b> concretagens${upd ? ` (<b>${upd}</b> já existem com o mesmo nº e serão atualizadas)` : ""}</li><li><b>${P.tracos.length}</b> traços no cadastro (${P.cad.tracos.length} da aba Dados_Entrada${P.tracos.length - P.cad.tracos.length - cnCad(eq).tracos.filter(t => !P.cad.tracos.some(x => norm(x.t) === norm(t.t))).length > 0 ? ", os outros usados nas linhas" : ""}) e <b>${P.cad.cartas.length}</b> carta(s) traço</li><li><b>${P.dia.length}</b> ocorrência(s) do diário de bordo</li><li><b>${warnN}</b> linha(s) com algo para conferir: entram marcadas com <b>!</b></li></ul>
+      ${sample.length ? `<div class="cn-impbox">${sample.map(r => `<div><b>Nº ${esc(r.n)}</b> (linha ${r._row}): ${esc(r.imp.map(w => w.replace(/^[a-z0-9_]+:/, "")).join("; "))}</div>`).join("")}${warnN > sample.length ? `<div class="sub">… e mais ${warnN - sample.length}.</div>` : ""}</div>` : ""}
+      <label class="ck" style="margin-top:8px"><input type="checkbox" id="ci-cad" checked> Atualizar o Cadastro com os dados da obra, traços e carta traço da planilha</label>`,
+    actions: [{label: "Cancelar", value: null}, {label: `Importar ${P.rows.length}`, cls: "primary", value: bg => ({cad: $("#ci-cad", bg).checked})}]});
+  if (!res) return;
+  if (!(await cnEnsureDoc(eq))) return;
+  const stop = toastHold("Importando… não feche a página."); let done = 0, maxN = Math.max(0, ...[...cnS[eq].lin.values()].map(r => +r.n || 0));
+  try {
+    if (res.cad) { const c = JSON.parse(JSON.stringify(cnCad(eq))); ["obra", "regional", "fabrica", "ggo", "gestor"].forEach(k => { if (P.cad[k]) c[k] = P.cad[k]; }); c.tracos = P.tracos; if (P.cad.cartas.length) c.cartas = P.cad.cartas; cnCadSave(eq, c, "Cadastro importado da planilha"); }
+    const at = nowIso(), jobs = P.rows.map(r => async () => {
+      const {_row, ...d} = r; const ex = d.n !== "" ? have.get(d.n) : null;
+      if (d.n === "") d.n = ++maxN;
+      if (ex) { await db.doc(`concreto/${eq}/lin/${ex.id}`).update(cleanData({...d, updatedBy: me, updatedAt: at})); }
+      else await db.doc(`concreto/${eq}/lin/${uid("c")}`).set(cleanData({...d, fvs: [], createdBy: me, createdAt: at, updatedBy: me, updatedAt: at, origem: "planilha"}));
+      done++;
+    });
+    for (let i = 0; i < jobs.length; i += 25) await Promise.all(jobs.slice(i, i + 25).map(j => j().catch(() => {})));
+    for (const d of P.dia) await db.doc(`concreto/${eq}/dia/${uid("d")}`).set({...d, lin: "", fotos: [], createdBy: me, createdAt: at, updatedBy: me, updatedAt: at}).catch(() => {});
+    cnLog(eq, {lin: "", col: "_imp", de: "", para: String(done), txt: `Importou ${done} concretagem(ns) de ${fname}`});
+  } finally { stop(); }
+  toast(done === P.rows.length ? `Importação concluída: ${done} concretagens.` : `Importadas ${done} de ${P.rows.length}. Rode de novo para completar.`);
+}
+async function cnExport(eq) {
+  const dl = await claude.use("downloads"); if (!dl) return toast("Este navegador não permite baixar arquivos daqui.");
+  const stop = toastHold("Montando a planilha F.058…");
+  try {
+    const resp = await fetch("f058-modelo.xlsx", {cache: "no-cache"}); if (!resp.ok) throw new Error("modelo");
+    const z = await cnUnzipAll(await resp.arrayBuffer()), td = new TextDecoder(), get = n => td.decode(z.get(n)), xe = s => String(s ?? "").replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F]/g, "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+    const ser = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? Math.round(Date.UTC(+m[1], +m[2] - 1, +m[3]) / 864e5 + 25569) : null; };
+    const cell = (ref, s, v, f) => { if (f) return `<c r="${ref}" s="${s}"><f>${xe(f)}</f></c>`; if (v === null || v === undefined || v === "") return `<c r="${ref}" s="${s}"/>`; if (typeof v === "number") return `<c r="${ref}" s="${s}"><v>${v}</v></c>`; return `<c r="${ref}" s="${s}" t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`; };
+    const ST = {A: 10, B: 10, C: 11, D: 12, E: 13, F: 13, G: 13, H: 12, I: 53, J: 15, K: 15, L: 42, M: 14, N: 15, O: 14, P: 15, Q: 14, R: 15, S: 57, T: 16, U: 15, V: 43, W: 43, X: 50, Y: 18, Z: 139, AA: 140, AB: 57, AC: 139, AD: 140, AE: 57, AF: 57};
+    const R = cnRows(eq), c = cnCad(eq), nv = v => cnIsNA(v) ? "NA" : cnBlank(v) ? "" : (cnNum(v) ?? String(v));
+    const rowsXml = R.map((r, i) => { const n = 8 + i, x = (col, v, f) => cell(col + n, ST[col], v, f);
+      return `<row r="${n}">${[x("A", +r.n || i + 1), x("B", r.tipo || ""), x("C", ser(r.data)), x("D", r.conc || ""), x("E", r.traco || ""), x("F", r.desc || ""), x("G", r.torre || ""), x("H", r.local || ""), x("I", nv(r.vol)), x("J", cnNum(r.nf) !== null && /^\d+$/.test(String(r.nf).trim()) ? +r.nf : r.nf || ""), x("K", r.lab || ""), x("L", cnNum(r.fck) ?? ""),
+        x("M", nv(r.r1)), x("N", null, `IF(C${n}="","",IF(AND((C${n}+2)<=$L$4,M${n}=""),1,0))`), x("O", nv(r.r5)), x("P", null, `IF(C${n}="","",IF(AND((C${n}+7)<=$L$4,O${n}=""),1,0))`), x("Q", nv(r.r7)), x("R", null, `IF(C${n}="","",IF(AND((C${n}+8)<=$L$4,Q${n}=""),1,0))`), x("S", nv(r.r28)), x("T", null, `IF(C${n}="","",IF(AND((C${n}+28)<=$L$4,S${n}=""),1,0))`), x("U", nv(r.r63)),
+        x("V", null, `IF(E${n}="","",IF(OR(S${n}="",S${n}="NA"),"",IF(MAX(M${n},O${n},S${n},U${n})>=L${n},"OK","NOK")))`), x("W", null, `IF(V${n}="","",IF(V${n}="OK","ARQUIVAR",IF(AND(X${n}="Sim",Y${n}<>""),"ARQUIVAR","ACIONAR GETEC")))`), x("X", r.lib || ""), x("Y", r.val || ""),
+        x("Z", ser(r.e1d)), x("AA", null, `IF(Z${n}="","",Z${n}-C${n})`), x("AB", nv(r.e1r)), x("AC", ser(r.e2d)), x("AD", null, `IF(AC${n}="","",AC${n}-C${n})`), x("AE", nv(r.e2r)), x("AF", nv(r.escl))].join("")}</row>`; }).join("");
+    const last = Math.max(1001, 7 + R.length);
+    let s3 = get("xl/worksheets/sheet3.xml").replace("<!--LINHAS-->", rowsXml).replace(/\{N\}/g, String(last)).replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="A1:AF${7 + Math.max(1, R.length)}"/>`);
+    let s2 = get("xl/worksheets/sheet2.xml");
+    const set = (ref, v) => { s2 = s2.replace(new RegExp(`<c r="${ref}"( s="\\d+")?[^>]*?(\\/>|>[\\s\\S]*?<\\/c>)`), (m, s) => { const st = s ? +s.match(/\d+/)[0] : 0; return cell(ref, st, v); }); };
+    [["C8", c.obra], ["C10", c.regional], ["F10", c.fabrica], ["C12", c.ggo], ["C14", c.gestor]].forEach(([r, v]) => set(r, v || ""));
+    c.tracos.slice(0, 8).forEach((t, i) => { set("I" + (9 + i), t.t || ""); set("J" + (9 + i), t.cod || ""); set("K" + (9 + i), cnNum(t.fck) ?? ""); });
+    (c.cartas || []).slice(0, 4).forEach((ct, i) => { const b = 20 + i * 14; set("C" + b, ct.t || ""); ["cim", "af", "ai", "b0", "ag", "a1", "a2"].forEach((k, j) => set("BCDEFGH"[j] + (b + 2), cnNum(ct[k]) ?? "")); (ct.mats || []).slice(0, 6).forEach((m, j) => { set("C" + (b + 6 + j), (m || {}).tipo || ""); set("F" + (b + 6 + j), (m || {}).forn || ""); }); });
+    const D = [...cnS[eq].dia.values()].sort((a, b) => String(a.data).localeCompare(String(b.data)));
+    let s4 = get("xl/worksheets/sheet4.xml"); const dr = D.map((d, i) => { const n = 5 + i, rr = d.lin ? cnS[eq].lin.get(d.lin) : null; return `<row r="${n}">${cell("B" + n, 110, fmtDate(d.data))}${cell("C" + n, 110, "")}${cell("D" + n, 110, (rr ? `Nº ${rr.n} · ${cnLocalTxt(rr)}: ` : "") + (d.desc || ""))}${"EFGHIJKLMNOPQRSTUVWX".split("").map(col => cell(col + n, 110, "")).join("")}${cell("Y" + n, 48, d.resp || "")}</row>`; }).join("");
+    const mc = (s4.match(/<mergeCell /g) || []).length + D.length * 2;
+    s4 = s4.replace("<!--LINHAS-->", dr).replace("<!--MERGES-->", D.map((_, i) => `<mergeCell ref="B${5 + i}:C${5 + i}"/><mergeCell ref="D${5 + i}:X${5 + i}"/>`).join("")).replace("{MC}", String(mc)).replace(/<dimension ref="[^"]*"\/>/, `<dimension ref="B1:Y${4 + Math.max(1, D.length)}"/>`);
+    const enc = new TextEncoder(); z.set("xl/worksheets/sheet3.xml", enc.encode(s3)); z.set("xl/worksheets/sheet2.xml", enc.encode(s2)); z.set("xl/worksheets/sheet4.xml", enc.encode(s4));
+    const order = ["[Content_Types].xml", ...[...z.keys()].filter(k => k !== "[Content_Types].xml")];
+    const blob = xlZip(order.map(name => ({name, data: z.get(name)})));
+    const obra = String(c.obra || ((findObra(ctx.obra) || {}).o || {}).nome || "obra").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^A-Za-z0-9]+/g, "_");
+    await dl.save({filename: `F.058-QUALI_Controle_Concreto_${FRENTES[eq].curto}_${obra}_${today()}.xlsx`, data: blob});
+    stop(); toast("Planilha F.058 baixada.");
+  } catch (e) { stop(); toast(e && e.message === "modelo" ? "Não encontrei o modelo da F.058 no servidor. Atualize a página e tente de novo." : "Não foi possível montar a planilha agora."); }
+}
+document.addEventListener("keydown", e => {
+  if (!(e.ctrlKey || e.metaKey) || e.key.toLowerCase() !== "z" || e.shiftKey || !location.hash.startsWith("#concreto")) return;
+  const a = document.activeElement;
+  if (a && /^(INPUT|TEXTAREA)$/.test(a.tagName)) { const tr = a.closest("[data-row]"), k = a.dataset.k; if (tr && k) { const eq = cnEq(), r = cnS[eq].lin.get(tr.dataset.row), c = CN_COLS.find(x => x.k === k) || {}; const saved = c.t === "d" ? String(r[k] || "").slice(0, 10) : String(cnCellTxt(eq, r, c)); if (a.value !== saved) return; } else return; }
+  if ($(".modal-bg")) return;
+  e.preventDefault(); cnUndo();
+});
+window.addEventListener("resize", () => { clearTimeout(cnRefT); if (location.hash.startsWith("#concreto") && !cnEditing()) cnRefT = setTimeout(cnRender, 200); });
 
 /* ---------- rotas e filtros ---------- */
 function route() {
@@ -11200,15 +11884,16 @@ function route() {
   if (!ensureObra()) { location.replace("#sel"); return; }
   if (h.startsWith("eq-")) { const k = h.slice(3); if (!FRENTES[k] || !canEq(k)) { location.replace("#obra-" + ctx.obra); return; } setFrente(k); showOnly("eqhome"); renderEqHome(); renderSide("inicio"); renderCtxNav(); window.scrollTo(0, 0); closeFv(); closeSolo(); closePlanic(); closeGape(); return; }
   if (FV_EQ.includes(h)) { setFrente(h); h = ""; }
-  const isFv = h.startsWith("fv-"), isTpl = h === "modelos", isFolder = h.startsWith("pasta-"), isTeam = h === "equipe", isGape = h === "gape" || h.startsWith("gape-"), isPainel = h === "painel", isLix = h === "lixeira", isSolos = h === "solos" || h === "solos-acomp" || h.startsWith("solo-"), isPlanic = h === "planic" || h.startsWith("planic-"), isSocial = h === "social" || h.startsWith("social-"), isConfig = h === "config" || h.startsWith("config-"), isPend = h === "pend";
+  const isFv = h.startsWith("fv-"), isTpl = h === "modelos", isFolder = h.startsWith("pasta-"), isTeam = h === "equipe", isGape = h === "gape" || h.startsWith("gape-"), isPainel = h === "painel", isLix = h === "lixeira", isSolos = h === "solos" || h === "solos-acomp" || h.startsWith("solo-"), isPlanic = h === "planic" || h.startsWith("planic-"), isSocial = h === "social" || h.startsWith("social-"), isConfig = h === "config" || h.startsWith("config-"), isPend = h === "pend", isConc = h === "concreto" || h.startsWith("concreto-");
+  if (isConc && !CN_EQ.includes(curFrente)) setFrente(canEq("infra") ? "infra" : "estr");
   if (isSolos) setFrente("infra"); else if (isPlanic) { if (curFrente !== "estr" && curFrente !== "quali") setFrente(canEq("estr") ? "estr" : "quali"); } else if (isGape) setFrente("gape");
   else if (isFolder && foldersLoaded) setFrente(frenteOfFolder(h.slice(6)));
   else if (isFv && fvs.get(h.slice(3))) setFrente(fvFrente(fvs.get(h.slice(3))));
   else if ((h === "" || isTpl || isPainel) && !FRENTES[curFrente].fv) setFrente("quali");
   if (!canEq(curFrente) && !isTeam && !isLix) { location.replace("#obra-" + ctx.obra); return; }
   if (!isFv) { curFolder = isFolder ? h.slice(6) : ""; renderList(); }
-  const isList = !(isFv || isTpl || isTeam || isGape || isPainel || isSolos || isLix || isPlanic || isSocial || isConfig || isPend);
-  showOnly(isPend ? "pend" : isConfig ? "config" : isSocial ? "social" : isTeam ? "team" : isList ? "list" : isLix ? "lix" : isSolos ? "solos" : isPlanic ? "planic" : isPainel ? "painel" : isGape ? "gape" : isTpl ? "tpl" : "fv");
+  const isList = !(isFv || isTpl || isTeam || isGape || isPainel || isSolos || isLix || isPlanic || isSocial || isConfig || isPend || isConc);
+  showOnly(isConc ? "concreto" : isPend ? "pend" : isConfig ? "config" : isSocial ? "social" : isTeam ? "team" : isList ? "list" : isLix ? "lix" : isSolos ? "solos" : isPlanic ? "planic" : isPainel ? "painel" : isGape ? "gape" : isTpl ? "tpl" : "fv");
   if (isTeam) renderTeam();
   if (isLix && db) { renderLixeira(); sweepTrash(); }
   if (isSolos && db) { if (h.startsWith("solo-")) openSolo(h.slice(5)); else { closeSolo(); solTab = h === "solos-acomp" ? "acomp" : "trechos"; renderSolos(); } } else closeSolo();
@@ -11217,15 +11902,17 @@ function route() {
   document.body.classList.toggle("in-social", isSocial);
   if (isConfig && db) renderConfig(h.startsWith("config-") ? h.slice(7) : "");
   if (isPend && db) renderPend();
+  if (isConc) renderConcreto(h.startsWith("concreto-") ? h.slice(9) : "");
+  if (db) cnBoot();
   if (isSocial && db) renderSocial(h.startsWith("social-") ? h.slice(7) : null);
   if (isGape && db) { if (h.startsWith("gape-")) openGape(h.slice(5)); else { closeGape(); renderGapeList(); } } else closeGape();
   if (isTpl) renderTemplates();
-  renderSide(isPend ? "pend" : isConfig || isTpl || isTeam ? "config" : isSocial ? "social" : isTeam ? "gestao" : isLix ? "lixeira" : isSolos ? "solos" : isPlanic ? "planic" : isPainel ? "painel" : isGape ? "gape" : isTpl ? "config" : "fvs");
+  renderSide(isConc ? "concreto" : isPend ? "pend" : isConfig || isTpl || isTeam ? "config" : isSocial ? "social" : isTeam ? "gestao" : isLix ? "lixeira" : isSolos ? "solos" : isPlanic ? "planic" : isPainel ? "painel" : isGape ? "gape" : isTpl ? "config" : "fvs");
   renderCtxNav();
   if (isFv && db) openFv(h.slice(3)); else closeFv();
   if (!isFv) window.scrollTo(0, 0);
 }
-function showOnly(k) { ["sel", "eqhome", "team", "list", "lix", "solos", "planic", "painel", "gape", "tpl", "fv", "social", "config", "pend"].forEach(v => { const el = $("#view-" + v); if (el) el.classList.toggle("hidden", v !== k); }); }
+function showOnly(k) { ["sel", "eqhome", "team", "list", "lix", "solos", "planic", "painel", "gape", "tpl", "fv", "social", "config", "pend", "concreto"].forEach(v => { const el = $("#view-" + v); if (el) el.classList.toggle("hidden", v !== k); }); }
 function renderFbar() {}
 window.addEventListener("hashchange", route);
 // tocar num link para a tela em que o endereço já está (ex.: pasta que não abriu) refaz a navegação
